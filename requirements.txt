@@ -3,6 +3,5 @@ qiskit-nature==0.7.2
 numpy>=1.26,<2.4
 scipy>=1.11,<2
 tqdm==4.67.1
-pyscf==2.10.0
 pylatexenc==2.10
 matplotlib==3.10.6
