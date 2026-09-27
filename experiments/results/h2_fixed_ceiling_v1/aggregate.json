@@ -1,0 +1,78 @@
+{
+  "cases": 6,
+  "groups": [
+    {
+      "task": "trajectory",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "total_time": 1
+      }
+    },
+    {
+      "task": "trajectory",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "total_time": 1
+      }
+    },
+    {
+      "task": "trajectory",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "total_time": 1
+      }
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 1,
+      "minimum_successful_cost": 28,
+      "maximum_successful_cost": 28,
+      "statuses": {
+        "total_time": 1
+      }
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 1,
+      "minimum_successful_cost": 126,
+      "maximum_successful_cost": 126,
+      "statuses": {
+        "total_time": 1
+      }
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "fixed",
+      "settings": 1,
+      "successes": 1,
+      "minimum_successful_cost": 140,
+      "maximum_successful_cost": 140,
+      "statuses": {
+        "total_time": 1
+      }
+    }
+  ],
+  "interpretation": "Success counts are deterministic grid coverage, not probabilities. Minimum successful cost is hindsight tuning on the same cases, not out-of-sample evidence."
+}
