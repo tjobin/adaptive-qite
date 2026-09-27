@@ -22,18 +22,18 @@ colors=[mcolors.TABLEAU_COLORS['tab:blue'],
         mcolors.TABLEAU_COLORS['tab:purple'],
         mcolors.TABLEAU_COLORS['tab:brown']]
 
-def make_energy_vs_depth_plot(
+def make_energy_vs_qite_blocks_plot(
         qcs_per_type: list[list[QuantumCircuit]],
         converged_energies_per_type: list[list[float]],
         dts: list[float],
-        fci_energy: float,
-        labels: list[str] = ['Fixed QITE', 'Adaptive QITE'],
+        reference_energy: float,
+        labels: list[str] = ['Fixed QITE', 'Coefficient-adaptive QITE'],
         markers: list[str] = ['o', 'x'],
         filename: str ='figs/default_filename.pdf'
         ) -> None:
     
     """
-    Saves a figure with converged energy vs circuit depth for different quantum algorithms (e.g. Adaptive QITE vs QITE)
+    Saves energy vs accepted opaque QITE blocks, not compiled gates or circuit depth.
     in a figs/ folder
         Args:
             - qcs_per_type: list, of N_types sublists, of len N_qcs_per_type, contains the quantum circuits obtained
@@ -41,7 +41,7 @@ def make_energy_vs_depth_plot(
             - converged_energies_per_type: list, of N_types sublists, of len N_qcs_per_type, contains the converged energy
             - dts: list, of len N_qcs_per_type, contains the initial dt used for each type of ansatz (e.g. for Adaptive
             QITE, the initial dt is the one used at the first iteration)
-            - fci_energy: float, reference energy
+            - reference_energy: float, reference energy
             - labels: list, of N_types strings, where each string is the name of an ansatz
             - markers: list, of N_types strings, where each string is the marker associated to an ansatz
             - filename: str, name of the .pdf file to be saved
@@ -53,11 +53,9 @@ def make_energy_vs_depth_plot(
 
     plt.figure()
     marker_handles = [
-    Line2D([0], [0], marker='o', markersize=8, color='w', label='Fixed QITE', linewidth=0,
-           markerfacecolor='black'),
-    Line2D([0], [0], marker='x', markersize=8, color='k', label='Adaptive QITE', linestyle=None, linewidth=0,
-           markeredgewidth=1.5,
-           markerfacecolor='black')
+        Line2D([0], [0], marker=marker, markersize=8, color='black',
+              label=label, linestyle='None')
+        for label, marker in zip(labels, markers)
     ]
     color_handles = [
     Line2D([0], [0], marker='*', markersize=14, color='w', label=rf'(Initial) $dt$ = {dt}',
@@ -65,14 +63,15 @@ def make_energy_vs_depth_plot(
     ]
     all_handles = marker_handles + color_handles
 
-    plt.xlabel('Circuit depth')
-    plt.ylabel('Converged energy [Ha]')
-    plt.axhline(y = fci_energy, color='k', linestyle='--', label = f'Exact FCI energy at {fci_energy:.5f} Ha')
+    plt.xlabel('Accepted opaque QITE blocks (not hardware gates)')
+    plt.ylabel('Final energy [Ha]')
+    plt.axhline(y = reference_energy, color='k', linestyle='--', label = f'Reference energy at {reference_energy:.5f} Ha')
 
     for i, (qcs_type, converged_energies) in enumerate(zip(qcs_per_type, converged_energies_per_type)):
-        depths = [qc.depth() for qc in qcs_type]
-        for j, (depth, converged_energy) in enumerate(zip(depths, converged_energies)):
-            plt.plot(depth, converged_energy, markersize=8, markeredgewidth=1.5, label=labels[i], marker=markers[i], color=colors[j], linestyle=None, alpha=0.8)
+        block_counts = [sum(item.operation.label == "QITE" for item in qc.data)
+                        for qc in qcs_type]
+        for j, (block_count, converged_energy) in enumerate(zip(block_counts, converged_energies)):
+            plt.plot(block_count, converged_energy, markersize=8, markeredgewidth=1.5, label=labels[i], marker=markers[i], color=colors[j], linestyle=None, alpha=0.8)
     plt.legend(handles = all_handles)
     plt.savefig('figs/' + filename + '.pdf', bbox_inches='tight')
 
@@ -81,8 +80,8 @@ def make_convergence_plots_per_param(
         energies_per_type_per_param: list[list[list[float]]],
         params: list[float],
         param_name: str,
-        fci_energy: float,
-        labels: list[str] = ['Fixed QITE', 'Adaptive QITE'],
+        reference_energy: float,
+        labels: list[str] = ['Fixed QITE', 'Coefficient-adaptive QITE'],
         markers: list[str] = ['o', '^'],
         filename: str = 'default_filename.pdf'
         ) -> None:
@@ -95,7 +94,7 @@ def make_convergence_plots_per_param(
             at each value of the parameter, for each type of ansatz, and at each iteration
             - params: list, contains the different values of the parameter of interest
             - param_name: str, is the name of the parameter of interest
-            - fci_energy: float, reference energy
+            - reference_energy: float, reference energy
             - labels: list, of N_types strings, where each string is the name of an ansatz
             - markers: list, of N_types strings, where each string is the marker associated to an ansatz
             - filename: str, name of the .pdf file to be saved
@@ -138,7 +137,7 @@ def make_convergence_plots_per_param(
                 linewidth=0,
                 color=colors[j]
                 )
-        ax.axhline(y=fci_energy, color='k', label=f'Exact FCI energy', linestyle='--')
+        ax.axhline(y=reference_energy, color='k', label='Reference energy', linestyle='--')
 
     # Create a common legend
     handles, labels = axs.flat[-1].get_legend_handles_labels() if len(params) > 1 else axs.flat[0].get_legend_handles_labels()
@@ -150,8 +149,8 @@ def make_pes_plots_per_param(
         energies_per_type_per_param: list[list[list[float]]], 
         params: list[float],
         param_name: str | None,
-        fci_energies: list[float],
-        labels: list[str] = ['Fixed QITE', 'Adaptive QITE'],
+        reference_energies: list[float],
+        labels: list[str] = ['Coefficient-adaptive QITE'],
         markers: list[str] = ['o', '^'],
         filename: str = 'default_filename.pdf'
         ) -> None:
@@ -165,7 +164,7 @@ def make_pes_plots_per_param(
             each value of the parameter for each type of ansatz at each bond length
             - params: list, of N_params numbers, contains the different values of the parameter of interest
             - param_name: str, is the name of the parameter of interest
-            - fci_energies: list, of N_dist numbers, contains the reference energy at each bond length
+            - reference_energies: list, of N_dist numbers, contains the reference energy at each bond length
             - labels: list, of N_types strings, where each string is the name of an ansatz
             - markers: list, of N_types strings, where each string is the marker associated to an ansatz
             - filename: str, name of the .pdf file to be saved
@@ -190,7 +189,7 @@ def make_pes_plots_per_param(
         for j, energies in enumerate(energies_per_type):
             print('j', j)
             ax.plot(distances, energies, label=labels[j], marker=markers[j], alpha=0.7, markersize=8, markeredgewidth=1.5, linestyle=None, linewidth=0, color=colors[j])
-        ax.plot(distances, fci_energies, label='Exact FCI', alpha=0.7, markersize=0, markeredgewidth=0, linestyle='--', color='k')
+        ax.plot(distances, reference_energies, label='Reference energy', alpha=0.7, markersize=0, markeredgewidth=0, linestyle='--', color='k')
 
     # Create a common legend
     handles, labels = axs[-1].get_legend_handles_labels() if len(params) > 1 else axs.get_legend_handles_labels()
@@ -207,8 +206,8 @@ def make_entropy_plot(
     ) -> None:
 
     """
-    Saves a figure with a single subplot of the entanglement entropy of qubit 0 and 2 at N_dist
-    different bond distances in a figs/ folder
+    Saves the mode-partition entropy S({0,2}) = S({1,3}), in bits, for four qubits.
+    This is not an electron-particle entanglement measure or an accuracy metric.
         Args:
             - distances: list, of len N_dist, contains the bond lengths
             - qcs: list, of len N_dist, contains the converged states at the different bond lengths
@@ -222,7 +221,7 @@ def make_entropy_plot(
     entropies = [entropy(rho) for rho in rhos_q0]
     fig, ax = plt.subplots()
     ax.plot(distances, entropies, marker='o', label=r'Adaptive QITE', alpha=0.7, markersize=8, markeredgewidth=1.5,linestyle='-.')
-    ax.set_ylabel('Entanglement entropy')
+    ax.set_ylabel(r'Mode entropy $S(\{0,2\})$ [bits]')
     ax.set_xlabel('Bond distance [Å]')
     ax.legend(loc='best')
     plt.savefig(f'figs/{filename}.pdf', bbox_inches='tight')
@@ -232,7 +231,7 @@ def make_energy_dt_vs_iter_plot_general(
         energies_per_initdt: list[list[float]],
         dts_per_initdt: list[list[float]],
         init_dts: list[float],
-        fci_energy: float,
+        reference_energy: float,
         filename: str = 'default_filename'
 ) -> None:
     
@@ -244,7 +243,7 @@ def make_energy_dt_vs_iter_plot_general(
             for each initial dt
             - dts_per_initdt: list, of N sublists, of len N_iters, contains the time intervals at each iteration
             - init_dts: list, of N floats, contains the different initial dts
-            - fci_energy: float, reference energy
+            - reference_energy: float, reference energy
             - filename: str, name of the .pdf file to be saved
         Returns:
             Nothing
@@ -266,7 +265,7 @@ def make_energy_dt_vs_iter_plot_general(
         ax.set_title(r'$\Delta\tau^{(0)}$' + rf' = {init_dts[i]}')
         ax2_p = second_ax[i]
         ax.plot(iters, energies_per_initdt[i], label='Energy', marker='o', alpha=0.7, markersize=8, linestyle=None, linewidth=0, color='tab:blue')
-        ax.axhline(fci_energy, color='k', linestyle='--', label='FCI Energy')
+        ax.axhline(reference_energy, color='k', linestyle='--', label='Reference energy')
 
         ax2_p.plot(iters, dts_per_initdt[i], label='Time intervals', color='tab:orange', marker='^', alpha=0.7, markersize=8, linestyle=None, linewidth=0)
         
