@@ -19,11 +19,16 @@ solver diagnostics, stopping rules, reference sectors, and limitations.
 - `fubini_study` (opt-in): use generator variance and reject trials exceeding
   a per-local-substep Fubini-Study path-length budget. This is a **new controller**,
   not a reinterpretation of the historical results or a local-error estimator.
+- `step_doubling` (opt-in): compare one full sweep with two half sweeps, reject
+  excessive estimated local error, and append only the two half sweeps.
+  All three evaluated sweeps are counted, even when the trial is rejected.
+  This is an asymptotic first-order error estimator, not a rigorous bound.
 
 All methods use the same corrected QITE linear system and spectral pseudoinverse.
 The benchmark does not use exact reference energies to choose time steps or stop.
 Small full-Hamiltonian residual means **stationarity**, not certified ground-state
 preparation.
+Neither motion control nor step doubling removes finite-domain projection bias.
 
 ## Installation and validation
 
@@ -93,11 +98,26 @@ The default `--domain-radius 4` covers **all four qubits**. It is an index radiu
 not a domain size or a physically justified correlation length. Set it explicitly
 when studying smaller domains.
 
+To compare geometric motion control with numerical error control:
+
+```text
+python main.py --problems tests/fixtures/h2_sto3g_r0.741_000.json --controllers fubini_study step_doubling --target-rotation 0.01 --step-error-tolerance 0.0001 --total-time 0.5 --output out/numerical-comparison
+```
+
+`--target-rotation` is a per-local-substep path-length budget for `fubini_study`;
+`--step-error-tolerance` is a per-macrostep estimated error budget for
+`step_doubling`. Both are in radians but constrain different quantities.
+Neither equals an energy tolerance or a global error guarantee.
+`--solver-rtol` and `--solver-atol` expose the retained-rank thresholds for
+independent solver-sensitivity studies.
+
 Each run saves a distinct JSON record; `summary.csv` collects the results.
 Records identify the source problem by SHA-256 and distinguish chemistry-generation
 provenance from the QITE runtime environment. They include Hamiltonian coefficients/order,
 initial state, configuration, every accepted and rejected trial, solver spectra,
 actual domain sizes, final state and symmetry-sector reference diagnostics.
+Proposal sources, limiting constraints, endpoint adjustments and all rejection
+causes are recorded so that inactive controller budgets can be detected.
 Output directories are created automatically. Reusing the same output directory
 and run filenames replaces those records; use a new directory for each experiment.
 
@@ -112,6 +132,23 @@ Cost means attempted sweeps, linear solves, dense QITE blocks evaluated, and
 energy evaluations. Accepted opaque blocks are **not native gates or physical
 circuit depth**. Diagnostic reference diagonalization and prefix-state analysis
 are separate classical validation work, not controller operations.
+
+### Trajectory diagnostics
+
+Every benchmark record includes phase-invariant state-distance and infidelity
+curves against (1) exact normalized ITE and (2) exact normalized sequential
+Pauli-term splitting on the accepted schedule. The split-versus-exact curve
+isolates the product-formula reference discrepancy; the QITE-versus-split curve
+still contains domain, solver and generator-integration approximations.
+Full-domain and restricted-domain runs are separate experiments.
+
+Curves are evaluated at **accepted macrostep times**, not matching iteration
+numbers across methods. The CSV includes final and sampled-maximum errors.
+Sampled maxima do not bound unsampled states; cross-run plots require care when
+time grids differ. These post-run diagnostics do not steer the controller.
+Ground-state energy error, population, leakage and stationarity remain separate
+metrics. See [the methodology](docs/METHODOLOGY.md) for definitions and the
+step-doubling derivation and counterexample.
 
 `first_target_hit` records the work at the first accepted state meeting both the
 absolute energy-error threshold (default 1.6 mEh) and the sector-leakage threshold.
@@ -132,6 +169,18 @@ use the validated generation API for benchmark inputs.
 `history`, `trials`, `status`, and `config` fields instead of an ambiguous tuple.
 `filename`, if supplied, is the complete JSON output path. The history starts
 with `dt = 0`; only accepted steps advance time.
+
+Result schema version 2 distinguishes `attempted_trials` from `attempted_sweeps`
+and `accepted_steps` from `accepted_sweeps`. The distinctions matter for step
+doubling. History stores the actually applied sweep intervals; rejected probes
+are never included in the final circuit.
+
+Time uses accurate summation of accepted intervals and a documented,
+machine-resolution endpoint policy. A comparable final interval may be adjusted
+by at most two ulps of the total time **before** it is evolved; no arbitrary
+absolute-time cutoff is used. Failure to resolve time advancement returns
+`time_resolution`, not convergence. The regression grid $T=0.5,h=0.05$ now
+performs ten sweeps rather than eleven.
 
 `solve_vectorized` returns coefficients **and diagnostics**.
 `adaptive_qite_step` returns a standalone sweep circuit and evolved state without
