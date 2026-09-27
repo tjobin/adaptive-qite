@@ -13,6 +13,7 @@ from qiskit.quantum_info import Statevector
 
 from adaptive_qite import CONTROLLERS, run_adaptive_qite
 from molecular_problem import load_molecular_problem
+from trajectory import TrajectoryReferences
 
 
 def run_benchmark(args: argparse.Namespace) -> list[dict]:
@@ -33,6 +34,8 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     min_dt=args.min_dt, max_dt=args.max_dt,
                     domain_radius=args.domain_radius, controller=controller,
                     residual_tolerance=args.residual_tolerance,
+                    step_error_tolerance=args.step_error_tolerance,
+                    solver_rtol=args.solver_rtol, solver_atol=args.solver_atol,
                 )
                 leakage, population = reference.populations(result.state)
                 error = result.energies[-1] - reference.energy
@@ -58,6 +61,8 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                 # Reconstruct accepted prefixes only for reference diagnostics, not the controller.
                 accepted_states = []
                 diagnostic_state = Statevector(initial)
+                references = TrajectoryReferences(H, diagnostic_state)
+                trajectory_points = []
                 consumed = 0
                 for point in result.history:
                     while consumed < point.accepted_blocks:
@@ -68,7 +73,34 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                                    for q in instruction.qubits],
                         )
                         consumed += 1
-                    accepted_states.append(reference.populations(diagnostic_state)[0])
+                    sector_leakage, ground_population = reference.populations(diagnostic_state)
+                    accepted_states.append(sector_leakage)
+                    trajectory_point = references.advance(
+                        point.time, point.applied_sweep_dts, diagnostic_state)
+                    trajectory_point.update({
+                        "energy_error_Eh": point.energy - reference.energy,
+                        "ground_space_population": ground_population,
+                        "sector_leakage": sector_leakage,
+                    })
+                    trajectory_points.append(trajectory_point)
+                trajectory_summary = {
+                    f"{aggregation}_{metric}": (
+                        max(point[metric] for point in trajectory_points)
+                        if aggregation == "sampled_max" else trajectory_points[-1][metric])
+                    for aggregation in ("sampled_max", "final")
+                    for metric in (
+                        "qite_vs_exact_fs_distance", "qite_vs_exact_infidelity",
+                        "qite_vs_split_fs_distance", "qite_vs_split_infidelity",
+                        "split_vs_exact_fs_distance", "split_vs_exact_infidelity",
+                    )
+                }
+                data["trajectory"] = {
+                    "sampling": "accepted macrostep endpoints including the initial state",
+                    "split_schedule": "applied_sweep_dts in accepted history, in stored Pauli order",
+                    "reference_work": "classical diagnostics, excluded from controller work counts",
+                    "points": trajectory_points,
+                    "summary": trajectory_summary,
+                }
                 first_hit = next(
                     (point for point, sector_leakage in zip(result.history, accepted_states)
                      if abs(point.energy - reference.energy) <= args.energy_tolerance
@@ -82,7 +114,9 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                         "time": first_hit.time,
                         "attempted_sweeps": first_hit.attempted_sweeps,
                         "linear_solves": first_hit.linear_solves,
-                        "energy_evaluations": first_hit.attempted_sweeps + 1,
+                        "attempted_trials": first_hit.attempted_trials,
+                        "accepted_sweeps": first_hit.accepted_sweeps,
+                        "energy_evaluations": first_hit.attempted_trials + 1,
                         "evaluated_blocks": first_hit.evaluated_blocks,
                         "accepted_blocks": first_hit.accepted_blocks,
                     },
@@ -99,7 +133,10 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     "residual_norm_Eh": result.history[-1].residual_norm,
                     "sector_leakage": leakage, "ground_space_population": population,
                     "accepted_steps": len(result.history) - 1,
-                    "attempted_sweeps": len(result.trials),
+                    "attempted_trials": len(result.trials),
+                    "attempted_sweeps": data["attempted_sweeps"],
+                    "accepted_sweeps": data["accepted_sweeps"],
+                    "step_error_evaluations": data["step_error_evaluations"],
                     "linear_solves": data["linear_solves"],
                     "evaluated_blocks": data["evaluated_blocks"],
                     "accepted_blocks": data["accepted_blocks"],
@@ -107,6 +144,7 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     "first_target_hit_solves": (
                         first_hit.linear_solves if first_hit is not None else None),
                     "record": name,
+                    **trajectory_summary,
                 }
                 summaries.append(summary)
                 print(f"{controller:14s} {Path(path).name} dt0={initial_dt:g}: "
@@ -134,6 +172,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--min-dt", type=float, default=1e-6)
     parser.add_argument("--max-dt", type=float, default=0.5)
     parser.add_argument("--residual-tolerance", type=float, default=1e-6)
+    parser.add_argument("--step-error-tolerance", type=float, default=1e-4,
+                        help="Absolute per-macrostep Fubini-Study error estimate budget in radians.")
+    parser.add_argument("--solver-rtol", type=float, default=1e-10)
+    parser.add_argument("--solver-atol", type=float, default=1e-12)
     parser.add_argument("--energy-tolerance", type=float, default=1.6e-3,
                         help="Benchmark-only absolute error threshold in Eh.")
     parser.add_argument("--sector-tolerance", type=float, default=1e-8)

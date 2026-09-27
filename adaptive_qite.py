@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from functools import lru_cache
 from itertools import product
 import json
+import math
 from pathlib import Path
 from typing import Literal
 
@@ -13,8 +14,10 @@ from qiskit import QuantumCircuit
 from qiskit.circuit.library import UnitaryGate
 from qiskit.quantum_info import SparsePauliOp, Statevector, partial_trace
 
-Controller = Literal["fixed", "backtracking", "coefficient", "fubini_study"]
-CONTROLLERS = ("fixed", "backtracking", "coefficient", "fubini_study")
+from trajectory import projective_distance
+
+Controller = Literal["fixed", "backtracking", "coefficient", "fubini_study", "step_doubling"]
+CONTROLLERS = ("fixed", "backtracking", "coefficient", "fubini_study", "step_doubling")
 
 
 @dataclass
@@ -55,6 +58,17 @@ class Snapshot:
     linear_solves: int
     evaluated_blocks: int
     accepted_blocks: int
+    attempted_trials: int
+    accepted_sweeps: int
+    applied_sweep_dts: list[float]
+
+
+@dataclass
+class StepProposal:
+    source: str
+    dt: float
+    unconstrained_dt: float | None
+    constraints: list[str]
 
 
 @dataclass
@@ -74,6 +88,12 @@ class Trial:
     evaluated_blocks: int
     domain_sizes: list[int]
     solves: list[SolveDiagnostics]
+    proposal: StepProposal
+    time_constraints: list[str]
+    rejection_reasons: list[str]
+    evaluated_sweep_dts: list[float]
+    candidate_sweep_dts: list[float]
+    step_error_estimate: float | None
 
 
 @dataclass
@@ -92,11 +112,15 @@ class QITEResult:
     def to_dict(self) -> dict:
         """Serialize measured work, including rejected trials, not hardware cost."""
         return {
+            "result_schema_version": 2,
             "config": self.config,
             "status": self.status,
             "accepted_steps": len(self.history) - 1,
-            "attempted_sweeps": len(self.trials),
+            "attempted_trials": len(self.trials),
+            "attempted_sweeps": sum(len(t.evaluated_sweep_dts) for t in self.trials),
+            "accepted_sweeps": self.history[-1].accepted_sweeps,
             "energy_evaluations": len(self.trials) + 1,
+            "step_error_evaluations": sum(t.step_error_estimate is not None for t in self.trials),
             "linear_solves": sum(len(trial.solves) for trial in self.trials),
             "evaluated_blocks": sum(trial.evaluated_blocks for trial in self.trials),
             "accepted_blocks": self.history[-1].accepted_blocks,
@@ -268,6 +292,34 @@ def _energy_and_residual(state: Statevector, H: np.ndarray) -> tuple[float, floa
     return energy, float(np.linalg.norm(hpsi - energy * state.data))
 
 
+def _endpoint_step(time: float, proposed: float, total: float) -> tuple[float, list[str]]:
+    remaining = total - time
+    if proposed >= remaining:
+        return remaining, ["final_time_clip"] if proposed > remaining else []
+    # Only adjust a comparable last step, never round a small positive duration to zero.
+    if remaining - proposed <= min(2 * math.ulp(total), proposed / 2):
+        return remaining, ["endpoint_roundoff"]
+    return proposed, []
+
+
+def _next_proposal(
+    source: str, raw: float, dt: float, min_dt: float, max_dt: float,
+) -> StepProposal:
+    constraints = []
+    value = raw
+    for lower, upper, low_name, high_name in (
+        (dt / 2, dt * 2, "shrink_limit", "growth_limit"),
+        (min_dt, max_dt, "min_dt", "max_dt"),
+    ):
+        if value < lower:
+            value = lower
+            constraints.append(low_name)
+        if value > upper:
+            value = upper
+            constraints.append(high_name)
+    return StepProposal(source, float(value), float(raw) if np.isfinite(raw) else None, constraints)
+
+
 def run_adaptive_qite(
     H: SparsePauliOp,
     initial_state: QuantumCircuit | Statevector,
@@ -285,16 +337,18 @@ def run_adaptive_qite(
     energy_increase_tolerance: float = 1e-10,
     solver_rtol: float = 1e-10,
     solver_atol: float = 1e-12,
+    step_error_tolerance: float = 1e-4,
 ) -> QITEResult:
     """Run QITE with explicit termination and complete attempted-work accounting.
 
     ``coefficient`` retains the historical proposal rule, not a geometric bound.
     ``fubini_study`` additionally bounds every accepted local substep's arc length.
     ``fixed`` never backtracks. ``backtracking`` isolates energy backtracking alone.
+    ``step_doubling`` compares one full sweep with two halves and accepts the halves.
     A small full-H residual means stationarity, not certified ground-state preparation.
     """
     positive = {"initial_dt": initial_dt, "min_dt": min_dt, "max_dt": max_dt,
-                "target_rotation": target_rotation}
+                "target_rotation": target_rotation, "step_error_tolerance": step_error_tolerance}
     for name, value in positive.items():
         if not np.isfinite(value) or value <= 0:
             raise ValueError(f"{name} must be positive and finite.")
@@ -328,10 +382,13 @@ def run_adaptive_qite(
         raise ValueError("initial_state must be finite and normalized.")
     h_matrix = H.to_matrix()
     energy, residual = _energy_and_residual(state, h_matrix)
-    history = [Snapshot(0.0, 0.0, energy, residual, 0, 0, 0, 0)]
+    history = [Snapshot(0.0, 0.0, energy, residual, 0, 0, 0, 0, 0, 0, [])]
     trials = []
-    time, dt = 0.0, initial_dt
+    time = 0.0
+    accepted_dts = []
+    proposal = StepProposal("initial", initial_dt, initial_dt, [])
     solves = evaluated_blocks = accepted_blocks = 0
+    attempted_sweeps = accepted_sweeps = 0
     config = {
         "controller": controller, "total_time": total_time, "max_steps": max_steps,
         "initial_dt": initial_dt, "target_rotation": target_rotation,
@@ -339,6 +396,9 @@ def run_adaptive_qite(
         "residual_tolerance": residual_tolerance,
         "energy_increase_tolerance": energy_increase_tolerance,
         "solver_rtol": solver_rtol, "solver_atol": solver_atol,
+        "step_error_tolerance": step_error_tolerance,
+        "step_doubling_order": 1, "step_doubling_safety": 0.9,
+        "endpoint_policy": "fsum accepted macrosteps; adjust comparable final dt within 2 ulp(T)",
         "units": {"energy": "Eh", "imaginary_time": "1/Eh", "fs_distance": "rad"},
         "num_qubits": H.num_qubits,
         "domain_sizes": [len(term.qubits) for term in terms],
@@ -357,44 +417,86 @@ def run_adaptive_qite(
         if len(history) - 1 >= max_steps:
             break
         remaining = total_time - time
-        dt = min(dt, remaining)
+        dt, time_constraints = _endpoint_step(time, proposal.dt, total_time)
         floor = min(min_dt, remaining)
+        if (math.fsum([*accepted_dts, dt]) <= time
+                or (controller == "step_doubling"
+                    and (dt / 2 == 0 or math.fsum([dt / 2, dt / 2]) != dt))):
+            status = "time_resolution"
+            break
         sweep = _sweep(state, terms, dt, solver_rtol, solver_atol)
-        solves += len(sweep.solves)
-        evaluated_blocks += len(sweep.circuit.data)
+        evaluated = [sweep]
+        candidate_dts = [dt]
+        evaluated_dts = [dt]
+        error_estimate = None
+        arc = dt * sweep.max_fs_speed
+        if controller == "step_doubling":
+            first = _sweep(state, terms, dt / 2, solver_rtol, solver_atol)
+            second = _sweep(first.state, terms, dt / 2, solver_rtol, solver_atol)
+            evaluated.extend([first, second])
+            evaluated_dts.extend([dt / 2, dt / 2])
+            candidate_dts = [dt / 2, dt / 2]
+            error_estimate = projective_distance(sweep.state.data, second.state.data)
+            sweep = SweepResult(
+                first.circuit.compose(second.circuit), second.state,
+                max(first.max_coefficient, second.max_coefficient),
+                max(first.max_fs_speed, second.max_fs_speed),
+                first.fs_path_length + second.fs_path_length,
+                first.domain_sizes + second.domain_sizes, first.solves + second.solves,
+            )
+            arc = dt / 2 * sweep.max_fs_speed
+        trial_solves = [solve for evaluation in evaluated for solve in evaluation.solves]
+        trial_blocks = sum(len(evaluation.circuit.data) for evaluation in evaluated)
+        trial_domains = [size for evaluation in evaluated for size in evaluation.domain_sizes]
+        solves += len(trial_solves)
+        evaluated_blocks += trial_blocks
+        attempted_sweeps += len(evaluated)
         new_energy, new_residual = _energy_and_residual(sweep.state, h_matrix)
         change = new_energy - energy
-        overlap = min(1.0, float(abs(np.vdot(state.data, sweep.state.data))))
-        arc = dt * sweep.max_fs_speed
-        reason = "accepted"
+        rejections = []
         if controller == "fubini_study" and arc > target_rotation * (1 + 1e-12):
-            reason = "fs_path_bound"
-        elif controller != "fixed" and change > energy_increase_tolerance:
-            reason = "energy_increase"
+            rejections.append("fs_path_bound")
+        if error_estimate is not None and error_estimate > step_error_tolerance:
+            rejections.append("step_error")
+        if controller != "fixed" and change > energy_increase_tolerance:
+            rejections.append("energy_increase")
+        reason = rejections[0] if rejections else "accepted"
         trials.append(Trial(
             time, dt, reason == "accepted", reason, new_energy, new_residual, change,
             sweep.max_coefficient, sweep.max_fs_speed, arc, sweep.fs_path_length,
-            float(np.arccos(overlap)), len(sweep.circuit.data), sweep.domain_sizes, sweep.solves,
+            projective_distance(state.data, sweep.state.data), trial_blocks, trial_domains, trial_solves,
+            proposal, time_constraints, rejections, evaluated_dts, candidate_dts, error_estimate,
         ))
         if reason != "accepted":
             if dt <= floor:
                 status = "step_underflow"
                 break
-            dt = max(floor, dt / 2)
+            reduced = max(floor, dt / 2)
+            proposal = StepProposal("rejection_halving", reduced, dt / 2,
+                                    ["min_dt"] if reduced > dt / 2 else [])
             continue
         qc.compose(sweep.circuit, inplace=True)
         state, energy, residual = sweep.state, new_energy, new_residual
         accepted_blocks += len(sweep.circuit.data)
-        time = total_time if dt == remaining else time + dt
-        history.append(Snapshot(time, dt, energy, residual, len(trials), solves,
-                                evaluated_blocks, accepted_blocks))
+        accepted_sweeps += len(candidate_dts)
+        accepted_dts.append(dt)
+        time = total_time if dt == remaining else math.fsum(accepted_dts)
+        history.append(Snapshot(time, dt, energy, residual, attempted_sweeps, solves,
+                                evaluated_blocks, accepted_blocks,
+                                len(trials), accepted_sweeps, candidate_dts))
         if controller == "fixed":
-            dt = initial_dt
+            proposal = StepProposal("fixed", initial_dt, initial_dt, [])
+        elif controller == "backtracking":
+            proposal = StepProposal("backtracking_hold", dt, dt, [])
         elif controller in ("coefficient", "fubini_study"):
             score = (sweep.max_coefficient if controller == "coefficient"
                      else sweep.max_fs_speed)
-            suggested = target_rotation / score if score > 0 else max_dt
-            dt = float(np.clip(suggested, max(min_dt, dt / 2), min(max_dt, 2 * dt)))
+            suggested = target_rotation / score if score > 0 else math.inf
+            proposal = _next_proposal(controller, suggested, dt, min_dt, max_dt)
+        elif controller == "step_doubling" and error_estimate is not None:
+            factor = (0.9 * math.sqrt(step_error_tolerance / error_estimate)
+                      if error_estimate > 0 else math.inf)
+            proposal = _next_proposal("step_doubling", dt * factor, dt, min_dt, max_dt)
     result = QITEResult(qc, state, history, trials, status, config)
     if filename is not None:
         result.save(filename)

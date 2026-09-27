@@ -106,6 +106,15 @@ class MolecularPipelineTests(unittest.TestCase):
                 self.assertEqual(data["chemistry_provenance"]["packages"]["pyscf"], "2.10.0")
                 self.assertNotIn("circuit_depth", data)
                 self.assertEqual(data["energy_evaluations"], len(data["trials"]) + 1)
+                points = data["trajectory"]["points"]
+                self.assertEqual(len(points), len(data["history"]))
+                self.assertEqual([p["time"] for p in points],
+                                 [p["time"] for p in data["history"]])
+                self.assertLess(points[0]["qite_vs_exact_fs_distance"], 1e-14)
+                self.assertEqual(summary["final_qite_vs_exact_infidelity"],
+                                 points[-1]["qite_vs_exact_infidelity"])
+                self.assertEqual(summary["sampled_max_qite_vs_exact_fs_distance"],
+                                 max(p["qite_vs_exact_fs_distance"] for p in points))
                 self.assertAlmostEqual(data["benchmark"]["accepted_state_sector_leakage"][-1],
                                        data["reference"]["final_sector_leakage"])
 
@@ -122,6 +131,37 @@ class MolecularPipelineTests(unittest.TestCase):
     def test_cannot_generate_chemistry_implicitly(self):
         with self.assertRaises(SystemExit):
             parse_args([])
+
+    def test_step_doubling_trajectory_uses_applied_halves_and_correct_hit_cost(self):
+        from trajectory import TrajectoryReferences
+
+        path = self.fixtures / "h2_sto3g_r0.741_000.json"
+        problem = load_molecular_problem(path)
+        with tempfile.TemporaryDirectory() as tmp:
+            args = parse_args(["--problems", str(path), "--total-time", "0.05",
+                               "--controllers", "step_doubling",
+                               "--step-error-tolerance", "0.1",
+                               "--energy-tolerance", "0.019", "--output", tmp])
+            summary = run_benchmark(args)[0]
+            data = json.loads((Path(tmp) / summary["record"]).read_text(encoding="utf-8"))
+        self.assertEqual(data["attempted_trials"], 1)
+        self.assertEqual(data["attempted_sweeps"], 3)
+        self.assertEqual(data["accepted_sweeps"], 2)
+        self.assertEqual(data["linear_solves"], 42)
+        self.assertEqual(data["energy_evaluations"], 2)
+        hit = data["benchmark"]["first_target_hit"]
+        self.assertIsNotNone(hit)
+        self.assertEqual(hit["attempted_sweeps"], 3)
+        self.assertEqual(hit["accepted_sweeps"], 2)
+        self.assertEqual(hit["energy_evaluations"], 2)
+        references = TrajectoryReferences(problem.hamiltonian, Statevector(problem.initial_circuit))
+        state = Statevector(np.array(data["final_state_real"])
+                            + 1j * np.array(data["final_state_imag"]))
+        expected = references.advance(0.05, [0.025, 0.025], state)
+        actual = data["trajectory"]["points"][-1]
+        for key in expected:
+            self.assertAlmostEqual(actual[key], expected[key], delta=1e-12)
+        self.assertEqual(data["result_schema_version"], 2)
 
 
 if __name__ == "__main__":
