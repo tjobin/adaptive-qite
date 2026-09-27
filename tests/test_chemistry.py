@@ -2,10 +2,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 
 import numpy as np
-from qiskit import QuantumCircuit
 from qiskit.quantum_info import SparsePauliOp, Statevector
 from qiskit_nature.second_q.hamiltonians import ElectronicEnergy
 from qiskit_nature.second_q.mappers import (
@@ -15,7 +13,7 @@ from qiskit_nature.second_q.operators import FermionicOp
 from qiskit_nature.second_q.problems import ElectronicBasis, ElectronicStructureProblem
 
 from main import parse_args, run_benchmark
-from state_and_hamiltonian import build_hamiltonian_and_state
+from molecular_problem import load_molecular_problem
 from utils import get_exact_ground_energy, get_sector_reference
 
 
@@ -79,28 +77,22 @@ class SectorReferenceTests(unittest.TestCase):
 
 
 class MolecularPipelineTests(unittest.TestCase):
-    def build_model(self):
-        with patch("state_and_hamiltonian.PySCFDriver") as driver:
-            driver.return_value.run.return_value = model_problem()
-            state, H = build_hamiltonian_and_state("unused", "sto-3g", (1, 1), 2)
-        return state, H
+    fixtures = Path(__file__).parent / "fixtures"
 
-    def test_builder_preserves_hf_circuit_and_all_offsets(self):
-        state, H = self.build_model()
-        self.assertIsInstance(state, QuantumCircuit)
-        np.testing.assert_allclose(Statevector(state).data, Statevector.from_label("0101").data)
-        raw = JordanWignerMapper().map(model_problem().hamiltonian.second_q_op())
-        np.testing.assert_allclose(H.to_matrix() - raw.to_matrix(), 0.9 * np.eye(16),
-                                   atol=1e-12)
+    def test_real_h2_initial_state_and_reference(self):
+        problem = load_molecular_problem(self.fixtures / "h2_sto3g_r0.741_000.json")
+        np.testing.assert_allclose(Statevector(problem.initial_circuit).data,
+                                   Statevector.from_label("0101").data)
+        self.assertAlmostEqual(problem.reference.energy, -1.1372744055294395, places=10)
 
     def test_benchmark_saves_distinct_complete_records(self):
-        state, H = self.build_model()
         with tempfile.TemporaryDirectory() as tmp:
-            args = parse_args(["--distances", "0.7", "0.8", "--total-time", "0.05",
+            args = parse_args(["--problems", str(self.fixtures / "h2_sto3g_r0.741_000.json"),
+                               str(self.fixtures / "h2_sto3g_r3_002.json"),
+                               "--total-time", "0.05",
                                "--controllers", "fixed", "fubini_study",
                                "--energy-tolerance", "1", "--output", tmp])
-            with patch("main.build_hamiltonian_and_state", return_value=(state, H)):
-                summaries = run_benchmark(args)
+            summaries = run_benchmark(args)
             self.assertEqual(len(summaries), 4)
             self.assertEqual(len(list(Path(tmp).glob("*.json"))), 4)
             self.assertTrue((Path(tmp) / "summary.csv").exists())
@@ -110,21 +102,26 @@ class MolecularPipelineTests(unittest.TestCase):
                 self.assertEqual(data["benchmark"]["first_target_hit"]["linear_solves"], 0)
                 self.assertEqual(data["model"]["num_particles"], [1, 1])
                 self.assertEqual(data["config"]["controller"], summary["controller"])
+                self.assertEqual(data["input_problem"]["sha256"], summary["problem_sha256"])
+                self.assertEqual(data["chemistry_provenance"]["packages"]["pyscf"], "2.10.0")
                 self.assertNotIn("circuit_depth", data)
                 self.assertEqual(data["energy_evaluations"], len(data["trials"]) + 1)
                 self.assertAlmostEqual(data["benchmark"]["accepted_state_sector_leakage"][-1],
                                        data["reference"]["final_sector_leakage"])
 
     def test_missing_accuracy_target_is_reported_as_missing(self):
-        state, H = self.build_model()
         with tempfile.TemporaryDirectory() as tmp:
-            args = parse_args(["--total-time", "0.05", "--controllers", "fixed",
+            args = parse_args(["--problems", str(self.fixtures / "h2_sto3g_r0.741_000.json"),
+                               "--total-time", "0.05", "--controllers", "fixed",
                                "--energy-tolerance", "1e-12", "--output", tmp])
-            with patch("main.build_hamiltonian_and_state", return_value=(state, H)):
-                summaries = run_benchmark(args)
+            summaries = run_benchmark(args)
             data = json.loads((Path(tmp) / summaries[0]["record"]).read_text(encoding="utf-8"))
             self.assertIsNone(data["benchmark"]["first_target_hit"])
             self.assertIsNone(summaries[0]["first_target_hit_solves"])
+
+    def test_cannot_generate_chemistry_implicitly(self):
+        with self.assertRaises(SystemExit):
+            parse_args([])
 
 
 if __name__ == "__main__":

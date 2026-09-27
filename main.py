@@ -1,8 +1,8 @@
-"""Reproducible H2/STO-3G noiseless methodology benchmark."""
+"""Run a noiseless QITE benchmark on validated portable problems, without PySCF."""
 
 import argparse
 import csv
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import version
 import json
 from pathlib import Path
 import platform
@@ -10,32 +10,21 @@ from typing import Sequence
 
 import numpy as np
 from qiskit.quantum_info import Statevector
-from qiskit_nature.second_q.mappers import JordanWignerMapper
 
 from adaptive_qite import CONTROLLERS, run_adaptive_qite
-from state_and_hamiltonian import build_hamiltonian_and_state
-from utils import get_sector_reference
+from molecular_problem import load_molecular_problem
 
 
 def run_benchmark(args: argparse.Namespace) -> list[dict]:
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    mapper = JordanWignerMapper()
     versions = {name: version(name) for name in
                 ("numpy", "scipy", "qiskit", "qiskit-nature")}
     versions["python"] = platform.python_version()
-    try:
-        versions["pyscf"] = version("pyscf")
-    except PackageNotFoundError:
-        versions["pyscf"] = None
     summaries = []
-    for distance_index, distance in enumerate(args.distances):
-        if not np.isfinite(distance) or distance <= 0:
-            raise ValueError("Bond distances must be positive and finite, in angstroms.")
-        initial, H = build_hamiltonian_and_state(
-            f"H 0 0 0; H 0 0 {distance}", "sto-3g", (1, 1), 2, mapper,
-        )
-        reference = get_sector_reference(H, 2, (1, 1), mapper)
+    for problem_index, path in enumerate(args.problems):
+        problem = load_molecular_problem(path)
+        initial, H, reference = problem.initial_circuit, problem.hamiltonian, problem.reference
         for dt_index, initial_dt in enumerate(args.initial_dts):
             for controller in args.controllers:
                 result = run_adaptive_qite(
@@ -49,15 +38,15 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                 error = result.energies[-1] - reference.energy
                 data = result.to_dict()
                 data["environment"] = versions
-                data["model"] = {
-                    "molecule": "H2", "distance_angstrom": distance,
-                    "basis": "sto-3g", "num_spatial_orbitals": 2,
-                    "num_particles": [1, 1], "charge": 0, "spin": 0,
-                    "mapper": "JordanWignerMapper",
-                    "spin_orbital_order": "alpha block, then beta block; q0 is least significant",
+                data["input_problem"] = {
+                    "sha256": problem.digest, "file": Path(path).name,
+                    "schema_version": problem.content["schema_version"],
                 }
+                data["model"] = problem.model
+                data["chemistry_provenance"] = problem.content["provenance"]
+                data["chemistry_validation"] = problem.content["validation"]
                 data["reference"] = {
-                    "method": "exact diagonalization in (N_alpha, N_beta) = (1, 1)",
+                    "method": f"exact diagonalization in (N_alpha, N_beta) = {reference.num_particles}",
                     "energy_Eh": reference.energy,
                     "sector_dimension": reference.sector_basis.shape[1],
                     "ground_space_dimension": reference.ground_states.shape[1],
@@ -98,11 +87,12 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                         "accepted_blocks": first_hit.accepted_blocks,
                     },
                 }
-                name = f"r{distance_index:03d}_dt{dt_index:03d}_{controller}.json"
+                name = f"p{problem_index:03d}_{problem.digest[:12]}_dt{dt_index:03d}_{controller}.json"
                 (output / name).write_text(
                     json.dumps(data, indent=2, allow_nan=False), encoding="utf-8")
                 summary = {
-                    "distance_angstrom": distance, "initial_dt": initial_dt,
+                    "problem_sha256": problem.digest, "problem_file": Path(path).name,
+                    "geometry": problem.model["geometry"], "initial_dt": initial_dt,
                     "controller": controller, "status": result.status,
                     "energy_Eh": result.energies[-1],
                     "reference_energy_Eh": reference.energy, "energy_error_Eh": error,
@@ -119,7 +109,7 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     "record": name,
                 }
                 summaries.append(summary)
-                print(f"{controller:14s} R={distance:g} A dt0={initial_dt:g}: "
+                print(f"{controller:14s} {Path(path).name} dt0={initial_dt:g}: "
                       f"error={error * 1000:+.6f} mEh, leakage={leakage:.3e}, "
                       f"status={result.status}, solves={data['linear_solves']}")
     with (output / "summary.csv").open("w", newline="", encoding="utf-8") as handle:
@@ -131,7 +121,8 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--distances", type=float, nargs="+", default=[0.741])
+    parser.add_argument("--problems", type=Path, nargs="+", required=True,
+                        help="Validated molecular problem JSON files; generation is a separate command.")
     parser.add_argument("--initial-dts", type=float, nargs="+", default=[0.05])
     parser.add_argument("--controllers", nargs="+", choices=CONTROLLERS,
                         default=["fixed", "backtracking", "coefficient"])

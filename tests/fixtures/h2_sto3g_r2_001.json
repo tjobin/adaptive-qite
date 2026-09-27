@@ -1,0 +1,226 @@
+{
+  "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+  "content": {
+    "schema_version": 1,
+    "model": {
+      "geometry": "H 0 0 0; H 0 0 2.0",
+      "basis": "sto-3g",
+      "units": {
+        "energy": "Eh",
+        "geometry": "angstrom"
+      },
+      "charge": 0,
+      "spin": 0,
+      "num_particles": [
+        1,
+        1
+      ],
+      "num_spatial_orbitals": 2,
+      "active_orbitals": [
+        0,
+        1
+      ],
+      "frozen_core_orbitals": [],
+      "mapper": "JordanWignerMapper",
+      "spin_orbital_order": "alpha block, then beta block; q0 is least significant",
+      "energy_offsets_Eh": {
+        "nuclear_repulsion_energy": 0.26458860546,
+        "ActiveSpaceTransformer": 0.0
+      }
+    },
+    "hamiltonian": [
+      [
+        "IIII",
+        -0.7985249542327401
+      ],
+      [
+        "IIZI",
+        0.006651295687574388
+      ],
+      [
+        "IIIZ",
+        0.06727930458983417
+      ],
+      [
+        "IIZZ",
+        0.06501569581211997
+      ],
+      [
+        "IZII",
+        0.06727930458983417
+      ],
+      [
+        "IZIZ",
+        0.1273657031065746
+      ],
+      [
+        "YYYY",
+        0.06478461872026421
+      ],
+      [
+        "XXYY",
+        0.06478461872026421
+      ],
+      [
+        "YYXX",
+        0.06478461872026421
+      ],
+      [
+        "XXXX",
+        0.06478461872026421
+      ],
+      [
+        "ZIII",
+        0.006651295687574388
+      ],
+      [
+        "ZIIZ",
+        0.12980031453238416
+      ],
+      [
+        "IZZI",
+        0.12980031453238416
+      ],
+      [
+        "ZIZI",
+        0.13366602988233997
+      ],
+      [
+        "ZZII",
+        0.06501569581211997
+      ],
+      [
+        "IIII",
+        0.26458860546
+      ]
+    ],
+    "initial_bitstring": "0101",
+    "integrals": {
+      "one_body_Eh": [
+        [
+          -0.7789220360818258,
+          -1.481878544031103e-16
+        ],
+        [
+          -2.0746654146938727e-16,
+          -0.670266671828837
+        ]
+      ],
+      "two_body_Eh": [
+        [
+          [
+            [
+              0.5094628124262984,
+              -1.0706015022831713e-17
+            ],
+            [
+              -1.0706015022831713e-17,
+              0.5192012581295367
+            ]
+          ],
+          [
+            [
+              -7.720834196528383e-18,
+              0.25913847488105685
+            ],
+            [
+              0.25913847488105685,
+              3.3533957635130056e-16
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -7.720834196528383e-18,
+              0.25913847488105685
+            ],
+            [
+              0.25913847488105685,
+              3.3533957635130056e-16
+            ]
+          ],
+          [
+            [
+              0.5192012581295367,
+              3.1751468442846465e-16
+            ],
+            [
+              3.1751468442846465e-16,
+              0.5346641195293599
+            ]
+          ]
+        ]
+      ],
+      "two_body_order": "chemist (pq|rs)",
+      "constant_Eh": 0.26458860546
+    },
+    "provenance": {
+      "generator": "state_and_hamiltonian.generate_molecular_problem",
+      "created_utc": "2026-09-27T18:57:52.994226+00:00",
+      "python": "3.12.3",
+      "system": "Linux",
+      "architecture": "aarch64",
+      "threads": 1,
+      "packages": {
+        "numpy": "2.3.5",
+        "scipy": "1.18.1",
+        "qiskit": "2.2.1",
+        "qiskit-nature": "0.7.2",
+        "pyscf": "2.10.0"
+      },
+      "scf": {
+        "method": "RHF",
+        "initial_guess": "minao",
+        "conv_tol": 1e-12,
+        "conv_tol_grad": 1e-06,
+        "max_cycle": 100,
+        "symmetry": false,
+        "cart": false
+      },
+      "casci": {
+        "solver": "direct_spin1",
+        "conv_tol": 1e-12,
+        "max_cycle": 200,
+        "canonicalization": false
+      },
+      "orbitals": {
+        "coefficients_ao_to_mo": [
+          [
+            0.6683869232301772,
+            0.7534430379340469
+          ],
+          [
+            0.6683869232301776,
+            -0.7534430379340463
+          ]
+        ],
+        "energies_Eh": [
+          -0.2694592236555274,
+          0.10899736954917941
+        ],
+        "occupations": [
+          2.0,
+          0.0
+        ],
+        "phase_convention": "largest-magnitude real AO coefficient positive"
+      }
+    },
+    "validation": {
+      "scf_converged": true,
+      "casci_converged": true,
+      "scf_total_energy_Eh": -0.7837926542773535,
+      "casci_total_energy_Eh": -0.9486411121761857,
+      "casci_electronic_active_energy_Eh": -1.2132297176361857,
+      "mapped_sector_energy_Eh": -0.9486411121761859,
+      "mapped_hf_energy_Eh": -0.7837926542773532,
+      "fci_residual_Eh": 1.1435161601700276e-16,
+      "energy_tolerance_Eh": 1e-09,
+      "absolute_errors": {
+        "mapped_vs_casci_Eh": 1.1102230246251565e-16,
+        "hf_vs_scf_Eh": 2.220446049250313e-16,
+        "constant_vs_casci_Eh": 0.0
+      }
+    }
+  }
+}
