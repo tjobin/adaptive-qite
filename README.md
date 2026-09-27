@@ -27,45 +27,86 @@ preparation.
 
 ## Installation and validation
 
+The QITE runtime does **not** require PySCF, Linux, or WSL:
+
 ```text
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-The complete molecular workflow requires PySCF in a supported environment
-(use Linux/WSL or macOS, not a native Windows PySCF source build).
 Qiskit is pinned to 2.2.1 and Qiskit Nature to 0.7.2. NumPy is constrained below
 2.4 because this Qiskit Nature version's Bravyi-Kitaev mapper uses `np.in1d`.
 
-Core and reference tests do not require PySCF: the molecular-driver test uses
-explicit synthetic integrals, not a substitute presented as physical H2 data.
-For core/reference validation on native Windows:
+The default tests load [real PySCF-generated H2 fixtures](tests/fixtures), validate
+their checksums, integrals, reference energies and offsets, and exercise QITE
+without importing PySCF. Synthetic integrals remain only in isolated mapper tests.
 
-```text
-python -m pip install "numpy>=1.26,<2.4" "scipy>=1.11,<2" qiskit==2.2.1 qiskit-nature==0.7.2 matplotlib==3.10.6
-python -m unittest discover -s tests -v
+### Chemistry generation environment (Linux/WSL)
+
+PySCF 2.10.0 provides Linux and macOS wheels, not Windows wheels. Use a dedicated
+Python 3.12 environment in WSL/Ubuntu 24.04; do not compile PySCF natively on Windows.
+From the repository in a WSL terminal:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-chemistry.txt -c constraints-chemistry-py312.txt
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest discover -s tests/chemistry -v
 ```
 
-## Reproducible molecular benchmark
+The chemistry requirements include the runtime plus PySCF and require a PySCF
+binary wheel. The constraints record the tested Python 3.12 Linux dependency set.
+Keep the environment and PySCF scratch files on the Linux filesystem, not OneDrive.
+The ordinary tests and the chemistry integration suite are deliberately separate;
+the latter fails if PySCF is unavailable rather than skipping real chemistry.
 
-```text
-python main.py --controllers fixed backtracking coefficient fubini_study --initial-dts 0.05 0.1 --distances 0.741 --output out
+## Generate once, run QITE anywhere
+
+### 1. Export validated chemistry (requires PySCF)
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python generate_hamiltonians.py --distances 0.741 2.0 3.0 --output out/problems
 ```
 
-For a bond-distance study, supply more `--distances`. The explicitly defined
-model is H2/STO-3G, two spatial orbitals, `(N_alpha, N_beta) = (1, 1)`,
-Jordan-Wigner encoding, Hartree-Fock initialization, angstrom distances, and
-Hartree energies including nuclear repulsion and active-space constants.
+The CLI exports H2/STO-3G, two spatial orbitals, `(N_alpha, N_beta) = (1, 1)`,
+Jordan-Wigner encoding, RHF initialization, angstrom distances and Hartree energies.
+The generation API also supports closed-shell molecules and contiguous active
+spaces above a frozen core. Open-shell generation is explicitly unsupported.
+
+Export fails on unconverged SCF/FCI or inconsistent reference energies. PySCF CASCI
+is cross-checked against Qiskit Nature active-space reduction plus mapped-sector
+diagonalization, including the nuclear and inactive-space energy offsets.
+
+### 2. Run a portable benchmark (no PySCF)
+
+For example, using a committed fixture on either Windows or Linux:
+
+```text
+python main.py --problems tests/fixtures/h2_sto3g_r0.741_000.json --controllers fixed backtracking coefficient fubini_study --initial-dts 0.05 0.1 --output out
+```
+
+Replace the fixture with an exported JSON file, or pass multiple files after
+`--problems`. The benchmark never invokes chemistry generation, guesses a
+geometry, or substitutes synthetic data when a dependency or input is missing.
 
 The default `--domain-radius 4` covers **all four qubits**. It is an index radius,
 not a domain size or a physically justified correlation length. Set it explicitly
 when studying smaller domains.
 
 Each run saves a distinct JSON record; `summary.csv` collects the results.
-Records include Hamiltonian coefficients/order, initial state, configuration,
-package versions, every accepted and rejected trial, solver spectra, actual domain
-sizes, final state, and symmetry-sector reference diagnostics. Output directories
-are created automatically.
+Records identify the source problem by SHA-256 and distinguish chemistry-generation
+provenance from the QITE runtime environment. They include Hamiltonian coefficients/order,
+initial state, configuration, every accepted and rejected trial, solver spectra,
+actual domain sizes, final state and symmetry-sector reference diagnostics.
+Output directories are created automatically. Reusing the same output directory
+and run filenames replaces those records; use a new directory for each experiment.
+
+The portable file retains geometry, basis, active indices, orbital coefficients,
+energy offsets, active-space integrals, initial determinant, ordered Pauli terms,
+SCF/FCI settings, package versions and independent validation results. The loader
+verifies its checksum, reconstructs the Hamiltonian from the integrals, and
+recomputes the sector reference without PySCF. See
+[real-chemistry validation](docs/CHEMISTRY_VALIDATION.md) for results and limitations.
 
 Cost means attempted sweeps, linear solves, dense QITE blocks evaluated, and
 energy evaluations. Accepted opaque blocks are **not native gates or physical
@@ -78,6 +119,14 @@ It is retrospective, not a ground-state stopping oracle. Inspect fidelity,
 residuals, leakage, failure statuses, and all hyperparameters before comparing runs.
 
 ## API changes
+
+`main.py` now requires `--problems` instead of generating from `--distances`.
+Use `generate_hamiltonians.py --distances ...` first.
+`generate_molecular_problem` returns a validated `MolecularProblem`;
+`load_molecular_problem` loads it without PySCF.
+`build_hamiltonian_and_state` remains a chemistry-only convenience API, now
+requiring converged closed-shell RHF. It does not run the independent CASCI check;
+use the validated generation API for benchmark inputs.
 
 `run_adaptive_qite` now returns a `QITEResult` with named `circuit`, `state`,
 `history`, `trials`, `status`, and `config` fields instead of an ambiguous tuple.

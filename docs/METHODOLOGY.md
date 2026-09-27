@@ -171,6 +171,22 @@ symmetry-resolved claim would require an additional explicit restriction.
 The energy is exact only for the chosen active-space/basis Hamiltonian, including
 its nuclear-repulsion and inactive-space constants, not for the continuum molecule.
 
+Chemistry is generated separately from QITE. Closed-shell PySCF RHF must converge
+before any export. The full MO integrals are passed to Qiskit Nature with an
+explicit chemist-to-physicist index conversion; no integral-order guessing is used.
+ActiveSpaceTransformer and a separate PySCF CASCI calculation reduce the same
+contiguous orbital window. Their total ground energies, HF determinant energies
+and core/nuclear constants must agree within the stored validation tolerance.
+The CASCI eigenvector residual is checked in addition to its convergence flag.
+For full-space H2 this CASCI calculation is FCI in the finite STO-3G basis.
+
+Portable problems retain independent CASCI active-space integrals in chemist
+order, all constant offsets, ordered mapped Pauli terms, the initial determinant,
+model and orbital conventions, settings, package versions and validation results.
+The QITE loader verifies the checksum, reconstructs the Pauli Hamiltonian from
+these integrals and recomputes the particle-sector reference without importing PySCF.
+Checksums detect altered artifacts; they are not signatures or proof of provenance.
+
 Individual Pauli substeps can violate symmetries conserved by their sum.
 Log sector leakage $1-\langle\Pi_{\mathrm{sector}}\rangle$ and **unconditioned**
 ground-space population. Do not silently project or renormalize the state.
@@ -182,6 +198,9 @@ better-than-exact molecular accuracy.
 Every JSON run records the exact Hamiltonian/order, initial state, parameters,
 versions, states, solver diagnostics, and all attempted trials. The CSV reports
 accuracy, leakage, stationarity, termination status, and accepted/rejected work.
+The source-problem SHA-256 is recorded independently of runtime parameters,
+alongside the original chemistry provenance. All controllers therefore consume
+the same exported Hamiltonian rather than regenerating it separately.
 
 `first_target_hit` is the first accepted state simultaneously satisfying the
 absolute energy-error and sector-leakage thresholds. Its cumulative work counts
