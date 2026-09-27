@@ -109,10 +109,21 @@ class QITEResult:
     def energies(self) -> list[float]:
         return [point.energy for point in self.history]
 
-    def to_dict(self) -> dict:
+    def to_dict(self, *, include_spectra: bool = True) -> dict:
         """Serialize measured work, including rejected trials, not hardware cost."""
+        def serialize_trial(trial: Trial) -> dict:
+            values = dict(vars(trial))
+            values["proposal"] = asdict(trial.proposal)
+            values["solves"] = [
+                {key: value for key, value in vars(solve).items()
+                 if include_spectra or key != "eigenvalues"}
+                for solve in trial.solves
+            ]
+            return values
+
         return {
             "result_schema_version": 2,
+            "solver_spectra_included": include_spectra,
             "config": self.config,
             "status": self.status,
             "accepted_steps": len(self.history) - 1,
@@ -125,7 +136,7 @@ class QITEResult:
             "evaluated_blocks": sum(trial.evaluated_blocks for trial in self.trials),
             "accepted_blocks": self.history[-1].accepted_blocks,
             "history": [asdict(point) for point in self.history],
-            "trials": [asdict(trial) for trial in self.trials],
+            "trials": [serialize_trial(trial) for trial in self.trials],
             "final_state_real": self.state.data.real.tolist(),
             "final_state_imag": self.state.data.imag.tolist(),
         }
@@ -338,6 +349,7 @@ def run_adaptive_qite(
     solver_rtol: float = 1e-10,
     solver_atol: float = 1e-12,
     step_error_tolerance: float = 1e-4,
+    max_evaluated_sweeps: int | None = None,
 ) -> QITEResult:
     """Run QITE with explicit termination and complete attempted-work accounting.
 
@@ -361,6 +373,10 @@ def run_adaptive_qite(
         raise ValueError("Require min_dt <= initial_dt <= max_dt.")
     if not isinstance(max_steps, int) or max_steps < 1:
         raise ValueError("max_steps must be a positive integer.")
+    if max_evaluated_sweeps is not None and (
+        type(max_evaluated_sweeps) is not int or max_evaluated_sweeps < 0
+    ):
+        raise ValueError("max_evaluated_sweeps must be a nonnegative integer or None.")
     if controller not in CONTROLLERS:
         raise ValueError(f"Unknown controller: {controller!r}.")
     if not np.isfinite(solver_rtol) or not 0 <= solver_rtol < 1:
@@ -397,6 +413,7 @@ def run_adaptive_qite(
         "energy_increase_tolerance": energy_increase_tolerance,
         "solver_rtol": solver_rtol, "solver_atol": solver_atol,
         "step_error_tolerance": step_error_tolerance,
+        "max_evaluated_sweeps": max_evaluated_sweeps,
         "step_doubling_order": 1, "step_doubling_safety": 0.9,
         "endpoint_policy": "fsum accepted macrosteps; adjust comparable final dt within 2 ulp(T)",
         "units": {"energy": "Eh", "imaginary_time": "1/Eh", "fs_distance": "rad"},
@@ -415,6 +432,11 @@ def run_adaptive_qite(
             status = "stationary"
             break
         if len(history) - 1 >= max_steps:
+            break
+        trial_sweeps = 3 if controller == "step_doubling" else 1
+        if (max_evaluated_sweeps is not None
+                and attempted_sweeps + trial_sweeps > max_evaluated_sweeps):
+            status = "work_cap"
             break
         remaining = total_time - time
         dt, time_constraints = _endpoint_step(time, proposal.dt, total_time)

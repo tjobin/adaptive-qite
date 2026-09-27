@@ -1,0 +1,42 @@
+{
+  "study_version": 1,
+  "description": "Supplementary fixed-step 0.5 control added during the primary study after noticing its fixed grid ended below the adaptive ceiling. Not part of the frozen primary grid.",
+  "problems": [
+    {
+      "path": "../tests/fixtures/h2_sto3g_r0.741_000.json",
+      "sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab"
+    },
+    {
+      "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+      "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+    },
+    {
+      "path": "../tests/fixtures/h2_sto3g_r3_002.json",
+      "sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b"
+    }
+  ],
+  "tasks": {
+    "trajectory": {"total_time": 0.5},
+    "preparation": {"total_time": 8.0}
+  },
+  "shared": {
+    "max_steps": 240,
+    "max_evaluated_sweeps": 240,
+    "domain_radius": 4,
+    "min_dt": 0.000001,
+    "max_dt": 0.5,
+    "residual_tolerance": 0.0,
+    "energy_increase_tolerance": 1e-10,
+    "solver_rtol": 1e-10,
+    "solver_atol": 1e-12
+  },
+  "targets": {
+    "energy_error_Eh": 0.0016,
+    "ground_space_infidelity": 0.001,
+    "sector_leakage": 1e-8,
+    "trajectory_fs_distance": 0.001
+  },
+  "controllers": {
+    "fixed": {"initial_dt": [0.5]}
+  }
+}

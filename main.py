@@ -11,9 +11,35 @@ from typing import Sequence
 import numpy as np
 from qiskit.quantum_info import Statevector
 
-from adaptive_qite import CONTROLLERS, run_adaptive_qite
-from molecular_problem import load_molecular_problem
+from adaptive_qite import CONTROLLERS, QITEResult, run_adaptive_qite
+from molecular_problem import MolecularProblem, load_molecular_problem
 from trajectory import TrajectoryReferences
+
+
+def collect_trajectory(result: QITEResult, problem: MolecularProblem) -> list[dict]:
+    """Reconstruct accepted states and reference metrics without changing the controller."""
+    initial = problem.initial_circuit
+    state = Statevector(initial)
+    references = TrajectoryReferences(problem.hamiltonian, state)
+    consumed = 0
+    points = []
+    for snapshot in result.history:
+        while consumed < snapshot.accepted_blocks:
+            instruction = result.circuit.data[len(initial.data) + consumed]
+            state = state.evolve(
+                instruction.operation,
+                qargs=[result.circuit.find_bit(q).index for q in instruction.qubits],
+            )
+            consumed += 1
+        leakage, population = problem.reference.populations(state)
+        point = references.advance(snapshot.time, snapshot.applied_sweep_dts, state)
+        point.update({
+            "energy_error_Eh": snapshot.energy - problem.reference.energy,
+            "ground_space_population": population,
+            "sector_leakage": leakage,
+        })
+        points.append(point)
+    return points
 
 
 def run_benchmark(args: argparse.Namespace) -> list[dict]:
@@ -36,6 +62,7 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     residual_tolerance=args.residual_tolerance,
                     step_error_tolerance=args.step_error_tolerance,
                     solver_rtol=args.solver_rtol, solver_atol=args.solver_atol,
+                    max_evaluated_sweeps=args.max_evaluated_sweeps,
                 )
                 leakage, population = reference.populations(result.state)
                 error = result.energies[-1] - reference.energy
@@ -58,31 +85,8 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     "energy_error_Eh": error,
                     "energy_error_is_sector_variational": leakage <= args.sector_tolerance,
                 }
-                # Reconstruct accepted prefixes only for reference diagnostics, not the controller.
-                accepted_states = []
-                diagnostic_state = Statevector(initial)
-                references = TrajectoryReferences(H, diagnostic_state)
-                trajectory_points = []
-                consumed = 0
-                for point in result.history:
-                    while consumed < point.accepted_blocks:
-                        instruction = result.circuit.data[len(initial.data) + consumed]
-                        diagnostic_state = diagnostic_state.evolve(
-                            instruction.operation,
-                            qargs=[result.circuit.find_bit(q).index
-                                   for q in instruction.qubits],
-                        )
-                        consumed += 1
-                    sector_leakage, ground_population = reference.populations(diagnostic_state)
-                    accepted_states.append(sector_leakage)
-                    trajectory_point = references.advance(
-                        point.time, point.applied_sweep_dts, diagnostic_state)
-                    trajectory_point.update({
-                        "energy_error_Eh": point.energy - reference.energy,
-                        "ground_space_population": ground_population,
-                        "sector_leakage": sector_leakage,
-                    })
-                    trajectory_points.append(trajectory_point)
+                trajectory_points = collect_trajectory(result, problem)
+                accepted_states = [point["sector_leakage"] for point in trajectory_points]
                 trajectory_summary = {
                     f"{aggregation}_{metric}": (
                         max(point[metric] for point in trajectory_points)
@@ -166,6 +170,8 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
                         default=["fixed", "backtracking", "coefficient"])
     parser.add_argument("--total-time", type=float, default=5.0)
     parser.add_argument("--max-steps", type=int, default=1000)
+    parser.add_argument("--max-evaluated-sweeps", type=int, default=None,
+                        help="Hard work budget, including rejected trials and step-doubling probes.")
     parser.add_argument("--domain-radius", type=int, default=4,
                         help="Index-neighborhood radius; 4 is full-domain for four-qubit H2.")
     parser.add_argument("--target-rotation", type=float, default=0.05)
