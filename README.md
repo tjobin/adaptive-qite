@@ -155,6 +155,42 @@ absolute energy-error threshold (default 1.6 mEh) and the sector-leakage thresho
 It is retrospective, not a ground-state stopping oracle. Inspect fidelity,
 residuals, leakage, failure statuses, and all hyperparameters before comparing runs.
 
+### Controlled controller study
+
+[experiments/h2_controller_grid.json](experiments/h2_controller_grid.json) freezes
+the input digests, settings, targets and budgets for an exploratory comparison.
+It has four settings per policy, three H2 geometries and two separate objectives:
+fixed-time ITE accuracy and ground-state preparation. Unlike the legacy
+energy-only first-hit diagnostic above, the study's primary preparation target
+also requires ground-space population at least 0.999.
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python compare_controllers.py --protocol experiments/h2_controller_grid.json --output out/controller-study
+```
+
+The same command resumes only when protocol, input digests, source hashes and
+environment match. Existing conflicting results are rejected, not overwritten.
+A hard evaluated-sweep budget includes rejected trials and all step-doubling
+probes. A new trial is not started unless its complete cost fits the remaining
+budget. Exact references are used after each run, never to select steps or stop.
+
+Each case retains its full accepted history, trial log, solver rank/cutoff/residual
+diagnostics, reference curves and outcome in compressed JSON. Only the full
+Gram spectra are omitted in these compact records; this does not change
+computation or work accounting. The default standalone benchmark still includes
+spectra. Failures and capped cases remain in the CSV and aggregate denominator.
+Unexpected exceptions abort the study explicitly and completed records remain
+available for resumption.
+
+The protocol, complete records and interpretation are described in
+[CONTROLLER_COMPARISON.md](docs/CONTROLLER_COMPARISON.md). The supplementary
+fixed-step ceiling control is kept separate from the primary grid.
+
+For standalone runs, `--max-evaluated-sweeps` applies the same optional work limit.
+The corresponding termination status is `work_cap`; a budget exhausted at the
+requested endpoint still reports `total_time`. `max_steps` continues to limit
+accepted macrosteps independently.
+
 ## API changes
 
 `main.py` now requires `--problems` instead of generating from `--distances`.

@@ -246,6 +246,9 @@ Statuses are:
 - `stationary`: $r$ meets the configured tolerance. This includes excited eigenstates.
 - `total_time`: the requested imaginary time was reached, including a shorter final step.
 - `step_cap`: the accepted-step budget was exhausted.
+- `work_cap`: the next complete trial would exceed the evaluated-sweep budget.
+  This optional limit includes rejected work and all three step-doubling sweeps;
+  it never starts a partial trial.
 - `step_underflow`: a rejected adaptive trial cannot be reduced further.
 - `time_resolution`: a positive interval cannot advance the represented clock,
   or step doubling cannot represent two equal halves with the original total.
@@ -459,6 +462,17 @@ Accepted history entries contain `applied_sweep_dts`; these preserve the schedul
 needed to reconstruct both the accepted circuit and the product-formula reference.
 The first-target-hit report uses cumulative actual work, not trial count as a
 proxy for sweep count.
+
+`max_evaluated_sweeps` is an optional hard budget. For a common full domain and
+common ordered Hamiltonian it is equivalent to a common number of local solves
+(14 per sweep for the H2 fixtures). The accepted-step cap is a separate safeguard.
+The core solver does not consult exact reference targets when applying either
+limit. Completing the requested time takes precedence over budget termination.
+
+`QITEResult.to_dict(include_spectra=False)` omits only Gram eigenvalue arrays
+and labels the result `solver_spectra_included = false`. Rank, cutoff, retained
+condition number, both local residuals, trials and all counters are unchanged.
+This serialization option does not omit solver work or modify the dynamics.
 
 Historical figures/table are not regenerated or endorsed by this revision.
 There is no supported numerical factor for a robustness or resource improvement.
