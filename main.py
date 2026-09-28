@@ -11,7 +11,7 @@ from typing import Sequence
 import numpy as np
 from qiskit.quantum_info import Statevector
 
-from adaptive_qite import CONTROLLERS, QITEResult, run_adaptive_qite
+from adaptive_qite import ACCEPTANCE_POLICIES, CONTROLLERS, QITEResult, run_adaptive_qite
 from molecular_problem import MolecularProblem, load_molecular_problem
 from development_problems import DevelopmentProblem
 from trajectory import TrajectoryReferences
@@ -66,6 +66,8 @@ def run_benchmark(args: argparse.Namespace) -> list[dict]:
                     step_error_tolerance=args.step_error_tolerance,
                     solver_rtol=args.solver_rtol, solver_atol=args.solver_atol,
                     max_evaluated_sweeps=args.max_evaluated_sweeps,
+                    acceptance_policy=args.acceptance_policy,
+                    fs_acceptance_bound=args.fs_acceptance_bound,
                 )
                 leakage, population = reference.populations(result.state)
                 error = result.energies[-1] - reference.energy
@@ -175,6 +177,10 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--max-steps", type=int, default=1000)
     parser.add_argument("--max-evaluated-sweeps", type=int, default=None,
                         help="Hard work budget, including rejected trials and step-doubling probes.")
+    parser.add_argument("--acceptance-policy", choices=ACCEPTANCE_POLICIES, default="legacy",
+                        help="Legacy policy or independent energy/energy-plus-FS acceptance.")
+    parser.add_argument("--fs-acceptance-bound", type=float, default=None,
+                        help="Independent local arc budget in rad; required only for energy_and_fs.")
     parser.add_argument("--domain-radius", type=int, default=4,
                         help="Index-neighborhood radius; 4 is full-domain for four-qubit H2.")
     parser.add_argument("--target-rotation", type=float, default=0.05)

@@ -2,15 +2,18 @@
 
 import argparse
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import csv
 import gzip
 from hashlib import sha256
 from importlib.metadata import version
 from itertools import product
 import json
+import multiprocessing
 import os
 from pathlib import Path
 import platform
+import time
 
 from adaptive_qite import CONTROLLERS, run_adaptive_qite
 from main import collect_trajectory
@@ -24,6 +27,8 @@ SOURCE_FILES = (
 
 
 def study_cases(protocol: dict) -> list[dict]:
+    if protocol["study_version"] == 3:
+        return proposal_acceptance_cases(protocol)
     if protocol["study_version"] == 2:
         return development_cases(protocol)
     if protocol["study_version"] != 1:
@@ -52,6 +57,46 @@ def study_cases(protocol: dict) -> list[dict]:
                     })
     if not cases:
         raise ValueError("The protocol contains no cases.")
+    return cases
+
+
+def proposal_acceptance_cases(protocol: dict) -> list[dict]:
+    """Physical-time molecular factorial; targets and arc rejection are independent."""
+    if protocol["time_convention"] != "physical_inverse_hartree":
+        raise ValueError("The chemistry factorial must declare physical inverse-Hartree time.")
+    for name in ("initial_steps", "proposal_targets", "fs_acceptance_bounds"):
+        values = protocol[name]
+        if not values or len(values) != len(set(values)):
+            raise ValueError(f"{name} must be nonempty and unique.")
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v < float("inf")
+               for v in values):
+            raise ValueError(f"{name} must contain positive finite numbers.")
+    shared = protocol["shared"]
+    if any(not shared["min_dt"] <= h <= shared["max_dt"] for h in protocol["initial_steps"]):
+        raise ValueError("Initial-step grid is outside the common step bounds.")
+    cases = []
+    for problem in protocol["problems"]:
+        for controller in ("fixed", "backtracking", "growth"):
+            for h in protocol["initial_steps"]:
+                cases.append({
+                    "task": "preparation", "problem": problem, "controller": controller,
+                    "parameters": {"initial_dt": h, "acceptance_policy": "energy"},
+                    "total_time": protocol["total_time"], "block": "baseline",
+                })
+        for controller in ("coefficient", "fubini_study"):
+            for h, target, bound in product(protocol["initial_steps"], protocol["proposal_targets"],
+                                            [None, *protocol["fs_acceptance_bounds"]]):
+                cases.append({
+                    "task": "preparation", "problem": problem, "controller": controller,
+                    "parameters": {
+                        "initial_dt": h, "target_rotation": target,
+                        "acceptance_policy": "energy" if bound is None else "energy_and_fs",
+                        "fs_acceptance_bound": bound,
+                    },
+                    "total_time": protocol["total_time"], "block": "proposal_acceptance",
+                })
+    if not cases or len({content_digest(c) for c in cases}) != len(cases):
+        raise ValueError("Empty or duplicate factorial cases.")
     return cases
 
 
@@ -139,6 +184,25 @@ def score_result(data: dict, targets: dict, task: str) -> dict:
     }
 
 
+def endpoint_score(data: dict, targets: dict, *, energy_only: bool) -> dict:
+    """First-hit resource counters for one declared accuracy endpoint, not controller stopping."""
+    passing = [meets_preparation_target(p, targets, energy_only=energy_only)
+               for p in data["trajectory_points"]]
+    first = next((i for i, passed in enumerate(passing) if passed), None)
+    point = data["history"][first] if first is not None else None
+    return {
+        "hit": first is not None, "first_hit_index": first,
+        "first_hit_time": point["time"] if point is not None else None,
+        "first_hit_linear_solves": point["linear_solves"] if point is not None else None,
+        "first_hit_evaluated_sweeps": point["attempted_sweeps"] if point is not None else None,
+        "first_hit_evaluated_blocks": point["evaluated_blocks"] if point is not None else None,
+        "first_hit_accepted_blocks": point["accepted_blocks"] if point is not None else None,
+        "first_hit_energy_evaluations": point["attempted_trials"] + 1 if point is not None else None,
+        "final_pass": passing[-1],
+        "stays_passed_after_hit": all(passing[first:]) if first is not None else None,
+    }
+
+
 def run_record(case: dict, protocol: dict, problem) -> dict:
     settings = {**protocol["shared"], **case["parameters"],
                 "controller": case["controller"], "total_time": case["total_time"]}
@@ -157,6 +221,13 @@ def run_record(case: dict, protocol: dict, problem) -> dict:
     data["problem_sha256"] = problem.digest
     data["reference_energy" if isinstance(problem, DevelopmentProblem) else "reference_energy_Eh"] = problem.reference.energy
     data["scores"] = score_result(data, targets, case["task"])
+    if protocol["study_version"] == 3:
+        data["endpoints"] = {
+            "energy": endpoint_score(data, targets, energy_only=True),
+            "state": endpoint_score(data, targets, energy_only=False),
+        }
+        data["model"] = problem.model
+        data["targets"] = targets
     data["diagnostic_counts"] = {
         "rejections": dict(Counter(r for t in result.trials for r in t.rejection_reasons)),
         "proposal_constraints": dict(Counter(r for t in result.trials for r in t.proposal.constraints)),
@@ -199,7 +270,54 @@ def summarize(records: list[dict]) -> dict:
             "Minimum successful cost is hindsight tuning on the same cases, not out-of-sample evidence."}
 
 
-def run_study(protocol_path: Path, output: Path) -> dict:
+def _slim_record(record: dict) -> dict:
+    return {key: value for key, value in record.items()
+            if key not in ("history", "trials", "trajectory_points")}
+
+
+def _case_path(output: Path, index: int, case: dict) -> Path:
+    return output / f"{index:03d}_{content_digest(case)[:12]}.json.gz"
+
+
+def _execute_case(index: int, case: dict, protocol: dict, protocol_path: Path,
+                  output: Path, protocol_hash: str) -> dict:
+    path = protocol_path.parent / case["problem"]["path"]
+    problem = (load_development_problem(path, case["problem"]["kind"])
+               if protocol["study_version"] == 2 else load_molecular_problem(path))
+    if problem.digest != case["problem"]["sha256"]:
+        raise ValueError("Input changed during study execution.")
+    record = run_record(case, protocol, problem)
+    record.update({"case": case, "case_sha256": content_digest(case), "protocol_sha256": protocol_hash})
+    destination = _case_path(output, index, case)
+    temporary = destination.with_suffix(destination.suffix + ".tmp")
+    payload = json.dumps(record, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    temporary.write_bytes(gzip.compress(payload, mtime=0))
+    temporary.replace(destination)
+    return _slim_record(record)
+
+
+def _read_case(index: int, case: dict, protocol: dict, output: Path, protocol_hash: str) -> dict:
+    path = _case_path(output, index, case)
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        record = json.load(handle)
+    if (record["case"] != case or record["protocol_sha256"] != protocol_hash
+            or record["case_sha256"] != content_digest(case)):
+        raise ValueError(f"Conflicting cached case: {path.name}.")
+    targets = record.get("targets", protocol["targets"])
+    if record["scores"] != score_result(record, targets, case["task"]):
+        raise ValueError(f"Inconsistent cached scores: {path.name}.")
+    if protocol["study_version"] == 3:
+        expected = {"energy": endpoint_score(record, targets, energy_only=True),
+                    "state": endpoint_score(record, targets, energy_only=False)}
+        if record["endpoints"] != expected:
+            raise ValueError(f"Inconsistent cached endpoint scores: {path.name}.")
+    return _slim_record(record)
+
+
+def run_study(protocol_path: Path, output: Path, *, workers: int = 1) -> dict:
+    if type(workers) is not int or not 1 <= workers <= 2:
+        raise ValueError("workers must be 1 or 2; larger shared-machine loads are not supported.")
+    protocol_path, output = protocol_path.resolve(), output.resolve()
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
     protocol_hash = content_digest(protocol)
     cases = study_cases(protocol)
@@ -214,6 +332,7 @@ def run_study(protocol_path: Path, output: Path) -> dict:
     metadata = {
         "protocol": protocol, "protocol_sha256": protocol_hash, "environment": environment(),
         "expected_cases": len(cases),
+        "workers": workers,
     }
     output.mkdir(parents=True, exist_ok=True)
     manifest = output / "manifest.json"
@@ -224,32 +343,46 @@ def run_study(protocol_path: Path, output: Path) -> dict:
         if any(output.iterdir()):
             raise ValueError("Study output directory is nonempty without a manifest.")
         manifest.write_text(json.dumps(metadata, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    records = []
-    for index, case in enumerate(cases):
-        case_hash = content_digest(case)
-        path = output / f"{index:03d}_{case_hash[:12]}.json.gz"
-        if path.exists():
-            with gzip.open(path, "rt", encoding="utf-8") as handle:
-                record = json.load(handle)
-            if record["case"] != case or record["protocol_sha256"] != protocol_hash:
-                raise ValueError(f"Conflicting cached case: {path.name}.")
-            if record["scores"] != score_result(record, record.get("targets", protocol["targets"]), case["task"]):
-                raise ValueError(f"Inconsistent cached scores: {path.name}.")
-        else:
-            record = run_record(case, protocol, problems[case["problem"]["sha256"]])
-            record.update({"case": case, "case_sha256": case_hash, "protocol_sha256": protocol_hash})
-            temporary = path.with_suffix(path.suffix + ".tmp")
-            payload = json.dumps(record, separators=(",", ":"), allow_nan=False).encode("utf-8")
-            temporary.write_bytes(gzip.compress(payload, mtime=0))
-            temporary.replace(path)
-        records.append({key: value for key, value in record.items()
-                        if key not in ("history", "trials", "trajectory_points")})
-        print(f"{index + 1}/{len(cases)} {case['task']} {case['controller']} "
+    records = {}
+    pending = []
+    started = time.monotonic()
+
+    def accept(index: int, record: dict) -> None:
+        records[index] = record
+        case = record["case"]
+        print(f"{len(records)}/{len(cases)} case={index:04d} {case['task']} {case['controller']} "
               f"{case['parameters']} {Path(case['problem']['path']).name}: "
               f"{record['status']}, success={record['scores']['success']}, "
-              f"cost={record['scores']['comparison_cost']}, "
-              f"evaluated_sweeps={record['attempted_sweeps']}", flush=True)
-    aggregate = summarize(records)
+              f"cost={record['scores']['comparison_cost']}, sweeps={record['attempted_sweeps']}",
+              flush=True)
+        progress = {"completed": len(records), "expected": len(cases),
+                    "elapsed_seconds_this_launch": time.monotonic() - started,
+                    "protocol_sha256": protocol_hash, "complete": len(records) == len(cases)}
+        temporary = output / "progress.json.tmp"
+        temporary.write_text(json.dumps(progress, indent=2) + "\n", encoding="utf-8")
+        temporary.replace(output / "progress.json")
+
+    for index, case in enumerate(cases):
+        if _case_path(output, index, case).exists():
+            accept(index, _read_case(index, case, protocol, output, protocol_hash))
+        else:
+            pending.append((index, case))
+    if workers == 1:
+        for index, case in pending:
+            accept(index, _execute_case(index, case, protocol, protocol_path, output, protocol_hash))
+    else:
+        with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("spawn")) as executor:
+            futures = {executor.submit(_execute_case, index, case, protocol, protocol_path,
+                                        output, protocol_hash): index for index, case in pending}
+            try:
+                for future in as_completed(futures):
+                    accept(futures[future], future.result())
+            except BaseException:
+                for future in futures:
+                    future.cancel()
+                raise
+    ordered = [records[index] for index in range(len(cases))]
+    aggregate = summarize(ordered)
     (output / "aggregate.json").write_text(json.dumps(aggregate, indent=2, allow_nan=False) + "\n",
                                          encoding="utf-8")
     rows = [{
@@ -261,7 +394,9 @@ def run_study(protocol_path: Path, output: Path) -> dict:
         **{key: r[key] for key in ("attempted_trials", "attempted_sweeps", "accepted_steps",
                                    "accepted_sweeps", "linear_solves", "energy_evaluations",
                                    "evaluated_blocks", "accepted_blocks", "step_error_evaluations")},
-    } for r in records]
+        **{f"{endpoint}_{key}": value for endpoint, score in r.get("endpoints", {}).items()
+           for key, value in score.items()},
+    } for r in ordered]
     with (output / "summary.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
@@ -273,5 +408,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=Path("experiments") / "h2_controller_grid.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--workers", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
-    run_study(args.protocol, args.output)
+    run_study(args.protocol, args.output, workers=args.workers)

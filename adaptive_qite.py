@@ -18,6 +18,8 @@ from trajectory import projective_distance
 
 Controller = Literal["fixed", "backtracking", "coefficient", "fubini_study", "step_doubling", "growth"]
 CONTROLLERS = ("fixed", "backtracking", "coefficient", "fubini_study", "step_doubling", "growth")
+AcceptancePolicy = Literal["legacy", "energy", "energy_and_fs"]
+ACCEPTANCE_POLICIES = ("legacy", "energy", "energy_and_fs")
 
 
 @dataclass
@@ -355,6 +357,8 @@ def run_adaptive_qite(
     shrink_factor: float = 0.5,
     rejection_factor: float = 0.5,
     energy_backtracking: bool = True,
+    acceptance_policy: AcceptancePolicy = "legacy",
+    fs_acceptance_bound: float | None = None,
 ) -> QITEResult:
     """Run QITE with explicit termination and complete attempted-work accounting.
 
@@ -363,6 +367,8 @@ def run_adaptive_qite(
     ``fixed`` never backtracks. ``backtracking`` isolates energy backtracking alone.
     ``step_doubling`` compares one full sweep with two halves and accepts the halves.
     ``growth`` grows geometrically with no state-dependent proposal signal.
+    ``legacy`` preserves historical acceptance. Explicit policies separate
+    coefficient/FS proposals from a shared, independent local FS arc bound.
     A small full-H residual means stationarity, not certified ground-state preparation.
     """
     positive = {"initial_dt": initial_dt, "min_dt": min_dt, "max_dt": max_dt,
@@ -377,6 +383,25 @@ def run_adaptive_qite(
             raise ValueError(f"{name} must be finite and in (0, 1).")
     if type(energy_backtracking) is not bool:
         raise ValueError("energy_backtracking must be a boolean.")
+    if acceptance_policy not in ACCEPTANCE_POLICIES:
+        raise ValueError("Unknown acceptance policy.")
+    if acceptance_policy != "legacy":
+        if controller not in ("coefficient", "fubini_study", "fixed", "backtracking", "growth"):
+            raise ValueError("Explicit acceptance policies do not apply to step doubling.")
+        if not energy_backtracking:
+            raise ValueError("Explicit acceptance policies require the shared energy safeguard.")
+        if controller == "fixed" and acceptance_policy != "energy":
+            raise ValueError("A fixed-step baseline cannot have an adaptive arc safeguard.")
+    if acceptance_policy == "energy_and_fs":
+        if (fs_acceptance_bound is None or isinstance(fs_acceptance_bound, bool)
+                or not np.isfinite(fs_acceptance_bound) or fs_acceptance_bound <= 0):
+            raise ValueError("energy_and_fs requires a positive finite fs_acceptance_bound.")
+    elif fs_acceptance_bound is not None:
+        raise ValueError("Specify fs_acceptance_bound only with energy_and_fs.")
+    effective_fs_bound = (
+        target_rotation if acceptance_policy == "legacy" and controller == "fubini_study"
+        else fs_acceptance_bound if acceptance_policy == "energy_and_fs" else None
+    )
     for name, value in {"total_time": total_time,
                         "residual_tolerance": residual_tolerance,
                         "energy_increase_tolerance": energy_increase_tolerance}.items():
@@ -429,6 +454,8 @@ def run_adaptive_qite(
         "max_evaluated_sweeps": max_evaluated_sweeps,
         "growth_factor": growth_factor, "shrink_factor": shrink_factor,
         "rejection_factor": rejection_factor, "energy_backtracking": energy_backtracking,
+        "acceptance_policy": acceptance_policy,
+        "fs_acceptance_bound": fs_acceptance_bound, "effective_fs_bound": effective_fs_bound,
         "step_doubling_order": 1, "step_doubling_safety": 0.9,
         "endpoint_policy": "fsum accepted macrosteps; adjust comparable final dt within 2 ulp(T)",
         "units": {"energy": "Eh", "imaginary_time": "1/Eh", "fs_distance": "rad"},
@@ -491,7 +518,7 @@ def run_adaptive_qite(
         new_energy, new_residual = _energy_and_residual(sweep.state, h_matrix)
         change = new_energy - energy
         rejections = []
-        if controller == "fubini_study" and arc > target_rotation * (1 + 1e-12):
+        if effective_fs_bound is not None and arc > effective_fs_bound * (1 + 1e-12):
             rejections.append("fs_path_bound")
         if error_estimate is not None and error_estimate > step_error_tolerance:
             rejections.append("step_error")
