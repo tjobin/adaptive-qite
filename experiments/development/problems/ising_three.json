@@ -1,0 +1,38 @@
+{
+  "sha256": "d4400928f2ff0733e7e088fec1d812b786c920a063e09c3d13c6e4684b9e4783",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_three",
+    "family": "inhomogeneous_ising",
+    "hamiltonian": [
+      [
+        "ZZI",
+        -1
+      ],
+      [
+        "IZZ",
+        -1
+      ],
+      [
+        "XII",
+        -0.8
+      ],
+      [
+        "IXI",
+        -1.1
+      ],
+      [
+        "IIX",
+        -0.6
+      ],
+      [
+        "ZII",
+        0.17
+      ]
+    ],
+    "initial": {
+      "bitstring": "000"
+    },
+    "role": "development_performance"
+  }
+}

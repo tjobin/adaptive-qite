@@ -1,0 +1,30 @@
+{
+  "sha256": "16c201babf7dbcc0f336ccd333d36d7470d837ea2eca4a5644aad334020142c8",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_two_scale",
+    "family": "ising",
+    "hamiltonian": [
+      [
+        "ZZ",
+        -10
+      ],
+      [
+        "IX",
+        -7.0
+      ],
+      [
+        "XI",
+        -7.0
+      ],
+      [
+        "ZI",
+        1.3
+      ]
+    ],
+    "initial": {
+      "bitstring": "00"
+    },
+    "role": "mechanism_scale"
+  }
+}

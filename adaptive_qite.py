@@ -16,8 +16,8 @@ from qiskit.quantum_info import SparsePauliOp, Statevector, partial_trace
 
 from trajectory import projective_distance
 
-Controller = Literal["fixed", "backtracking", "coefficient", "fubini_study", "step_doubling"]
-CONTROLLERS = ("fixed", "backtracking", "coefficient", "fubini_study", "step_doubling")
+Controller = Literal["fixed", "backtracking", "coefficient", "fubini_study", "step_doubling", "growth"]
+CONTROLLERS = ("fixed", "backtracking", "coefficient", "fubini_study", "step_doubling", "growth")
 
 
 @dataclass
@@ -315,11 +315,12 @@ def _endpoint_step(time: float, proposed: float, total: float) -> tuple[float, l
 
 def _next_proposal(
     source: str, raw: float, dt: float, min_dt: float, max_dt: float,
+    growth_factor: float = 2.0, shrink_factor: float = 0.5,
 ) -> StepProposal:
     constraints = []
     value = raw
     for lower, upper, low_name, high_name in (
-        (dt / 2, dt * 2, "shrink_limit", "growth_limit"),
+        (dt * shrink_factor, dt * growth_factor, "shrink_limit", "growth_limit"),
         (min_dt, max_dt, "min_dt", "max_dt"),
     ):
         if value < lower:
@@ -350,6 +351,10 @@ def run_adaptive_qite(
     solver_atol: float = 1e-12,
     step_error_tolerance: float = 1e-4,
     max_evaluated_sweeps: int | None = None,
+    growth_factor: float = 2.0,
+    shrink_factor: float = 0.5,
+    rejection_factor: float = 0.5,
+    energy_backtracking: bool = True,
 ) -> QITEResult:
     """Run QITE with explicit termination and complete attempted-work accounting.
 
@@ -357,6 +362,7 @@ def run_adaptive_qite(
     ``fubini_study`` additionally bounds every accepted local substep's arc length.
     ``fixed`` never backtracks. ``backtracking`` isolates energy backtracking alone.
     ``step_doubling`` compares one full sweep with two halves and accepts the halves.
+    ``growth`` grows geometrically with no state-dependent proposal signal.
     A small full-H residual means stationarity, not certified ground-state preparation.
     """
     positive = {"initial_dt": initial_dt, "min_dt": min_dt, "max_dt": max_dt,
@@ -364,6 +370,13 @@ def run_adaptive_qite(
     for name, value in positive.items():
         if not np.isfinite(value) or value <= 0:
             raise ValueError(f"{name} must be positive and finite.")
+    if not np.isfinite(growth_factor) or growth_factor <= 1:
+        raise ValueError("growth_factor must be finite and greater than one.")
+    for name, value in (("shrink_factor", shrink_factor), ("rejection_factor", rejection_factor)):
+        if not np.isfinite(value) or not 0 < value < 1:
+            raise ValueError(f"{name} must be finite and in (0, 1).")
+    if type(energy_backtracking) is not bool:
+        raise ValueError("energy_backtracking must be a boolean.")
     for name, value in {"total_time": total_time,
                         "residual_tolerance": residual_tolerance,
                         "energy_increase_tolerance": energy_increase_tolerance}.items():
@@ -414,6 +427,8 @@ def run_adaptive_qite(
         "solver_rtol": solver_rtol, "solver_atol": solver_atol,
         "step_error_tolerance": step_error_tolerance,
         "max_evaluated_sweeps": max_evaluated_sweeps,
+        "growth_factor": growth_factor, "shrink_factor": shrink_factor,
+        "rejection_factor": rejection_factor, "energy_backtracking": energy_backtracking,
         "step_doubling_order": 1, "step_doubling_safety": 0.9,
         "endpoint_policy": "fsum accepted macrosteps; adjust comparable final dt within 2 ulp(T)",
         "units": {"energy": "Eh", "imaginary_time": "1/Eh", "fs_distance": "rad"},
@@ -480,7 +495,7 @@ def run_adaptive_qite(
             rejections.append("fs_path_bound")
         if error_estimate is not None and error_estimate > step_error_tolerance:
             rejections.append("step_error")
-        if controller != "fixed" and change > energy_increase_tolerance:
+        if controller != "fixed" and energy_backtracking and change > energy_increase_tolerance:
             rejections.append("energy_increase")
         reason = rejections[0] if rejections else "accepted"
         trials.append(Trial(
@@ -493,9 +508,15 @@ def run_adaptive_qite(
             if dt <= floor:
                 status = "step_underflow"
                 break
-            reduced = max(floor, dt / 2)
-            proposal = StepProposal("rejection_halving", reduced, dt / 2,
-                                    ["min_dt"] if reduced > dt / 2 else [])
+            reduced = max(floor, dt * rejection_factor)
+            if reduced >= dt:
+                status = "time_resolution"
+                break
+            proposal = StepProposal(
+                "rejection_halving" if rejection_factor == 0.5 else "rejection_reduction",
+                reduced, dt * rejection_factor,
+                ["min_dt"] if reduced > dt * rejection_factor else [],
+            )
             continue
         qc.compose(sweep.circuit, inplace=True)
         state, energy, residual = sweep.state, new_energy, new_residual
@@ -514,11 +535,16 @@ def run_adaptive_qite(
             score = (sweep.max_coefficient if controller == "coefficient"
                      else sweep.max_fs_speed)
             suggested = target_rotation / score if score > 0 else math.inf
-            proposal = _next_proposal(controller, suggested, dt, min_dt, max_dt)
+            proposal = _next_proposal(controller, suggested, dt, min_dt, max_dt,
+                                      growth_factor, shrink_factor)
         elif controller == "step_doubling" and error_estimate is not None:
             factor = (0.9 * math.sqrt(step_error_tolerance / error_estimate)
                       if error_estimate > 0 else math.inf)
-            proposal = _next_proposal("step_doubling", dt * factor, dt, min_dt, max_dt)
+            proposal = _next_proposal("step_doubling", dt * factor, dt, min_dt, max_dt,
+                                      growth_factor, shrink_factor)
+        elif controller == "growth":
+            proposal = _next_proposal("growth", dt * growth_factor, dt, min_dt, max_dt,
+                                      growth_factor, shrink_factor)
     result = QITEResult(qc, state, history, trials, status, config)
     if filename is not None:
         result.save(filename)

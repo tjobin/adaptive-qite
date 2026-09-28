@@ -1,0 +1,34 @@
+{
+  "sha256": "f4ccd0f825a5502f3d6b36d0d9c106a0d08f6b08f7ecd5a615011e11d81a7bed",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_two_shift",
+    "family": "ising",
+    "hamiltonian": [
+      [
+        "ZZ",
+        -1
+      ],
+      [
+        "IX",
+        -0.7
+      ],
+      [
+        "XI",
+        -0.7
+      ],
+      [
+        "ZI",
+        0.13
+      ],
+      [
+        "II",
+        7.0
+      ]
+    ],
+    "initial": {
+      "bitstring": "00"
+    },
+    "role": "mechanism_shift"
+  }
+}

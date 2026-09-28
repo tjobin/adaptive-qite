@@ -1,0 +1,30 @@
+{
+  "sha256": "d548b3fcdf40c8f81c95b19f08c3e911be1c7fbfc519bf508bfe25fd0964230c",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_two_reverse",
+    "family": "ising",
+    "hamiltonian": [
+      [
+        "ZI",
+        0.13
+      ],
+      [
+        "XI",
+        -0.7
+      ],
+      [
+        "IX",
+        -0.7
+      ],
+      [
+        "ZZ",
+        -1
+      ]
+    ],
+    "initial": {
+      "bitstring": "00"
+    },
+    "role": "mechanism_reverse"
+  }
+}

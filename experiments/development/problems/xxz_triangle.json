@@ -1,0 +1,62 @@
+{
+  "sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+  "content": {
+    "problem_version": 1,
+    "name": "xxz_triangle",
+    "family": "frustrated_xxz",
+    "hamiltonian": [
+      [
+        "XXI",
+        1
+      ],
+      [
+        "YYI",
+        1
+      ],
+      [
+        "ZZI",
+        0.6
+      ],
+      [
+        "IXX",
+        0.7
+      ],
+      [
+        "IYY",
+        0.7
+      ],
+      [
+        "IZZ",
+        0.42
+      ],
+      [
+        "XIX",
+        0.4
+      ],
+      [
+        "YIY",
+        0.4
+      ],
+      [
+        "ZIZ",
+        0.24
+      ],
+      [
+        "ZII",
+        0.17
+      ],
+      [
+        "IIX",
+        0.11
+      ]
+    ],
+    "initial": {
+      "ry_angles": [
+        0.4,
+        1.1,
+        -0.7
+      ]
+    },
+    "role": "development_performance"
+  }
+}

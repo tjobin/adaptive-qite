@@ -1,0 +1,30 @@
+{
+  "sha256": "e8b772ac6dded0be2a9e4d3bf903a355c7fd969fdfe25806bfc4b072e130de6b",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_two_spectator",
+    "family": "ising",
+    "hamiltonian": [
+      [
+        "IZZ",
+        -1
+      ],
+      [
+        "IIX",
+        -0.7
+      ],
+      [
+        "IXI",
+        -0.7
+      ],
+      [
+        "IZI",
+        0.13
+      ]
+    ],
+    "initial": {
+      "bitstring": "000"
+    },
+    "role": "mechanism_spectator"
+  }
+}

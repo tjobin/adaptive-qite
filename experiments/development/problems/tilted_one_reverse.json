@@ -1,0 +1,22 @@
+{
+  "sha256": "487b5162c78338acc2743716a4158328ee4bb19c6e6157b43b8f829ea9a0ca46",
+  "content": {
+    "problem_version": 1,
+    "name": "tilted_one_reverse",
+    "family": "one_qubit",
+    "hamiltonian": [
+      [
+        "Z",
+        0.3
+      ],
+      [
+        "X",
+        1
+      ]
+    ],
+    "initial": {
+      "bitstring": "0"
+    },
+    "role": "mechanism_reverse"
+  }
+}

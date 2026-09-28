@@ -13,10 +13,11 @@ from qiskit.quantum_info import Statevector
 
 from adaptive_qite import CONTROLLERS, QITEResult, run_adaptive_qite
 from molecular_problem import MolecularProblem, load_molecular_problem
+from development_problems import DevelopmentProblem
 from trajectory import TrajectoryReferences
 
 
-def collect_trajectory(result: QITEResult, problem: MolecularProblem) -> list[dict]:
+def collect_trajectory(result: QITEResult, problem: MolecularProblem | DevelopmentProblem) -> list[dict]:
     """Reconstruct accepted states and reference metrics without changing the controller."""
     initial = problem.initial_circuit
     state = Statevector(initial)
@@ -38,6 +39,8 @@ def collect_trajectory(result: QITEResult, problem: MolecularProblem) -> list[di
             "ground_space_population": population,
             "sector_leakage": leakage,
         })
+        if isinstance(problem, DevelopmentProblem):
+            point["energy_error"] = point.pop("energy_error_Eh")
         points.append(point)
     return points
 

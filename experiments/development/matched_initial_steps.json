@@ -1,0 +1,174 @@
+{
+  "study_version": 2,
+  "description": "Development data only; no held-out confirmation.",
+  "normalization": "(H-cI)/Lambda, Lambda=sum of absolute merged nonidentity Pauli coefficients",
+  "shared": {
+    "initial_dt": 0.03,
+    "target_rotation": 0.03,
+    "step_error_tolerance": 0.0001,
+    "min_dt": 1e-08,
+    "max_dt": 10.0,
+    "growth_factor": 2.0,
+    "shrink_factor": 0.5,
+    "rejection_factor": 0.5,
+    "energy_backtracking": true,
+    "domain_radius": 4,
+    "max_steps": 120,
+    "max_evaluated_sweeps": 120,
+    "residual_tolerance": 0.0,
+    "energy_increase_tolerance": 1e-10,
+    "solver_rtol": 1e-10,
+    "solver_atol": 1e-12
+  },
+  "targets": {
+    "energy_error": 0.001,
+    "ground_space_infidelity": 0.001,
+    "sector_leakage": 1e-08,
+    "trajectory_fs_distance": 0.001
+  },
+  "molecular_energy_tolerance_Eh": 0.0016,
+  "analysis_policy": {
+    "budgets_evaluated_sweeps": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "useful_coverage": 0.8,
+    "useful_cost_inflation": 2.0,
+    "joint_seed": 20260927,
+    "population": "finite deterministic development grid; not a probability distribution",
+    "cost_ratios": "paired within each problem, never pool raw solve counts across dimensions"
+  },
+  "problems": [
+    {
+      "path": "problems/tilted_one.json",
+      "sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/weak_mixing.json",
+      "sha256": "e30a78982c9fd4b14e4a299b2e5f584d4a419f641b88e76f01c01645777bb3f4",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/ising_two.json",
+      "sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/ising_three.json",
+      "sha256": "d4400928f2ff0733e7e088fec1d812b786c920a063e09c3d13c6e4684b9e4783",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/xxz_triangle.json",
+      "sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "kind": "pauli"
+    },
+    {
+      "path": "../../tests/fixtures/h2_sto3g_r2_001.json",
+      "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "kind": "molecule"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "matched_initial",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "fixed": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        },
+        "backtracking": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        },
+        "growth": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        },
+        "coefficient": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        },
+        "fubini_study": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        },
+        "step_doubling": {
+          "initial_dt": [
+            0.0001,
+            0.00031622776601683794,
+            0.001,
+            0.0031622776601683794,
+            0.01,
+            0.03162277660168379,
+            0.1,
+            0.31622776601683794,
+            1.0,
+            3.1622776601683795,
+            10.0
+          ]
+        }
+      }
+    }
+  ]
+}

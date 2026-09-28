@@ -1,0 +1,26 @@
+{
+  "sha256": "76c186ac614fd4aa833e4beb76fc06fa8cbac6845977c2b3d0f6cae0aeae98ff",
+  "content": {
+    "problem_version": 1,
+    "name": "tilted_one_shift",
+    "family": "one_qubit",
+    "hamiltonian": [
+      [
+        "X",
+        1
+      ],
+      [
+        "Z",
+        0.3
+      ],
+      [
+        "I",
+        7.0
+      ]
+    ],
+    "initial": {
+      "bitstring": "0"
+    },
+    "role": "mechanism_shift"
+  }
+}

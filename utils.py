@@ -36,7 +36,7 @@ class SectorReference:
     energy: float
     sector_basis: np.ndarray
     ground_states: np.ndarray
-    num_particles: tuple[int, int]
+    num_particles: tuple[int, int] | None
 
     def populations(self, state: Statevector) -> tuple[float, float]:
         """Return sector leakage and unconditioned ground-space population."""

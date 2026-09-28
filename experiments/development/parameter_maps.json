@@ -1,0 +1,423 @@
+{
+  "study_version": 2,
+  "description": "Development data only; no held-out confirmation.",
+  "normalization": "(H-cI)/Lambda, Lambda=sum of absolute merged nonidentity Pauli coefficients",
+  "shared": {
+    "initial_dt": 0.03,
+    "target_rotation": 0.03,
+    "step_error_tolerance": 0.0001,
+    "min_dt": 1e-08,
+    "max_dt": 10.0,
+    "growth_factor": 2.0,
+    "shrink_factor": 0.5,
+    "rejection_factor": 0.5,
+    "energy_backtracking": true,
+    "domain_radius": 4,
+    "max_steps": 120,
+    "max_evaluated_sweeps": 120,
+    "residual_tolerance": 0.0,
+    "energy_increase_tolerance": 1e-10,
+    "solver_rtol": 1e-10,
+    "solver_atol": 1e-12
+  },
+  "targets": {
+    "energy_error": 0.001,
+    "ground_space_infidelity": 0.001,
+    "sector_leakage": 1e-08,
+    "trajectory_fs_distance": 0.001
+  },
+  "molecular_energy_tolerance_Eh": 0.0016,
+  "analysis_policy": {
+    "budgets_evaluated_sweeps": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "useful_coverage": 0.8,
+    "useful_cost_inflation": 2.0,
+    "joint_seed": 20260927,
+    "population": "finite deterministic development grid; not a probability distribution",
+    "cost_ratios": "paired within each problem, never pool raw solve counts across dimensions"
+  },
+  "problems": [
+    {
+      "path": "problems/tilted_one.json",
+      "sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/ising_two.json",
+      "sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "kind": "pauli"
+    },
+    {
+      "path": "problems/xxz_triangle.json",
+      "sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "kind": "pauli"
+    }
+  ],
+  "blocks": [
+    {
+      "id": "target_initial",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "target_rotation": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        },
+        "fubini_study": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "target_rotation": [
+            0.0001,
+            0.001,
+            0.01,
+            0.1,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "error_initial",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "step_doubling": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "step_error_tolerance": [
+            1e-06,
+            1e-05,
+            0.0001,
+            0.001
+          ]
+        }
+      }
+    },
+    {
+      "id": "target_ceiling",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "max_dt": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "fubini_study": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "max_dt": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "target_growth",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "growth_factor": [
+            1.25,
+            2.0,
+            4.0
+          ]
+        },
+        "fubini_study": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "growth_factor": [
+            1.25,
+            2.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "target_rejection",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "rejection_factor": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "fubini_study": {
+          "target_rotation": [
+            0.001,
+            0.01,
+            0.1
+          ],
+          "rejection_factor": [
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "id": "initial_growth",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "growth_factor": [
+            1.25,
+            2.0,
+            4.0
+          ]
+        },
+        "fubini_study": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "growth_factor": [
+            1.25,
+            2.0,
+            4.0
+          ]
+        },
+        "growth": {
+          "initial_dt": [
+            0.001,
+            0.03,
+            1.0
+          ],
+          "growth_factor": [
+            1.25,
+            2.0,
+            4.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "shrink_scan",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "shrink_factor": [
+            0.1,
+            0.25,
+            0.5,
+            0.75
+          ]
+        },
+        "fubini_study": {
+          "shrink_factor": [
+            0.1,
+            0.25,
+            0.5,
+            0.75
+          ]
+        }
+      }
+    },
+    {
+      "id": "energy_safeguard",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {
+          "initial_dt": [
+            0.03,
+            1.0,
+            10.0
+          ],
+          "energy_backtracking": [
+            true,
+            false
+          ]
+        },
+        "fubini_study": {
+          "initial_dt": [
+            0.03,
+            1.0,
+            10.0
+          ],
+          "energy_backtracking": [
+            true,
+            false
+          ]
+        },
+        "growth": {
+          "initial_dt": [
+            0.03,
+            1.0,
+            10.0
+          ],
+          "energy_backtracking": [
+            true,
+            false
+          ]
+        }
+      }
+    },
+    {
+      "id": "joint_perturbations",
+      "task": "preparation",
+      "total_time": 128.0,
+      "controllers": {
+        "coefficient": {},
+        "fubini_study": {}
+      },
+      "joint_settings": [
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.0004861826898592267,
+          "max_dt": 2.631328711881951,
+          "growth_factor": 3.9711409762875394,
+          "shrink_factor": 0.5235022350651231,
+          "rejection_factor": 0.673323583546874
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.004066954117438986,
+          "max_dt": 1.8235624072073824,
+          "growth_factor": 2.562086350553253,
+          "shrink_factor": 0.4186813643958009,
+          "rejection_factor": 0.30969015956262363
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.016644433879823516,
+          "max_dt": 1.3368277791451446,
+          "growth_factor": 1.9750139374507125,
+          "shrink_factor": 0.565893479967357,
+          "rejection_factor": 0.5500675788611489
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.0064224759334402335,
+          "max_dt": 1.1228912549230021,
+          "growth_factor": 1.635910388130827,
+          "shrink_factor": 0.20876159901775226,
+          "rejection_factor": 0.44409533806606477
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.030196251736461288,
+          "max_dt": 4.680041135567287,
+          "growth_factor": 2.0649882313032935,
+          "shrink_factor": 0.47363144274068614,
+          "rejection_factor": 0.37225495376474566
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.05403873257440235,
+          "max_dt": 0.45637370503074026,
+          "growth_factor": 3.879941740833437,
+          "shrink_factor": 0.35884599033454145,
+          "rejection_factor": 0.46314180479581013
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.0008610597714341976,
+          "max_dt": 0.8920340020582721,
+          "growth_factor": 3.6355411136760254,
+          "shrink_factor": 0.6393839535533423,
+          "rejection_factor": 0.633834811278339
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.08234974727057023,
+          "max_dt": 0.6391324922931748,
+          "growth_factor": 3.0027596139001185,
+          "shrink_factor": 0.4168539955731768,
+          "rejection_factor": 0.3351695879905315
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.0019285476858562568,
+          "max_dt": 6.108542226224493,
+          "growth_factor": 2.9443021124719637,
+          "shrink_factor": 0.429600404440761,
+          "rejection_factor": 0.27474123760582253
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.14155881596448752,
+          "max_dt": 0.3605700679758589,
+          "growth_factor": 3.883478096717355,
+          "shrink_factor": 0.28252475757033546,
+          "rejection_factor": 0.5161164964264864
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.28277036409975653,
+          "max_dt": 3.418320514439371,
+          "growth_factor": 1.334463048193292,
+          "shrink_factor": 0.3664953223057846,
+          "rejection_factor": 0.45223984550452556
+        },
+        {
+          "initial_dt": 0.03,
+          "target_rotation": 0.0017337624701417229,
+          "max_dt": 9.113577727658422,
+          "growth_factor": 3.7520938168438844,
+          "shrink_factor": 0.7513830900853347,
+          "rejection_factor": 0.375153042226045
+        }
+      ]
+    }
+  ]
+}

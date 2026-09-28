@@ -15,14 +15,17 @@ import platform
 from adaptive_qite import CONTROLLERS, run_adaptive_qite
 from main import collect_trajectory
 from molecular_problem import content_digest, load_molecular_problem
+from development_problems import DevelopmentProblem, load_development_problem
 
 SOURCE_FILES = (
     "adaptive_qite.py", "trajectory.py", "molecular_problem.py", "utils.py",
-    "main.py", "compare_controllers.py",
+    "main.py", "compare_controllers.py", "development_problems.py",
 )
 
 
 def study_cases(protocol: dict) -> list[dict]:
+    if protocol["study_version"] == 2:
+        return development_cases(protocol)
     if protocol["study_version"] != 1:
         raise ValueError("Unsupported controller-study version.")
     allowed_grid_keys = {
@@ -52,9 +55,42 @@ def study_cases(protocol: dict) -> list[dict]:
     return cases
 
 
+def development_cases(protocol: dict) -> list[dict]:
+    allowed = {"initial_dt", "target_rotation", "step_error_tolerance", "max_dt",
+               "growth_factor", "shrink_factor", "rejection_factor", "energy_backtracking"}
+    cases = []
+    for block in protocol["blocks"]:
+        for problem in protocol["problems"]:
+            for controller, grid in block["controllers"].items():
+                if controller not in CONTROLLERS or set(grid) - allowed:
+                    raise ValueError("Invalid development controller grid.")
+                if any(not v or len(v) != len(set(v)) for v in grid.values()):
+                    raise ValueError("Grid dimensions must be nonempty and unique.")
+                settings_list = [dict(zip(grid, values)) for values in product(*grid.values())]
+                if block.get("joint_settings"):
+                    if grid:
+                        raise ValueError("Use either a Cartesian grid or explicit joint settings.")
+                    settings_list = block["joint_settings"]
+                for settings in settings_list:
+                    if set(settings) - allowed:
+                        raise ValueError("Invalid joint settings.")
+                    merged = {**protocol["shared"], **block.get("shared", {}), **settings}
+                    if not merged["min_dt"] <= merged["initial_dt"] <= merged["max_dt"]:
+                        raise ValueError("The protocol contains an invalid initial-step/cap combination.")
+                    cases.append({
+                        "task": block["task"], "problem": problem, "controller": controller,
+                        "parameters": {**block.get("shared", {}), **settings},
+                        "total_time": block["total_time"], "block": block["id"],
+                    })
+    if not cases or len({content_digest(case) for case in cases}) != len(cases):
+        raise ValueError("Empty or duplicate development cases.")
+    return cases
+
+
 def meets_preparation_target(point: dict, targets: dict, *, energy_only: bool = False) -> bool:
+    key = "energy_error" if "energy_error" in point else "energy_error_Eh"
     return (
-        abs(point["energy_error_Eh"]) <= targets["energy_error_Eh"]
+        abs(point[key]) <= targets[key]
         and point["sector_leakage"] <= targets["sector_leakage"]
         and (energy_only or 1 - point["ground_space_population"] <= targets["ground_space_infidelity"])
     )
@@ -73,6 +109,7 @@ def score_result(data: dict, targets: dict, task: str) -> dict:
     # A capped run at an earlier time is not a fixed-time trajectory result.
     completed = data["status"] == "total_time" and last["time"] == data["config"]["total_time"]
     trajectory_success = completed and last["qite_vs_exact_fs_distance"] <= targets["trajectory_fs_distance"]
+    normalized = "energy_error" in last
     return {
         "status": data["status"],
         "reached_horizon": completed,
@@ -93,10 +130,11 @@ def score_result(data: dict, targets: dict, task: str) -> dict:
         "comparison_cost": (
             history[first]["linear_solves"] if task == "preparation" and first is not None
             else data["linear_solves"] if task == "trajectory" and trajectory_success else None),
-        "final_energy_error_Eh": last["energy_error_Eh"],
+        ("final_energy_error" if normalized else "final_energy_error_Eh"): last[
+            "energy_error" if normalized else "energy_error_Eh"],
         "final_ground_space_infidelity": 1 - last["ground_space_population"],
         "final_sector_leakage": last["sector_leakage"],
-        "final_residual_norm_Eh": history[-1]["residual_norm"],
+        ("final_residual_norm" if normalized else "final_residual_norm_Eh"): history[-1]["residual_norm"],
         "final_trajectory_error_at_actual_time": last["qite_vs_exact_fs_distance"],
     }
 
@@ -106,10 +144,19 @@ def run_record(case: dict, protocol: dict, problem) -> dict:
                 "controller": case["controller"], "total_time": case["total_time"]}
     result = run_adaptive_qite(problem.hamiltonian, problem.initial_circuit, **settings)
     data = result.to_dict(include_spectra=False)
+    targets = dict(protocol["targets"])
+    if isinstance(problem, DevelopmentProblem):
+        data["config"]["units"] = {
+            "energy": "Lambda (normalized)", "imaginary_time": "s=Lambda*tau", "fs_distance": "rad",
+        }
+        if problem.model["kind"] == "normalized_molecule":
+            targets["energy_error"] = protocol["molecular_energy_tolerance_Eh"] / problem.model["normalization_scale"]
+        data["model"] = problem.model
+        data["targets"] = targets
     data["trajectory_points"] = collect_trajectory(result, problem)
     data["problem_sha256"] = problem.digest
-    data["reference_energy_Eh"] = problem.reference.energy
-    data["scores"] = score_result(data, protocol["targets"], case["task"])
+    data["reference_energy" if isinstance(problem, DevelopmentProblem) else "reference_energy_Eh"] = problem.reference.energy
+    data["scores"] = score_result(data, targets, case["task"])
     data["diagnostic_counts"] = {
         "rejections": dict(Counter(r for t in result.trials for r in t.rejection_reasons)),
         "proposal_constraints": dict(Counter(r for t in result.trials for r in t.proposal.constraints)),
@@ -134,10 +181,10 @@ def summarize(records: list[dict]) -> dict:
     groups = {}
     for record in records:
         case = record["case"]
-        key = (case["task"], case["problem"]["sha256"], case["controller"])
+        key = (case["task"], case["problem"]["sha256"], case["controller"], case.get("block"))
         groups.setdefault(key, []).append(record)
     rows = []
-    for (task, digest, controller), group in groups.items():
+    for (task, digest, controller, block), group in groups.items():
         costs = [r["scores"]["comparison_cost"] for r in group if r["scores"]["success"]]
         rows.append({
             "task": task, "problem_sha256": digest, "controller": controller,
@@ -145,6 +192,7 @@ def summarize(records: list[dict]) -> dict:
             "minimum_successful_cost": min(costs) if costs else None,
             "maximum_successful_cost": max(costs) if costs else None,
             "statuses": dict(Counter(r["status"] for r in group)),
+            **({"block": block} if block is not None else {}),
         })
     return {"cases": len(records), "groups": rows,
             "interpretation": "Success counts are deterministic grid coverage, not probabilities. "
@@ -157,7 +205,9 @@ def run_study(protocol_path: Path, output: Path) -> dict:
     cases = study_cases(protocol)
     problems = {}
     for spec in protocol["problems"]:
-        problem = load_molecular_problem(protocol_path.parent / spec["path"])
+        path = protocol_path.parent / spec["path"]
+        problem = (load_development_problem(path, spec["kind"]) if protocol["study_version"] == 2
+                   else load_molecular_problem(path))
         if problem.digest != spec["sha256"]:
             raise ValueError("A protocol input digest does not match its frozen fixture.")
         problems[problem.digest] = problem
@@ -183,7 +233,7 @@ def run_study(protocol_path: Path, output: Path) -> dict:
                 record = json.load(handle)
             if record["case"] != case or record["protocol_sha256"] != protocol_hash:
                 raise ValueError(f"Conflicting cached case: {path.name}.")
-            if record["scores"] != score_result(record, protocol["targets"], case["task"]):
+            if record["scores"] != score_result(record, record.get("targets", protocol["targets"]), case["task"]):
                 raise ValueError(f"Inconsistent cached scores: {path.name}.")
         else:
             record = run_record(case, protocol, problems[case["problem"]["sha256"]])
@@ -204,6 +254,7 @@ def run_study(protocol_path: Path, output: Path) -> dict:
                                          encoding="utf-8")
     rows = [{
         "task": r["case"]["task"], "problem": Path(r["case"]["problem"]["path"]).name,
+        **({"block": r["case"]["block"]} if "block" in r["case"] else {}),
         "controller": r["case"]["controller"],
         "parameters": json.dumps(r["case"]["parameters"], sort_keys=True),
         "case_sha256": r["case_sha256"], **r["scores"],

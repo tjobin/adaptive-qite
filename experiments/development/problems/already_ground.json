@@ -1,0 +1,18 @@
+{
+  "sha256": "5285378af377f503bc765f738c497124a298100586283333a9783e2c688acdc4",
+  "content": {
+    "problem_version": 1,
+    "name": "already_ground",
+    "family": "stationarity_controls",
+    "hamiltonian": [
+      [
+        "Z",
+        1
+      ]
+    ],
+    "initial": {
+      "bitstring": "1"
+    },
+    "role": "already_ground"
+  }
+}

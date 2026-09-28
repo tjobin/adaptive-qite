@@ -1,0 +1,30 @@
+{
+  "sha256": "deea3be490c3f1762d65f250729167cfd10bd2ecc27c985a924021729f01e175",
+  "content": {
+    "problem_version": 1,
+    "name": "ising_two_base",
+    "family": "ising",
+    "hamiltonian": [
+      [
+        "ZZ",
+        -1
+      ],
+      [
+        "IX",
+        -0.7
+      ],
+      [
+        "XI",
+        -0.7
+      ],
+      [
+        "ZI",
+        0.13
+      ]
+    ],
+    "initial": {
+      "bitstring": "00"
+    },
+    "role": "mechanism_base"
+  }
+}

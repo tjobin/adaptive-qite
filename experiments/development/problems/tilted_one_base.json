@@ -1,0 +1,22 @@
+{
+  "sha256": "b826ded7e42bfaa9f6c3d797420ba2bca8304b0fb3b47bf7306631a661e3e745",
+  "content": {
+    "problem_version": 1,
+    "name": "tilted_one_base",
+    "family": "one_qubit",
+    "hamiltonian": [
+      [
+        "X",
+        1
+      ],
+      [
+        "Z",
+        0.3
+      ]
+    ],
+    "initial": {
+      "bitstring": "0"
+    },
+    "role": "mechanism_base"
+  }
+}

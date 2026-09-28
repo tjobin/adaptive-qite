@@ -1,0 +1,22 @@
+{
+  "sha256": "e30a78982c9fd4b14e4a299b2e5f584d4a419f641b88e76f01c01645777bb3f4",
+  "content": {
+    "problem_version": 1,
+    "name": "weak_mixing",
+    "family": "small_initial_overlap",
+    "hamiltonian": [
+      [
+        "Z",
+        1
+      ],
+      [
+        "X",
+        0.05
+      ]
+    ],
+    "initial": {
+      "bitstring": "0"
+    },
+    "role": "development_performance"
+  }
+}

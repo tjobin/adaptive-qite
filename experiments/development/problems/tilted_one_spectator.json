@@ -1,0 +1,22 @@
+{
+  "sha256": "b1109a60feec81b198c92e0a2e3691acc7528bc2c320af21ed4604c47d9752a0",
+  "content": {
+    "problem_version": 1,
+    "name": "tilted_one_spectator",
+    "family": "one_qubit",
+    "hamiltonian": [
+      [
+        "IX",
+        1
+      ],
+      [
+        "IZ",
+        0.3
+      ]
+    ],
+    "initial": {
+      "bitstring": "00"
+    },
+    "role": "mechanism_spectator"
+  }
+}
