@@ -276,6 +276,7 @@ work accounting, acceptance budgets, target scoring and aggregate consistency:
 python -m unittest discover -s tests/experiments -v
 ```
 
-The source-identity audit refers to this recorded study revision. If the solver
-or scoring implementation changes, archive/revise the study rather than treating
-old records as output from the new code.
+The source-identity audit refers to this recorded study revision, archived from
+commit `52def37` in [the source ZIP](../experiments/sources/h2_controller_grid_v1.zip).
+It does not require later solver/scoring implementations to match historical
+source hashes. Old records must not be treated as output from new code.

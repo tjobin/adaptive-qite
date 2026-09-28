@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 import unittest
+from zipfile import ZipFile
 
 from compare_controllers import score_result, study_cases, summarize
 from molecular_problem import content_digest
@@ -87,12 +88,13 @@ class RecordedStudyTests(unittest.TestCase):
     def test_recorded_source_hashes_match_up_to_checkout_line_endings(self):
         output = ROOT / "experiments" / "results" / "h2_controller_grid_v1"
         metadata = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
-        for name, expected in metadata["environment"]["sources"].items():
-            raw = (ROOT / name).read_bytes()
-            lf = raw.replace(b"\r\n", b"\n")
-            candidates = {sha256(raw).hexdigest(), sha256(lf).hexdigest(),
-                          sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
-            self.assertIn(expected, candidates, name)
+        with ZipFile(ROOT / "experiments" / "sources" / "h2_controller_grid_v1.zip") as archive:
+            for name, expected in metadata["environment"]["sources"].items():
+                raw = archive.read(name)
+                lf = raw.replace(b"\r\n", b"\n")
+                candidates = {sha256(raw).hexdigest(), sha256(lf).hexdigest(),
+                              sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
+                self.assertIn(expected, candidates, name)
 
 
 if __name__ == "__main__":
