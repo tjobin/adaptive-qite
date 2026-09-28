@@ -1,0 +1,777 @@
+{
+  "cases": 519,
+  "groups": [
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 15,
+      "successes": 11,
+      "minimum_successful_cost": 4,
+      "maximum_successful_cost": 180,
+      "statuses": {
+        "step_cap": 10,
+        "work_cap": 5
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 15,
+      "successes": 8,
+      "minimum_successful_cost": 6,
+      "maximum_successful_cost": 236,
+      "statuses": {
+        "work_cap": 14,
+        "step_cap": 1
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 15,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 12,
+        "work_cap": 3
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 15,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 14,
+        "step_cap": 1
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 15,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 9,
+        "work_cap": 6
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 15,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 12,
+        "step_cap": 3
+      },
+      "block": "target_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "step_doubling",
+      "settings": 12,
+      "successes": 3,
+      "minimum_successful_cost": 186,
+      "maximum_successful_cost": 216,
+      "statuses": {
+        "work_cap": 12
+      },
+      "block": "error_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "step_doubling",
+      "settings": 12,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 12
+      },
+      "block": "error_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "step_doubling",
+      "settings": 12,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 12
+      },
+      "block": "error_initial"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 170,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 3
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 232,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 9
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 8,
+        "step_cap": 1
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 8,
+        "work_cap": 1
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 6,
+        "step_cap": 3
+      },
+      "block": "target_ceiling"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 170,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 3
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 232,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 9
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 1,
+      "minimum_successful_cost": 408,
+      "maximum_successful_cost": 408,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 3
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 7,
+        "step_cap": 2
+      },
+      "block": "target_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 170,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 3
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 6,
+      "minimum_successful_cost": 20,
+      "maximum_successful_cost": 236,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 9
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 3
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 6,
+        "step_cap": 3
+      },
+      "block": "target_rejection"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 4,
+      "maximum_successful_cost": 84,
+      "statuses": {
+        "work_cap": 6,
+        "step_cap": 3
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 64,
+      "maximum_successful_cost": 88,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 8,
+      "maximum_successful_cost": 56,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 3,
+      "minimum_successful_cost": 212,
+      "maximum_successful_cost": 328,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 8,
+        "step_cap": 1
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 9
+      },
+      "block": "initial_growth"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 4,
+      "successes": 4,
+      "minimum_successful_cost": 58,
+      "maximum_successful_cost": 58,
+      "statuses": {
+        "work_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 4,
+      "successes": 4,
+      "minimum_successful_cost": 72,
+      "maximum_successful_cost": 72,
+      "statuses": {
+        "work_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 4,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 4,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 4,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 4,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 4
+      },
+      "block": "shrink_scan"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 6,
+      "successes": 6,
+      "minimum_successful_cost": 4,
+      "maximum_successful_cost": 92,
+      "statuses": {
+        "work_cap": 2,
+        "step_cap": 4
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 6,
+      "successes": 6,
+      "minimum_successful_cost": 72,
+      "maximum_successful_cost": 92,
+      "statuses": {
+        "work_cap": 6
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "growth",
+      "settings": 6,
+      "successes": 3,
+      "minimum_successful_cost": 8,
+      "maximum_successful_cost": 24,
+      "statuses": {
+        "work_cap": 3,
+        "total_time": 3
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 6,
+      "successes": 1,
+      "minimum_successful_cost": 268,
+      "maximum_successful_cost": 268,
+      "statuses": {
+        "step_cap": 5,
+        "work_cap": 1
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 6,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 6
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "growth",
+      "settings": 6,
+      "successes": 1,
+      "minimum_successful_cost": 340,
+      "maximum_successful_cost": 340,
+      "statuses": {
+        "work_cap": 3,
+        "total_time": 3
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 6,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 3,
+        "work_cap": 2,
+        "total_time": 1
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 6,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 6
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "growth",
+      "settings": 6,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 3,
+        "total_time": 3
+      },
+      "block": "energy_safeguard"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "coefficient",
+      "settings": 12,
+      "successes": 6,
+      "minimum_successful_cost": 18,
+      "maximum_successful_cost": 104,
+      "statuses": {
+        "step_cap": 6,
+        "work_cap": 6
+      },
+      "block": "joint_perturbations"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4348b2fba10c40ec7a03971afaf3401d45a7287f845667a929c3462ae466517e",
+      "controller": "fubini_study",
+      "settings": 12,
+      "successes": 6,
+      "minimum_successful_cost": 18,
+      "maximum_successful_cost": 136,
+      "statuses": {
+        "work_cap": 12
+      },
+      "block": "joint_perturbations"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "coefficient",
+      "settings": 12,
+      "successes": 1,
+      "minimum_successful_cost": 300,
+      "maximum_successful_cost": 300,
+      "statuses": {
+        "step_cap": 11,
+        "work_cap": 1
+      },
+      "block": "joint_perturbations"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "4951f326b645423558a2e92f9159c63ce112c3cdfd82826e017784030c82d467",
+      "controller": "fubini_study",
+      "settings": 12,
+      "successes": 1,
+      "minimum_successful_cost": 308,
+      "maximum_successful_cost": 308,
+      "statuses": {
+        "work_cap": 11,
+        "step_cap": 1
+      },
+      "block": "joint_perturbations"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "coefficient",
+      "settings": 12,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "step_cap": 10,
+        "work_cap": 2
+      },
+      "block": "joint_perturbations"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "75b5e117220a76db3b03fccb16ff0472cdd1a82c5df4e8e7c746a024c9c5db12",
+      "controller": "fubini_study",
+      "settings": 12,
+      "successes": 0,
+      "minimum_successful_cost": null,
+      "maximum_successful_cost": null,
+      "statuses": {
+        "work_cap": 9,
+        "step_cap": 3
+      },
+      "block": "joint_perturbations"
+    }
+  ],
+  "interpretation": "Success counts are deterministic grid coverage, not probabilities. Minimum successful cost is hindsight tuning on the same cases, not out-of-sample evidence."
+}
