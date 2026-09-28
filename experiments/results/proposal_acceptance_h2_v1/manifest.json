@@ -1,0 +1,119 @@
+{
+  "protocol": {
+    "study_version": 3,
+    "description": "Development chemistry factorial separating proposal signal from acceptance. Both accuracy endpoints and overhead thresholds are declared before execution.",
+    "time_convention": "physical_inverse_hartree",
+    "problems": [
+      {
+        "path": "../tests/fixtures/h2_sto3g_r0.741_000.json",
+        "sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab"
+      },
+      {
+        "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+        "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+      },
+      {
+        "path": "../tests/fixtures/h2_sto3g_r3_002.json",
+        "sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b"
+      }
+    ],
+    "initial_steps": [
+      0.0001,
+      0.00031622776601683794,
+      0.001,
+      0.0031622776601683794,
+      0.01,
+      0.03162277660168379,
+      0.1,
+      0.31622776601683794,
+      1.0
+    ],
+    "proposal_targets": [
+      0.001,
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "fs_acceptance_bounds": [
+      0.01,
+      0.03,
+      0.1
+    ],
+    "total_time": 8.0,
+    "shared": {
+      "max_steps": 240,
+      "max_evaluated_sweeps": 240,
+      "domain_radius": 4,
+      "min_dt": 1e-08,
+      "max_dt": 1.0,
+      "growth_factor": 2.0,
+      "shrink_factor": 0.5,
+      "rejection_factor": 0.5,
+      "energy_backtracking": true,
+      "energy_increase_tolerance": 1e-10,
+      "residual_tolerance": 0.0,
+      "solver_rtol": 1e-10,
+      "solver_atol": 1e-12
+    },
+    "targets": {
+      "energy_error_Eh": 0.0016,
+      "ground_space_infidelity": 0.001,
+      "sector_leakage": 1e-08,
+      "trajectory_fs_distance": 0.001
+    },
+    "analysis_policy": {
+      "primary_overhead_ratio": 1.25,
+      "secondary_overhead_ratio": 1.5,
+      "coverage_counts": [
+        9,
+        8
+      ],
+      "endpoints": [
+        "energy",
+        "state"
+      ],
+      "baseline": "fixed at matching molecule and initial physical step",
+      "qualifying_budget_coverage": [
+        "paired_within_overhead",
+        "adaptive_only"
+      ],
+      "strict_ratio_coverage": [
+        "paired_within_overhead"
+      ],
+      "unresolved": "neither succeeds; never a pass or a finite ratio",
+      "failure": "fixed_only or paired_overhead_exceeded",
+      "region": "report all targets/bounds per molecule; never select a different setting per initial step",
+      "secondary_safeguards": "Not in this primary factorial. A separate exploratory protocol is required after primary inspection."
+    }
+  },
+  "protocol_sha256": "b480a7cae0bbf5d28608e569702a67e4559b9351744b26772a9bfae8f9bd8e32",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "qiskit": "2.2.1",
+      "qiskit-nature": "0.7.2"
+    },
+    "sources": {
+      "adaptive_qite.py": "746baa4bf5e025a0f389c22776db1545ecac51f27a27b6e72ece312bbac9d945",
+      "trajectory.py": "b8a82dc4e4dd515fd05cb6bb77ea66cbec8c54cda3a2ccef38088539f9a5afb1",
+      "molecular_problem.py": "e1b4426dbbfd6a42325b47add0643605c7d6d0b994809eaf62d55d2645c1406e",
+      "utils.py": "112a65c0f45fadfd6e7e613f1a6dece87044898ec3014fd68cef09e3b267e94d",
+      "main.py": "e80a8633d5e5ec1b9fc49df1c66a04f7ba30fcc9d23d0fd0c493fbdc96bb41c5",
+      "compare_controllers.py": "66efabea1c68bedaa117f1eefcd6d215d083b9d051cea208d78c6573ea32f9d2",
+      "development_problems.py": "ca51e392dafb146b554dac95c977cf121314e0f5ae71d627626304e51cc15af0"
+    }
+  },
+  "expected_cases": 1593,
+  "workers": 2
+}

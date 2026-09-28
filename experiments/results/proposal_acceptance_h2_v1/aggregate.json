@@ -1,0 +1,220 @@
+{
+  "cases": 1593,
+  "groups": [
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "fixed",
+      "settings": 9,
+      "successes": 5,
+      "minimum_successful_cost": 14,
+      "maximum_successful_cost": 1106,
+      "statuses": {
+        "step_cap": 6,
+        "total_time": 3
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "backtracking",
+      "settings": 9,
+      "successes": 5,
+      "minimum_successful_cost": 14,
+      "maximum_successful_cost": 1106,
+      "statuses": {
+        "step_cap": 5,
+        "work_cap": 3,
+        "total_time": 1
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 14,
+      "maximum_successful_cost": 182,
+      "statuses": {
+        "work_cap": 6,
+        "total_time": 3
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "coefficient",
+      "settings": 252,
+      "successes": 252,
+      "minimum_successful_cost": 14,
+      "maximum_successful_cost": 224,
+      "statuses": {
+        "work_cap": 212,
+        "total_time": 40
+      },
+      "block": "proposal_acceptance"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "controller": "fubini_study",
+      "settings": 252,
+      "successes": 252,
+      "minimum_successful_cost": 14,
+      "maximum_successful_cost": 602,
+      "statuses": {
+        "work_cap": 223,
+        "total_time": 29
+      },
+      "block": "proposal_acceptance"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "fixed",
+      "settings": 9,
+      "successes": 4,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 2282,
+      "statuses": {
+        "step_cap": 6,
+        "total_time": 3
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "backtracking",
+      "settings": 9,
+      "successes": 4,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 2282,
+      "statuses": {
+        "step_cap": 6,
+        "total_time": 1,
+        "work_cap": 2
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 224,
+      "statuses": {
+        "total_time": 8,
+        "work_cap": 1
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "coefficient",
+      "settings": 252,
+      "successes": 252,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 1386,
+      "statuses": {
+        "work_cap": 139,
+        "total_time": 113
+      },
+      "block": "proposal_acceptance"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "controller": "fubini_study",
+      "settings": 252,
+      "successes": 218,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 2352,
+      "statuses": {
+        "step_cap": 33,
+        "total_time": 112,
+        "work_cap": 107
+      },
+      "block": "proposal_acceptance"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "fixed",
+      "settings": 9,
+      "successes": 4,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 2464,
+      "statuses": {
+        "step_cap": 6,
+        "total_time": 3
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "backtracking",
+      "settings": 9,
+      "successes": 4,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 2464,
+      "statuses": {
+        "step_cap": 6,
+        "total_time": 3
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "growth",
+      "settings": 9,
+      "successes": 9,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 238,
+      "statuses": {
+        "work_cap": 3,
+        "total_time": 6
+      },
+      "block": "baseline"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "coefficient",
+      "settings": 252,
+      "successes": 252,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 1232,
+      "statuses": {
+        "total_time": 172,
+        "work_cap": 80
+      },
+      "block": "proposal_acceptance"
+    },
+    {
+      "task": "preparation",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "controller": "fubini_study",
+      "settings": 252,
+      "successes": 221,
+      "minimum_successful_cost": 56,
+      "maximum_successful_cost": 3332,
+      "statuses": {
+        "step_cap": 33,
+        "total_time": 146,
+        "work_cap": 73
+      },
+      "block": "proposal_acceptance"
+    }
+  ],
+  "interpretation": "Success counts are deterministic grid coverage, not probabilities. Minimum successful cost is hindsight tuning on the same cases, not out-of-sample evidence."
+}

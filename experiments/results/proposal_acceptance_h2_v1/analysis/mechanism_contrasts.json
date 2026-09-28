@@ -1,0 +1,5977 @@
+{
+  "protocol_sha256": "b480a7cae0bbf5d28608e569702a67e4559b9351744b26772a9bfae8f9bd8e32",
+  "postprocessing_source_sha256": "dfa526a211741b20e3e07e2c7453107c900a397a62e7a56b18143e47c4e4499b",
+  "cross_molecule_regions": [
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 10,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 10,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 10,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 10,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 3,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 3,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 1,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 1,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 1,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 1,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 3,
+      "adaptive_only_pairs": 5,
+      "unresolved_pairs": 9
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 2,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 0,
+      "strict_measured_pairs": 3,
+      "adaptive_only_pairs": 4,
+      "unresolved_pairs": 10
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 4,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 4,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 4,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 4,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 9,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 8,
+      "strict_measured_pairs": 11,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 5,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 6,
+      "strict_measured_pairs": 6,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 7,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": false,
+      "all_molecules_at_least_eight": false,
+      "worst_molecule_coverage": 7,
+      "strict_measured_pairs": 8,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.25,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "overhead_ratio": 1.5,
+      "molecules": 3,
+      "all_molecules_all_nine": true,
+      "all_molecules_at_least_eight": true,
+      "worst_molecule_coverage": 9,
+      "strict_measured_pairs": 13,
+      "adaptive_only_pairs": 14,
+      "unresolved_pairs": 0
+    }
+  ],
+  "paired_effects": [
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 22,
+        "equal": 41
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 16,
+        "right_cheaper": 9,
+        "equal": 38
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 2.1666666666666665
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 21,
+        "equal": 37,
+        "right_cheaper": 5
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.6666666666666667
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 22,
+        "equal": 41
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.6363636363636364
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 39,
+        "left_cheaper": 24
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 21,
+        "left_cheaper": 42
+      },
+      "median_ratio_both_hit": 0.7272727272727273
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 44,
+        "left_cheaper": 19
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 22,
+        "equal": 41
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 16,
+        "right_cheaper": 9,
+        "equal": 38
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 2.1666666666666665
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 21,
+        "equal": 37,
+        "right_cheaper": 5
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.6666666666666667
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_cheaper": 22,
+        "equal": 41
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.16129032258064516,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.6363636363636364
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 39,
+        "left_cheaper": 24
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 21,
+        "left_cheaper": 42
+      },
+      "median_ratio_both_hit": 0.7272727272727273
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 44,
+        "left_cheaper": 19
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "e4c4b69358d1a0c3221718ac728926c4c813a765027249c5c32a2d1042016aab",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 4,
+        "left_cheaper": 32,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8235294117647058,
+      "minimum_ratio_both_hit": 0.12554112554112554,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 4,
+        "left_cheaper": 14,
+        "right_cheaper": 9,
+        "equal": 36
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.12554112554112554,
+      "maximum_ratio_both_hit": 1.4259259259259258
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 4,
+        "left_cheaper": 20,
+        "right_cheaper": 10,
+        "equal": 29
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.12554112554112554,
+      "maximum_ratio_both_hit": 1.9166666666666667
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 4,
+        "left_cheaper": 32,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8235294117647058,
+      "minimum_ratio_both_hit": 0.12554112554112554,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.15254237288135594
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 16,
+        "left_cheaper": 47
+      },
+      "median_ratio_both_hit": 0.4583333333333333
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 4,
+        "equal": 10,
+        "left_cheaper": 49
+      },
+      "median_ratio_both_hit": 0.2033898305084746
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 4,
+        "equal": 20,
+        "left_cheaper": 39
+      },
+      "median_ratio_both_hit": 0.5925925925925926
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 4,
+        "equal": 59
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 8,
+        "left_cheaper": 28,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8421052631578947,
+      "minimum_ratio_both_hit": 0.1276595744680851,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 9,
+        "left_cheaper": 12,
+        "right_cheaper": 6,
+        "equal": 36
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.6979166666666666,
+      "maximum_ratio_both_hit": 1.2638888888888888
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 9,
+        "left_cheaper": 17,
+        "right_cheaper": 8,
+        "equal": 29
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.1276595744680851,
+      "maximum_ratio_both_hit": 1.5
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 8,
+        "left_cheaper": 28,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8421052631578947,
+      "minimum_ratio_both_hit": 0.1276595744680851,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.14925373134328357
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 16,
+        "left_cheaper": 47
+      },
+      "median_ratio_both_hit": 0.42857142857142855
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 8,
+        "equal": 7,
+        "left_cheaper": 47,
+        "left_only": 1
+      },
+      "median_ratio_both_hit": 0.1625
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 8,
+        "equal": 16,
+        "left_cheaper": 38,
+        "left_only": 1
+      },
+      "median_ratio_both_hit": 0.5080645161290323
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 8,
+        "equal": 55
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 6,
+        "left_cheaper": 30,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8571428571428571,
+      "minimum_ratio_both_hit": 0.1282051282051282,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 6,
+        "left_cheaper": 12,
+        "right_cheaper": 9,
+        "equal": 36
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.1282051282051282,
+      "maximum_ratio_both_hit": 1.3962264150943395
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 6,
+        "left_cheaper": 21,
+        "right_cheaper": 9,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.1282051282051282,
+      "maximum_ratio_both_hit": 1.5384615384615385
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 6,
+        "left_cheaper": 30,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8571428571428571,
+      "minimum_ratio_both_hit": 0.1282051282051282,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.16666666666666666
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 16,
+        "left_cheaper": 47
+      },
+      "median_ratio_both_hit": 0.4642857142857143
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 6,
+        "equal": 8,
+        "left_cheaper": 49
+      },
+      "median_ratio_both_hit": 0.19736842105263158
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 6,
+        "equal": 18,
+        "left_cheaper": 39
+      },
+      "median_ratio_both_hit": 0.5514018691588785
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "energy",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 6,
+        "equal": 57
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": null,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 7,
+        "left_cheaper": 29,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8416666666666667,
+      "minimum_ratio_both_hit": 0.13186813186813187,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 9,
+        "left_cheaper": 9,
+        "right_cheaper": 9,
+        "equal": 36
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.7472527472527473,
+      "maximum_ratio_both_hit": 1.3076923076923077
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 8,
+        "left_cheaper": 19,
+        "right_cheaper": 9,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 1.0,
+      "minimum_ratio_both_hit": 0.13186813186813187,
+      "maximum_ratio_both_hit": 1.3888888888888888
+    },
+    {
+      "contrast": "proposal",
+      "left": "coefficient",
+      "right": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "left_only": 7,
+        "left_cheaper": 29,
+        "equal": 27
+      },
+      "median_ratio_both_hit": 0.8416666666666667,
+      "minimum_ratio_both_hit": 0.13186813186813187,
+      "maximum_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 7,
+        "left_cheaper": 56
+      },
+      "median_ratio_both_hit": 0.1590909090909091
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 16,
+        "left_cheaper": 47
+      },
+      "median_ratio_both_hit": 0.4666666666666667
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "coefficient",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "equal": 63
+      },
+      "median_ratio_both_hit": 1.0
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.01,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 7,
+        "equal": 7,
+        "left_cheaper": 47,
+        "left_only": 2
+      },
+      "median_ratio_both_hit": 0.17857142857142858
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.03,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 7,
+        "equal": 17,
+        "left_cheaper": 38,
+        "left_only": 1
+      },
+      "median_ratio_both_hit": 0.5151515151515151
+    },
+    {
+      "contrast": "acceptance",
+      "left": "energy_only",
+      "right": "energy_and_fs",
+      "policy": "fubini_study",
+      "problem_sha256": "42a8233f75ba09b2020483c63ec69b850985419135d1c1fd9ce7408b79a1882b",
+      "endpoint": "state",
+      "fs_acceptance_bound": 0.1,
+      "pairs": 63,
+      "outcomes": {
+        "neither": 7,
+        "equal": 56
+      },
+      "median_ratio_both_hit": 1.0
+    }
+  ],
+  "baselines": [
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "fixed",
+      "endpoint": "energy",
+      "successes": 5,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 1106,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "fixed",
+      "endpoint": "state",
+      "successes": 5,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 1106,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "backtracking",
+      "endpoint": "energy",
+      "successes": 5,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 1106,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "backtracking",
+      "endpoint": "state",
+      "successes": 5,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 1106,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "growth",
+      "endpoint": "energy",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 182,
+      "failed_initial_steps": []
+    },
+    {
+      "problem": "h2_sto3g_r0.741_000.json",
+      "policy": "growth",
+      "endpoint": "state",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 14,
+      "maximum_successful_solves": 182,
+      "failed_initial_steps": []
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "fixed",
+      "endpoint": "energy",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 1904,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "fixed",
+      "endpoint": "state",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2282,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "backtracking",
+      "endpoint": "energy",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 1904,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "backtracking",
+      "endpoint": "state",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2282,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "growth",
+      "endpoint": "energy",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 224,
+      "failed_initial_steps": []
+    },
+    {
+      "problem": "h2_sto3g_r2_001.json",
+      "policy": "growth",
+      "endpoint": "state",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 224,
+      "failed_initial_steps": []
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "fixed",
+      "endpoint": "energy",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2114,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "fixed",
+      "endpoint": "state",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2464,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "backtracking",
+      "endpoint": "energy",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2114,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "backtracking",
+      "endpoint": "state",
+      "successes": 4,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 2464,
+      "failed_initial_steps": [
+        0.0001,
+        0.00031622776601683794,
+        0.001,
+        0.0031622776601683794,
+        0.01
+      ]
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "growth",
+      "endpoint": "energy",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 238,
+      "failed_initial_steps": []
+    },
+    {
+      "problem": "h2_sto3g_r3_002.json",
+      "policy": "growth",
+      "endpoint": "state",
+      "successes": 9,
+      "settings": 9,
+      "minimum_successful_solves": 56,
+      "maximum_successful_solves": 238,
+      "failed_initial_steps": []
+    }
+  ],
+  "growth_contrasts": [
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 502,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 586,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 542,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 625,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 526,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 609,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 502,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 586,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 6,
+      "pre_hit_unclipped_state_proposals": 147,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 6,
+      "pre_hit_unclipped_state_proposals": 168,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 6,
+        "right_cheaper": 21
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 156,
+      "pre_hit_rejections": {
+        "fs_path_bound": 8
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 6,
+        "right_cheaper": 21
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 177,
+      "pre_hit_rejections": {
+        "fs_path_bound": 8
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 6,
+      "pre_hit_unclipped_state_proposals": 147,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 6,
+      "pre_hit_unclipped_state_proposals": 168,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "coefficient",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 16,
+        "equal": 1,
+        "right_only": 10
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 4149,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 11,
+        "equal": 1,
+        "right_only": 15
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 4325,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 17,
+        "right_only": 10
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 4484,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 9,
+        "right_only": 18
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 4525,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 17,
+        "right_only": 10
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 4341,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 10,
+        "right_only": 17
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 4482,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 16,
+        "equal": 1,
+        "right_only": 10
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 4149,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.001,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 11,
+        "equal": 1,
+        "right_only": 15
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 4325,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 1386,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 1632,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 1499,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 1746,
+      "pre_hit_rejections": {
+        "fs_path_bound": 14
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 1450,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 1696,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 1386,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.003,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 26,
+        "equal": 1
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 1632,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 24,
+        "equal": 3
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 396,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 24,
+        "equal": 3
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 457,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 25,
+        "equal": 2
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 603,
+      "pre_hit_rejections": {
+        "fs_path_bound": 353
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 25,
+        "equal": 2
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 744,
+      "pre_hit_rejections": {
+        "fs_path_bound": 494
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 25,
+        "equal": 2
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 416,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 25,
+        "equal": 2
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 477,
+      "pre_hit_rejections": {
+        "fs_path_bound": 5
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 24,
+        "equal": 3
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 396,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.01,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 24,
+        "equal": 3
+      },
+      "same_pre_hit_schedule": 1,
+      "pre_hit_unclipped_state_proposals": 457,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 9,
+      "pre_hit_unclipped_state_proposals": 113,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 9,
+      "pre_hit_unclipped_state_proposals": 125,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 154,
+      "pre_hit_rejections": {
+        "fs_path_bound": 78
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 193,
+      "pre_hit_rejections": {
+        "fs_path_bound": 117
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 9,
+      "pre_hit_unclipped_state_proposals": 113,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.03,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 9,
+        "right_cheaper": 18
+      },
+      "same_pre_hit_schedule": 9,
+      "pre_hit_unclipped_state_proposals": 125,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.1,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 0.3,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": null,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 625
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.01,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "right_cheaper": 27
+      },
+      "same_pre_hit_schedule": 0,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 716
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 165
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.03,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 5,
+        "right_cheaper": 22
+      },
+      "same_pre_hit_schedule": 5,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {
+        "fs_path_bound": 188
+      }
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "energy",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    },
+    {
+      "policy": "fubini_study",
+      "proposal_target": 1.0,
+      "fs_acceptance_bound": 0.1,
+      "endpoint": "state",
+      "pairs": 27,
+      "outcomes_vs_growth": {
+        "equal": 27
+      },
+      "same_pre_hit_schedule": 27,
+      "pre_hit_unclipped_state_proposals": 0,
+      "pre_hit_rejections": {}
+    }
+  ],
+  "note": "Contrasts hold recorded settings fixed; no new tuning or significance thresholds. Conditional cost ratios exclude one/both-failure pairs, which are separately counted."
+}

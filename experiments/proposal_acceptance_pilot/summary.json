@@ -1,0 +1,164 @@
+{
+  "purpose": "Runtime sizing only; not part of the factorial and not used to choose targets.",
+  "created_utc": "2026-09-28T02:50:52.451939+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux",
+    "architecture": "aarch64",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "qiskit": "2.2.1",
+      "qiskit-nature": "0.7.2"
+    },
+    "sources": {
+      "adaptive_qite.py": "746baa4bf5e025a0f389c22776db1545ecac51f27a27b6e72ece312bbac9d945",
+      "trajectory.py": "b8a82dc4e4dd515fd05cb6bb77ea66cbec8c54cda3a2ccef38088539f9a5afb1",
+      "molecular_problem.py": "e1b4426dbbfd6a42325b47add0643605c7d6d0b994809eaf62d55d2645c1406e",
+      "utils.py": "112a65c0f45fadfd6e7e613f1a6dece87044898ec3014fd68cef09e3b267e94d",
+      "main.py": "e80a8633d5e5ec1b9fc49df1c66a04f7ba30fcc9d23d0fd0c493fbdc96bb41c5",
+      "compare_controllers.py": "66efabea1c68bedaa117f1eefcd6d215d083b9d051cea208d78c6573ea32f9d2",
+      "development_problems.py": "ca51e392dafb146b554dac95c977cf121314e0f5ae71d627626304e51cc15af0"
+    }
+  },
+  "timings": [
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "fixed",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 0.0001,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy",
+          "fs_acceptance_bound": null
+        }
+      },
+      "seconds": 3.69921716,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.15413404833333333
+    },
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "growth",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 1.0,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy",
+          "fs_acceptance_bound": null
+        }
+      },
+      "seconds": 3.2660107259999993,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.13608378024999998
+    },
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "coefficient",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 0.03,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy",
+          "fs_acceptance_bound": null
+        }
+      },
+      "seconds": 3.2438548330000003,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.13516061804166668
+    },
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "fubini_study",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 0.03,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy",
+          "fs_acceptance_bound": null
+        }
+      },
+      "seconds": 3.277212893999998,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.1365505372499999
+    },
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "coefficient",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 0.03,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy_and_fs",
+          "fs_acceptance_bound": 0.01
+        }
+      },
+      "seconds": 3.1885088790000005,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.13285453662500002
+    },
+    {
+      "case": {
+        "task": "preparation",
+        "total_time": 8,
+        "problem": {
+          "path": "../tests/fixtures/h2_sto3g_r2_001.json",
+          "sha256": "100934a6f03d38aee97086f7a49b352e568176ed361897d275cdc82b060f9e56"
+        },
+        "controller": "fubini_study",
+        "block": "runtime_pilot",
+        "parameters": {
+          "initial_dt": 0.03,
+          "target_rotation": 0.03,
+          "acceptance_policy": "energy_and_fs",
+          "fs_acceptance_bound": 0.01
+        }
+      },
+      "seconds": 3.134662373000001,
+      "evaluated_sweeps": 24,
+      "seconds_per_evaluated_sweep": 0.1306109322083334
+    }
+  ],
+  "median_seconds_per_sweep": 0.13562219914583334,
+  "slowest_seconds_per_sweep": 0.15413404833333333,
+  "planned_main_cases": 1593,
+  "planned_main_max_sweeps": 240,
+  "two_worker_median_extrapolation_hours": 7.201538774643751,
+  "two_worker_slowest_extrapolation_hours": 8.1845179665,
+  "caveat": "Extrapolation assumes concurrent throughput; not a runtime guarantee.",
+  "pilot_protocol_sha256": "041429b7b5eec14e7ebdd904d622af029fc6aefcc9a23c1792f925b6feddb15a"
+}

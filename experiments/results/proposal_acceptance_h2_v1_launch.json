@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-09-28T02:54:32.122201+00:00",
+  "state": "complete",
+  "protocol": "experiments/proposal_acceptance_h2.json",
+  "output": "experiments/results/proposal_acceptance_h2_v1",
+  "workers": 2,
+  "completed_utc": "2026-09-28T08:43:33.049993+00:00",
+  "audited_cases": 1593
+}
