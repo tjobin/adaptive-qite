@@ -230,6 +230,12 @@ H2 records are preserved unchanged; their original sources are archived in
 from commit `52def37` so historical source audits do not incorrectly require
 the current implementation to be byte-identical forever.
 
+The completed development study's own runtime sources are now archived from
+commit `1f600df` in [development_v1.zip](../experiments/sources/development_v1.zip).
+Its audits compare these original sources with the manifests; later
+proposal/acceptance changes must not be treated as the code that produced the
+development results.
+
 During this execution, WSL restarted after the mechanism study had completed and
 the other studies had partially completed. There was no captured Python exception
 before interruption. Completed records were retained and validated on resumption;

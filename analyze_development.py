@@ -5,6 +5,7 @@ import gzip
 from hashlib import sha256
 import json
 from pathlib import Path
+from zipfile import ZipFile
 
 import matplotlib
 matplotlib.use("Agg")
@@ -27,13 +28,14 @@ def read_study(name: str, directory: str) -> list[dict]:
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest["protocol_sha256"] != content_digest(protocol):
         raise ValueError("Protocol/manifest mismatch.")
-    for source_name, expected in manifest["environment"]["sources"].items():
-        raw = (ROOT / source_name).read_bytes()
-        lf = raw.replace(b"\r\n", b"\n")
-        candidates = {sha256(raw).hexdigest(), sha256(lf).hexdigest(),
-                      sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
-        if expected not in candidates:
-            raise ValueError(f"Source changed after study execution: {source_name}.")
+    with ZipFile(ROOT / "experiments" / "sources" / "development_v1.zip") as archive:
+        for source_name, expected in manifest["environment"]["sources"].items():
+            raw = archive.read(source_name)
+            lf = raw.replace(b"\r\n", b"\n")
+            candidates = {sha256(raw).hexdigest(), sha256(lf).hexdigest(),
+                          sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}
+            if expected not in candidates:
+                raise ValueError(f"Historical source archive mismatch: {source_name}.")
     cases = study_cases(protocol)
     if len(list(output.glob("*.json.gz"))) != len(cases):
         raise ValueError(f"Incomplete {name} study.")
