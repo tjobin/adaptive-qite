@@ -158,6 +158,18 @@ and retains the reduced step thereafter; it is not described as fixed-step QITE.
 This fourth policy isolates the energy safeguard, which the original report
 identified as a major source of apparent robustness.
 
+The development ablation `growth` requests $h_{\mathrm{raw}}=g h$ without a
+state-dependent score. It uses the same proposal bounds and energy safeguard.
+`growth_factor` $g>1$, `shrink_factor` $0<r<1$, and `rejection_factor` $0<b<1$
+make the previously fixed factors explicit: proposal limits are $[rh,gh]$ and
+rejection retries use $bh$ subject to the floor. Defaults $g=2,r=b=0.5$ preserve
+the previous rules. `energy_backtracking=False` disables only the energy-increase
+test for controlled ablations. Fixed stepping never uses that safeguard.
+Nonadvancing rejection reductions report time-resolution failure.
+All settings are recorded and validated; see the
+[development protocol](DEVELOPMENT_ROBUSTNESS.md) for why their sensitivity is
+tested independently rather than assumed harmless.
+
 ### Step-doubling baseline: numerical error, not motion
 
 Let $\Phi_h$ denote one complete QITE sweep, recomputing each generator as usual.
