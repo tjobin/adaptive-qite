@@ -131,6 +131,24 @@ curvature nor local truncation error.
 
 ### Why maximum local speed?
 
+The preceding description is the original `acceptance_policy="legacy"` behavior.
+The independent proposal/acceptance experiment now exposes:
+
+- `acceptance_policy="energy"`: coefficient and FS proposal policies use the
+  same energy-backtracking test without an FS arc rejection.
+- `acceptance_policy="energy_and_fs"`: both add the same explicitly supplied
+  `fs_acceptance_bound`, independent of the proposal `target_rotation`.
+- `acceptance_policy="legacy"`: only the FS policy imposes an arc bound, using
+  the original shared target. It remains the default for backward compatibility.
+
+The effective bound (or null) is recorded as `effective_fs_bound`. Conflicting
+or ignored bound arguments raise errors. Explicit acceptance requires energy
+backtracking enabled; fixed stepping remains truly fixed and cannot be assigned
+an adaptive arc guard. Step doubling retains its original acceptance policy.
+The proposal score, local QITE solve, smoothing and rejection-factor rules are
+unchanged. This factorial distinguishes geometric **step prediction** from
+strict geometric **acceptance**, which earlier complete-policy comparisons mixed.
+
 The maximum is a **design choice**: it budgets every individual substep rather
 than the complete sweep. With $M$ substeps the sum of arc lengths can be up to
 $M\theta_{\mathrm{target}}$. Using a sum would instead budget total path length;
