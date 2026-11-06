@@ -48,6 +48,48 @@ The default tests load [real PySCF-generated H2 fixtures](tests/fixtures), valid
 their checksums, integrals, reference energies and offsets, and exercise QITE
 without importing PySCF. Synthetic integrals remain only in isolated mapper tests.
 
+## Interactive single-qubit Bloch map
+
+The dependency-free gadget in [`gadget/`](gadget/) compares exact normalized
+imaginary-time evolution from $\lvert+\rangle$ under $H=Z$ with the actual
+one-qubit QITE update. For a real state on the $x$-$z$ Bloch meridian, the QITE
+linear system gives
+
+$$
+A_n=\langle X\rangle_nY.
+$$
+
+The gadget evaluates this state-dependent coefficient at the beginning of each
+step and applies the unitary
+
+$$
+\lvert\psi_{n+1}\rangle
+=e^{-i\Delta\tau A_n}\lvert\psi_n\rangle
+$$
+
+exactly. The approximation is therefore not Euler propagation of the state.
+Finite-step error arises because $A_n$ matches the exact imaginary-time tangent
+only to first order and is held fixed for the full step.
+
+The rotary $\Delta\tau$ control ranges from $0.02$ to $1.50$. Small steps track
+the exact trajectory accurately but require many QITE coefficient solves and
+unitary blocks. Large steps use fewer blocks but overshoot the state-dependent
+flow. Linearization around the ground state gives the local error multiplier
+$1-2\Delta\tau$: approach is locally monotonic through $\Delta\tau=0.5$,
+oscillatory for $0.5<\Delta\tau<1$, marginal at $\Delta\tau=1$, and unstable
+for $\Delta\tau>1$. The gadget displays energy error, state infidelity, the
+current solved coefficient, and the number of full steps up to the time limit.
+It does not add a shortened endpoint step. The sphere can be dragged to rotate
+it. The $Z$ eigenvalues and imaginary time are dimensionless. Open it through a
+local HTTP server:
+
+```text
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000/gadget/`. The standalone evolution model can
+be checked with `node gadget/evolution.test.js`.
+
 ### Chemistry generation environment (Linux/WSL)
 
 PySCF 2.10.0 provides Linux and macOS wheels, not Windows wheels. Use a dedicated

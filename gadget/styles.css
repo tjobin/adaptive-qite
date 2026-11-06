@@ -1,0 +1,814 @@
+:root {
+  --ink: #17201d;
+  --paper: #f3f0e7;
+  --panel: #faf8f1;
+  --rule: #c9c5b8;
+  --muted: #68716c;
+  --teal: #0e7c73;
+  --teal-dark: #075d57;
+  --teal-soft: #b9ddd5;
+  --orange: #e26035;
+  --yellow: #e7b448;
+  --shadow: rgba(27, 43, 38, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--paper);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 14% 4%, rgba(226, 96, 53, 0.08), transparent 24rem),
+    linear-gradient(rgba(23, 32, 29, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 32, 29, 0.025) 1px, transparent 1px),
+    var(--paper);
+  background-size: auto, 24px 24px, 24px 24px, auto;
+  font-family: "Segoe UI Variable Display", "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.shell {
+  width: min(1480px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 34px 0 26px;
+}
+
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 0 4px 25px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.eyebrow,
+.equation-label {
+  margin: 0 0 12px;
+  color: var(--teal-dark);
+  font: 500 11px/1.2 "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+}
+
+h1 em {
+  color: var(--teal-dark);
+  font-family: Georgia, serif;
+  font-weight: 600;
+}
+
+.equation-block {
+  max-width: 470px;
+  padding: 19px 22px;
+  border-left: 3px solid var(--orange);
+  background: rgba(250, 248, 241, 0.72);
+}
+
+.equation-block p {
+  margin: 0;
+  font: 500 clamp(14px, 1.4vw, 18px)/1.5 "Cascadia Mono", Consolas, monospace;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.78fr) minmax(490px, 2fr) minmax(245px, 0.86fr);
+  min-height: 610px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.control-panel,
+.visualization,
+.readout-panel {
+  min-width: 0;
+  padding: 24px;
+}
+
+.control-panel {
+  border-right: 1px solid var(--rule);
+}
+
+.readout-panel {
+  border-left: 1px solid var(--rule);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.panel-heading > span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  font: 500 10px "Cascadia Mono", Consolas, monospace;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.knob-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 26px auto 0;
+}
+
+.dial-wrap {
+  min-width: 0;
+  text-align: center;
+}
+
+.dial-wrap h3 {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 500 9px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.single-dial-wrap {
+  margin-top: 25px;
+}
+
+.dial.primary-dial {
+  width: 170px;
+  height: 170px;
+}
+
+.primary-dial .dial-face {
+  inset: 22px;
+}
+
+.primary-dial .dial-face strong {
+  margin-top: 7px;
+  font-size: 28px;
+}
+
+.primary-dial .dial-face small {
+  font-size: 12px;
+}
+
+.primary-dial .dial-needle {
+  top: 7px;
+  transform-origin: 5px 56px;
+}
+
+.dial-range.primary-dial-range {
+  width: 158px;
+  margin-top: -10px;
+}
+
+.dial {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: auto;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.dial:active {
+  cursor: grabbing;
+}
+
+.dial:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 5px;
+}
+
+.dial-ticks {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-conic-gradient(
+    from 225deg,
+    var(--ink) 0 1deg,
+    transparent 1deg 13.5deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 0 79%, #000 80% 87%, transparent 88%);
+  mask: radial-gradient(circle, transparent 0 79%, #000 80% 87%, transparent 88%);
+}
+
+.dial-face {
+  position: absolute;
+  inset: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(23, 32, 29, 0.7);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.85), transparent 27%),
+    linear-gradient(145deg, #fdfcf7, #dedbd1);
+  box-shadow: 8px 10px 24px var(--shadow), inset -5px -5px 13px rgba(23, 32, 29, 0.08);
+}
+
+.dial-face strong {
+  margin-top: 5px;
+  font: 500 20px "Cascadia Mono", Consolas, monospace;
+}
+
+.dial-face small {
+  color: var(--muted);
+  font: 500 10px "Cascadia Mono", Consolas, monospace;
+}
+
+.dial-needle {
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--panel);
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 2px rgba(226, 96, 53, 0.12);
+  transform-origin: 5px 36px;
+  transform: rotate(-90deg);
+}
+
+.dial-range {
+  display: flex;
+  justify-content: space-between;
+  width: 108px;
+  margin: -7px auto 0;
+  color: var(--muted);
+  font: 10px "Cascadia Mono", Consolas, monospace;
+}
+
+.interaction-hint {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 10px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.proxy-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.proxy-note strong {
+  color: var(--ink);
+}
+
+.qite-monitor {
+  margin: 15px 0 0;
+  padding: 12px 13px;
+  border: 1px solid var(--teal);
+  background: rgba(185, 221, 213, 0.18);
+}
+
+.qite-monitor > div:first-child {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qite-monitor span {
+  color: var(--teal-dark);
+  font: 500 7px/1.3 "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.07em;
+}
+
+.qite-monitor strong {
+  white-space: nowrap;
+  font: 500 12px "Cascadia Mono", Consolas, monospace;
+}
+
+.qite-monitor dl {
+  margin: 8px 0 0;
+}
+
+.qite-monitor dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid rgba(14, 124, 115, 0.22);
+  font: 9px "Cascadia Mono", Consolas, monospace;
+}
+
+.qite-monitor dt {
+  color: var(--muted);
+}
+
+.qite-monitor dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.regime-readout {
+  margin: 13px 0 18px;
+}
+
+.stability-badge {
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  min-width: 170px;
+  margin: 0 auto;
+  padding: 8px 11px;
+  border: 1px solid currentColor;
+  color: var(--teal-dark);
+  text-align: left;
+  font: 500 9px "Cascadia Mono", Consolas, monospace;
+}
+
+.regime-readout > p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font: 8px/1.45 "Cascadia Mono", Consolas, monospace;
+  text-align: center;
+}
+
+.stability-badge small {
+  font: inherit;
+  opacity: 0.72;
+}
+
+.stability-badge.oscillatory {
+  color: #8a6212;
+  background: rgba(231, 180, 72, 0.10);
+}
+
+.stability-badge.marginal,
+.stability-badge.unstable {
+  color: #b63f1e;
+  background: rgba(226, 96, 53, 0.10);
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+}
+
+.transport button {
+  height: 44px;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.transport button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(23, 32, 29, 0.16);
+}
+
+.transport button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.icon-button svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.play-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  background: var(--teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.play-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.play-button .play-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.pause-icon,
+.is-playing .play-icon {
+  display: none;
+}
+
+.is-playing .pause-icon {
+  display: block;
+}
+
+.note {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.note-mark {
+  flex: 0 0 auto;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--orange);
+  font: 500 11px Georgia, serif;
+  font-style: italic;
+}
+
+.note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.note strong {
+  color: var(--ink);
+}
+
+.visualization {
+  display: flex;
+  flex-direction: column;
+  background: rgba(250, 248, 241, 0.34);
+}
+
+.viz-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.legend {
+  display: flex;
+  gap: 17px;
+  color: var(--muted);
+  font: 10px "Cascadia Mono", Consolas, monospace;
+  text-transform: uppercase;
+}
+
+.legend > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-line {
+  width: 20px;
+  border-top: 2px solid var(--teal);
+}
+
+.legend-dot {
+  width: 7px;
+  height: 7px;
+  border: 2px solid var(--orange);
+  border-radius: 50%;
+}
+
+.legend-euler {
+  width: 20px;
+  border-top: 2px dashed var(--orange);
+}
+
+.canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 520px;
+}
+
+#bloch-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#bloch-canvas:active {
+  cursor: grabbing;
+}
+
+.canvas-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  padding: 6px 9px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  background: rgba(243, 240, 231, 0.78);
+  font: 9px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ground-label {
+  position: absolute;
+  right: 4px;
+  bottom: 54px;
+  display: grid;
+  padding-left: 13px;
+  border-left: 2px solid var(--orange);
+  pointer-events: none;
+}
+
+.ground-label span {
+  color: var(--orange);
+  font: 500 8px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.11em;
+}
+
+.ground-label strong {
+  font: 500 19px "Cascadia Mono", Consolas, monospace;
+}
+
+.ground-label small {
+  color: var(--muted);
+  font: 10px "Cascadia Mono", Consolas, monospace;
+}
+
+.time-readout {
+  position: relative;
+  margin: 41px 0 25px;
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.time-readout > span,
+.state-card > span,
+.progress-block span {
+  display: block;
+  color: var(--muted);
+  font: 500 9px "Cascadia Mono", Consolas, monospace;
+  letter-spacing: 0.1em;
+}
+
+.time-readout strong {
+  display: inline-block;
+  font: 500 clamp(45px, 4vw, 61px)/1 "Cascadia Mono", Consolas, monospace;
+  letter-spacing: -0.08em;
+}
+
+.time-readout small {
+  color: var(--orange);
+  font: 500 17px "Cascadia Mono", Consolas, monospace;
+}
+
+.metrics {
+  margin: 0;
+}
+
+.metrics > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font: 12px "Cascadia Mono", Consolas, monospace;
+}
+
+.metrics dt {
+  color: var(--muted);
+}
+
+.metrics dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.state-card {
+  margin-top: 25px;
+  padding: 16px;
+  border: 1px solid var(--orange);
+  background: rgba(226, 96, 53, 0.06);
+}
+
+.state-card > span {
+  color: var(--orange);
+}
+
+.state-card p {
+  margin: 11px 0 0;
+  font: 500 12px/1.7 "Cascadia Mono", Consolas, monospace;
+}
+
+.progress-block {
+  margin-top: 27px;
+}
+
+.progress-block > div:first-child {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.progress-block strong {
+  color: var(--teal-dark);
+  font: 500 12px "Cascadia Mono", Consolas, monospace;
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  background: #d6d2c7;
+}
+
+.progress-track span {
+  width: 50%;
+  height: 100%;
+  background: var(--teal);
+  transition: width 180ms ease;
+}
+
+.progress-block p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font: 9px/1.4 "Cascadia Mono", Consolas, monospace;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 17px 4px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer span {
+  color: var(--teal-dark);
+  font-family: "Cascadia Mono", Consolas, monospace;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: 245px 1fr;
+  }
+
+  .readout-panel {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: 180px 1fr 1fr;
+    gap: 24px;
+    border-top: 1px solid var(--rule);
+    border-left: 0;
+  }
+
+  .readout-panel > .panel-heading {
+    grid-column: 1 / -1;
+  }
+
+  .time-readout,
+  .state-card,
+  .progress-block {
+    margin: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .shell {
+    width: calc(100% - 24px);
+    padding-top: 20px;
+  }
+
+  .masthead {
+    display: block;
+  }
+
+  .equation-block {
+    margin-top: 26px;
+  }
+
+  .workspace {
+    display: block;
+  }
+
+  .control-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .dial-wrap {
+    margin-top: 18px;
+  }
+
+  .qite-monitor > div:first-child {
+    display: block;
+  }
+
+  .qite-monitor strong {
+    display: block;
+    margin-top: 6px;
+    white-space: normal;
+  }
+
+  .visualization {
+    padding-inline: 8px;
+  }
+
+  .viz-heading {
+    padding-inline: 16px;
+  }
+
+  .legend {
+    display: none;
+  }
+
+  .canvas-wrap {
+    min-height: 460px;
+  }
+
+  .readout-panel {
+    display: block;
+  }
+
+  .readout-panel > * + * {
+    margin-top: 24px;
+  }
+
+  footer {
+    display: block;
+  }
+
+  footer p + p {
+    margin-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive comparison of exact imaginary-time evolution and one-qubit QITE under H = Z.">
+  <title>QITE Step-Size Bloch Map</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Single-qubit QITE field guide · H = Z</p>
+        <h1>Step-size<br><em>Bloch map</em></h1>
+      </div>
+      <div class="equation-block" aria-label="One-qubit QITE update equation">
+        <span class="equation-label">QITE UNITARY UPDATE</span>
+        <p>A<sub>n</sub> = 〈X〉<sub>n</sub>Y · |ψ<sub>n+1</sub>〉 = e<sup>−iΔτA<sub>n</sub></sup>|ψ<sub>n</sub>〉</p>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="control-panel" aria-label="QITE controls">
+        <div class="panel-heading">
+          <span>01</span>
+          <h2>Set the time step</h2>
+        </div>
+
+        <div class="dial-wrap single-dial-wrap">
+          <div
+            id="step-dial"
+            class="dial primary-dial"
+            role="slider"
+            tabindex="0"
+            aria-label="QITE imaginary-time step"
+            aria-valuemin="0.02"
+            aria-valuemax="1.50"
+            aria-valuenow="0.10"
+            aria-valuetext="0.10 imaginary-time units"
+          >
+            <div class="dial-ticks" aria-hidden="true"></div>
+            <div class="dial-face">
+              <span class="dial-needle"></span>
+              <strong id="dial-value">0.10</strong>
+              <small>Δτ</small>
+            </div>
+          </div>
+          <div class="dial-range primary-dial-range" aria-hidden="true">
+            <span>0.02</span>
+            <span>1.50</span>
+          </div>
+          <p class="interaction-hint">Drag the dial · use arrow keys</p>
+        </div>
+
+        <div class="qite-monitor" aria-label="Current solved QITE generator">
+          <div>
+            <span>SOLVED EACH STEP · NOT TUNED</span>
+            <strong>A<sub>n</sub> = a<sub>Y,n</sub>Y</strong>
+          </div>
+          <dl>
+            <div>
+              <dt>a<sub>Y,n</sub> = 〈X〉<sub>n</sub></dt>
+              <dd id="coefficient-value">1.0000</dd>
+            </div>
+            <div>
+              <dt>Bloch rotation</dt>
+              <dd id="rotation-value">0.2000 rad</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="regime-readout">
+          <div id="stability-badge" class="stability-badge stable">
+            <span id="stability-name">LOCALLY MONOTONIC</span>
+            <small id="stability-factor">Near |1〉: |1 − 2Δτ| = 0.80</small>
+          </div>
+          <p id="step-budget">20 full QITE steps to τ limit 2.00</p>
+        </div>
+
+        <div class="transport" aria-label="Playback controls">
+          <button id="reset-button" class="icon-button" type="button" aria-label="Reset to tau zero" title="Reset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M5.5 15a7 7 0 1 0 .8-7.8L4 10"/></svg>
+          </button>
+          <button id="play-button" class="play-button" type="button">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <span>Run QITE</span>
+          </button>
+          <button id="step-button" class="icon-button" type="button" aria-label="Advance one QITE step" title="Step forward">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 5 10 7L6 19ZM18 5v14"/></svg>
+          </button>
+        </div>
+
+        <div class="note">
+          <span class="note-mark">i</span>
+          <p><strong>Each orange update is exactly unitary.</strong> The error comes from holding the state-dependent generator fixed across a finite step.</p>
+        </div>
+      </aside>
+
+      <section class="visualization" aria-label="Interactive Bloch sphere">
+        <div class="viz-heading">
+          <div class="panel-heading">
+            <span>02</span>
+            <h2>Compare the flows</h2>
+          </div>
+          <div class="legend" aria-label="Plot legend">
+            <span><i class="legend-line"></i> exact ITE</span>
+            <span><i class="legend-euler"></i> QITE steps</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="bloch-canvas" aria-label="Bloch sphere comparing exact imaginary-time evolution and finite-step QITE"></canvas>
+          <div class="canvas-badge">DRAG TO ROTATE</div>
+          <div class="ground-label">
+            <span>GROUND STATE</span>
+            <strong>|1〉</strong>
+            <small>E = −1</small>
+          </div>
+        </div>
+      </section>
+
+      <aside class="readout-panel" aria-label="QITE accuracy readout">
+        <div class="panel-heading">
+          <span>03</span>
+          <h2>Measure the error</h2>
+        </div>
+
+        <div class="time-readout">
+          <span>IMAGINARY TIME</span>
+          <strong id="time-value">0.00</strong>
+          <small>τ</small>
+        </div>
+
+        <dl class="metrics">
+          <div>
+            <dt>QITE 〈Z〉</dt>
+            <dd id="energy-value">0.0000</dd>
+          </div>
+          <div>
+            <dt>Exact 〈Z〉</dt>
+            <dd id="exact-energy-value">0.0000</dd>
+          </div>
+          <div>
+            <dt>|energy error|</dt>
+            <dd id="error-value">0.0000</dd>
+          </div>
+          <div>
+            <dt>State infidelity</dt>
+            <dd id="infidelity-value">0.000000</dd>
+          </div>
+        </dl>
+
+        <div class="state-card">
+          <span>QITE STATE</span>
+          <p id="state-value">0.7071 |0〉 + 0.7071 |1〉</p>
+        </div>
+
+        <div class="progress-block">
+          <div>
+            <span>GROUND POPULATION</span>
+            <strong id="fidelity-value">50.0%</strong>
+          </div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <p id="step-count">Step 0 of 20 · τ limit 2.00</p>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <p>QITE matches the exact tangent to first order, then applies the resulting unitary exactly for the full step.</p>
+      <p>Small Δτ: <span>more solves, lower error</span> · large Δτ: <span>fewer solves, finite-step overshoot</span></p>
+    </footer>
+  </main>
+
+  <div id="status" class="sr-only" aria-live="polite"></div>
+  <script src="evolution.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
