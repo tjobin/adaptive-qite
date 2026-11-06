@@ -1,10 +1,25 @@
 from copy import deepcopy
 import unittest
 
-from report_proposal_acceptance import compare_endpoints, cross_molecule_regions, growth_contrasts
+from report_proposal_acceptance import (compare_endpoints, cross_molecule_regions, growth_contrasts,
+                                        recategorize_pairs)
 
 
 class FactorialReportTests(unittest.TestCase):
+    def test_post_hoc_ratio_rescores_stored_costs_only(self):
+        def pair(a, f, category, ratio=1.25):
+            return {"adaptive_cost": a, "fixed_cost": f, "category": category,
+                    "overhead_ratio": ratio, "cost_ratio": None}
+        stored = [pair(120, 100, "paired_within_overhead"), pair(14, None, "adaptive_only"),
+                  pair(None, 14, "fixed_only"), pair(None, None, "neither"),
+                  pair(120, 100, "paired_within_overhead", ratio=1.5)]
+        result = recategorize_pairs(stored, 1.1)
+        self.assertEqual([p["category"] for p in result],
+                         ["paired_overhead_exceeded", "adaptive_only", "fixed_only", "neither"])
+        self.assertTrue(all(p["overhead_ratio"] == 1.1 for p in result))
+        with self.assertRaises(ValueError):
+            recategorize_pairs([pair(200, 100, "paired_within_overhead")], 1.1)
+
     def test_matched_policy_comparison_preserves_failure_categories(self):
         def endpoint(cost):
             return {"hit": cost is not None, "first_hit_linear_solves": cost}

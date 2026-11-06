@@ -285,6 +285,21 @@ separate censored comparisons visually:
 - [State, 25%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.25.svg)
 - [State, 50%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.5.svg)
 
+Post hoc 10% maps, not preregistered, re-score the stored first-hit costs and
+leave the frozen analysis files unchanged:
+
+- [Energy, 10%](../experiments/results/proposal_acceptance_h2_v1/analysis/energy_overhead_1.1.svg)
+- [State, 10%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.1.svg)
+
+No pair has a cost ratio of exactly 1.1, so $R<1.1$ and $R\le1.1$ coincide. Moving
+from 1.25 to 1.1 reclassifies one both-hit pair per endpoint (energy 463 to 462
+of 724, state 462 to 461 of 703). Measured ratios cluster at or below 1.1 or above
+1.25, so the 25% conclusions are not threshold-sensitive in this interval.
+
+```text
+python report_proposal_acceptance.py --output experiments/results/proposal_acceptance_h2_v1 --post-hoc-ratios 1.1
+```
+
 ### The broad successful region is growth-dominated
 
 **Every all-nine configuration in the primary table above follows the same

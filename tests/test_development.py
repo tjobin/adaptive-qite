@@ -138,9 +138,96 @@ class ControllerFactorTests(unittest.TestCase):
         for kwargs in ({"growth_factor": 1}, {"growth_factor": float("inf")},
                        {"shrink_factor": 0}, {"shrink_factor": 1},
                        {"rejection_factor": -1}, {"rejection_factor": 1},
-                       {"energy_backtracking": 0}):
+                       {"energy_backtracking": 0},
+                       {"growth_factor": None, "controller": "growth"},
+                       {"initial_dt": None, "controller": "fixed"},
+                       {"initial_dt": None, "controller": "step_doubling"},
+                       {"max_dt": float("inf")}):
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 run_adaptive_qite(SparsePauliOp("X"), Statevector.from_label("0"), 0.1, **kwargs)
+
+
+class HyperparameterFreeStepTests(unittest.TestCase):
+    H = SparsePauliOp.from_list([("XX", 1), ("ZI", 0.3), ("IZ", -0.2)])
+    START = Statevector.from_label("00")
+
+    def test_none_limits_leave_score_proposal_unclamped(self):
+        for controller in ("coefficient", "fubini_study"):
+            with self.subTest(controller=controller):
+                result = run_adaptive_qite(
+                    self.H, self.START, 3.0, initial_dt=1e-4, target_rotation=0.05,
+                    max_dt=None, growth_factor=None, shrink_factor=None,
+                    controller=controller, residual_tolerance=0, max_steps=6)
+                trials = result.trials
+                checked = 0
+                for before, after in zip(trials, trials[1:]):
+                    if after.proposal.source != controller:
+                        continue
+                    self.assertTrue(before.accepted)
+                    score = (before.max_coefficient if controller == "coefficient"
+                             else before.max_fs_speed)
+                    self.assertEqual(after.proposal.constraints, [])
+                    self.assertAlmostEqual(after.proposal.dt, 0.05 / score, places=12)
+                    checked += 1
+                self.assertGreater(checked, 0)
+                self.assertGreater(trials[1].dt, 2 * trials[0].dt)
+
+    def test_initial_probe_replaces_initial_dt_and_is_charged(self):
+        for controller in ("coefficient", "fubini_study"):
+            with self.subTest(controller=controller), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "run.json"
+                result = run_adaptive_qite(
+                    self.H, self.START, 1.0, initial_dt=None, target_rotation=0.05,
+                    controller=controller, residual_tolerance=0, max_steps=3,
+                    filename=path)
+                probe = result.initial_probe
+                score = probe.max_coefficient if controller == "coefficient" else probe.max_fs_speed
+                first = result.trials[0]
+                self.assertEqual(first.proposal.source, "initial_probe")
+                self.assertAlmostEqual(first.dt, 0.05 / score, places=12)
+                if controller == "coefficient":
+                    # The first substep is solved at the same initial state as the probe.
+                    self.assertAlmostEqual(first.max_coefficient, probe.max_coefficient, places=12)
+                data = json.loads(path.read_text())
+                self.assertIsNone(data["config"]["initial_dt"])
+                self.assertEqual(data["attempted_sweeps"], len(result.trials) + 1)
+                self.assertEqual(data["linear_solves"], 3 * data["attempted_sweeps"])
+                self.assertEqual(result.history[1].attempted_sweeps, 2)
+                self.assertEqual(len(data["initial_probe"]["solves"]), 3)
+
+    def test_probe_counts_against_work_budget(self):
+        result = run_adaptive_qite(self.H, self.START, 1.0, initial_dt=None,
+                                   controller="fubini_study", max_evaluated_sweeps=1)
+        self.assertEqual(result.status, "work_cap")
+        self.assertEqual(result.trials, [])
+        self.assertIsNone(result.initial_probe)
+
+    def test_rescaled_fs_rejection_uses_measured_arc(self):
+        H = SparsePauliOp.from_list([("X", 1), ("Z", 0.3)])
+        result = run_adaptive_qite(H, Statevector.from_label("0"), 10.0, initial_dt=10,
+                                   max_dt=None, target_rotation=0.01,
+                                   controller="fubini_study", rejection_factor=None,
+                                   max_steps=1)
+        first, second = result.trials[:2]
+        self.assertIn("fs_path_bound", first.rejection_reasons)
+        self.assertLess(first.dt * 0.01 / first.max_substep_fs_path_length, first.dt / 2)
+        self.assertEqual(second.proposal.source, "rejection_rescale")
+        self.assertAlmostEqual(second.dt, first.dt * 0.01 / first.max_substep_fs_path_length,
+                               places=12)
+        self.assertEqual(result.status, "step_cap")
+        legacy = run_adaptive_qite(H, Statevector.from_label("0"), 10.0, initial_dt=10,
+                                   max_dt=None, target_rotation=0.01,
+                                   controller="fubini_study", max_steps=1)
+        self.assertEqual(legacy.status, "step_cap")
+        self.assertGreater(len(legacy.trials), len(result.trials))
+
+    def test_energy_rejection_without_factor_bisects(self):
+        result = run_adaptive_qite(SparsePauliOp("X"), Statevector.from_label("0"), 2,
+                                   initial_dt=2, max_dt=2, target_rotation=10,
+                                   controller="coefficient", rejection_factor=None, max_steps=1)
+        self.assertEqual(result.trials[0].rejection_reasons, ["energy_increase"])
+        self.assertEqual(result.trials[1].proposal.source, "rejection_halving")
+        self.assertEqual(result.trials[1].dt, 1.0)
 
 
 class DevelopmentProtocolTests(unittest.TestCase):
@@ -162,6 +249,17 @@ class DevelopmentProtocolTests(unittest.TestCase):
         protocol["shared"]["max_dt"] = 1
         with self.assertRaisesRegex(ValueError, "initial-step"):
             study_cases(protocol)
+
+    def test_hyperparameter_free_settings_are_valid_protocol_values(self):
+        protocol = json.loads((DEV / "matched_initial_steps.json").read_text())
+        protocol["blocks"] = [{"id": "stripped", "task": "preparation", "total_time": 1.0,
+                               "controllers": {"fubini_study": {
+                                   "initial_dt": [None], "max_dt": [None],
+                                   "growth_factor": [None], "shrink_factor": [None],
+                                   "rejection_factor": [None]}}}]
+        cases = study_cases(protocol)
+        self.assertEqual(len(cases), len(protocol["problems"]))
+        self.assertIsNone(cases[0]["parameters"]["initial_dt"])
 
     def test_development_resume_and_generic_units(self):
         protocol = json.loads((DEV / "matched_initial_steps.json").read_text())

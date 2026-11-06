@@ -51,6 +51,15 @@ class SweepResult:
 
 
 @dataclass
+class ProbeResult:
+    """All local generators at one fixed state; no gates are applied."""
+    max_coefficient: float
+    max_fs_speed: float
+    domain_sizes: list[int]
+    solves: list[SolveDiagnostics]
+
+
+@dataclass
 class Snapshot:
     time: float
     dt: float
@@ -106,6 +115,7 @@ class QITEResult:
     trials: list[Trial]
     status: str
     config: dict
+    initial_probe: ProbeResult | None = None
 
     @property
     def energies(self) -> list[float]:
@@ -123,18 +133,30 @@ class QITEResult:
             ]
             return values
 
-        return {
+        probe = self.initial_probe
+        serialized_probe = None
+        if probe is not None:
+            serialized_probe = dict(vars(probe))
+            serialized_probe["solves"] = [
+                {key: value for key, value in vars(solve).items()
+                 if include_spectra or key != "eigenvalues"}
+                for solve in probe.solves
+            ]
+        values = {
             "result_schema_version": 2,
             "solver_spectra_included": include_spectra,
             "config": self.config,
             "status": self.status,
             "accepted_steps": len(self.history) - 1,
             "attempted_trials": len(self.trials),
-            "attempted_sweeps": sum(len(t.evaluated_sweep_dts) for t in self.trials),
+            # A probe measures every local generator once, so it is charged as one sweep.
+            "attempted_sweeps": (sum(len(t.evaluated_sweep_dts) for t in self.trials)
+                                 + (probe is not None)),
             "accepted_sweeps": self.history[-1].accepted_sweeps,
             "energy_evaluations": len(self.trials) + 1,
             "step_error_evaluations": sum(t.step_error_estimate is not None for t in self.trials),
-            "linear_solves": sum(len(trial.solves) for trial in self.trials),
+            "linear_solves": (sum(len(trial.solves) for trial in self.trials)
+                              + (len(probe.solves) if probe is not None else 0)),
             "evaluated_blocks": sum(trial.evaluated_blocks for trial in self.trials),
             "accepted_blocks": self.history[-1].accepted_blocks,
             "history": [asdict(point) for point in self.history],
@@ -142,6 +164,9 @@ class QITEResult:
             "final_state_real": self.state.data.real.tolist(),
             "final_state_imag": self.state.data.imag.tolist(),
         }
+        if probe is not None:
+            values["initial_probe"] = serialized_probe
+        return values
 
     def save(self, path: str | Path) -> None:
         path = Path(path)
@@ -252,6 +277,38 @@ def _prepare_terms(H: SparsePauliOp, radius: int) -> list[_DomainTerm]:
     return terms
 
 
+def _local_generator(
+    state: Statevector, term: _DomainTerm, solver_rtol: float, solver_atol: float,
+) -> tuple[np.ndarray, np.ndarray, float, SolveDiagnostics]:
+    traced = [q for q in range(state.num_qubits) if q not in term.qubits]
+    rho = partial_trace(state, traced).data
+    solution = solve_vectorized(term.basis, term.h, rho,
+                                solver_rtol=solver_rtol, solver_atol=solver_atol)
+    a = solution.coefficients
+    A = np.einsum("i,ijk->jk", a, term.basis)
+    mean_a = float(np.trace(rho @ A).real)
+    centered_a = A - mean_a * np.eye(len(A))
+    variance_a = float(np.trace(rho @ centered_a @ centered_a).real)
+    if variance_a < -1e-10:
+        raise FloatingPointError("Negative generator variance.")
+    return a, A, float(np.sqrt(max(0.0, variance_a))), solution.diagnostics
+
+
+def _probe(
+    state: Statevector, terms: list[_DomainTerm], solver_rtol: float, solver_atol: float,
+) -> ProbeResult:
+    """Zero-duration limit of a sweep: every generator is solved at ``state``."""
+    max_coefficient = max_fs_speed = 0.0
+    solves = []
+    for term in terms:
+        a, _, speed, diagnostics = _local_generator(state, term, solver_rtol, solver_atol)
+        max_coefficient = max(max_coefficient, float(np.max(np.abs(a))))
+        max_fs_speed = max(max_fs_speed, speed)
+        solves.append(diagnostics)
+    return ProbeResult(max_coefficient, max_fs_speed,
+                       [len(term.qubits) for term in terms], solves)
+
+
 def _sweep(
     state: Statevector, terms: list[_DomainTerm], dt: float,
     solver_rtol: float, solver_atol: float,
@@ -260,22 +317,11 @@ def _sweep(
     max_coefficient = max_fs_speed = path_length = 0.0
     solves, sizes = [], []
     for term in terms:
-        traced = [q for q in range(state.num_qubits) if q not in term.qubits]
-        rho = partial_trace(state, traced).data
-        solution = solve_vectorized(term.basis, term.h, rho,
-                                    solver_rtol=solver_rtol, solver_atol=solver_atol)
-        a = solution.coefficients
-        A = np.einsum("i,ijk->jk", a, term.basis)
-        mean_a = float(np.trace(rho @ A).real)
-        centered_a = A - mean_a * np.eye(len(A))
-        variance_a = float(np.trace(rho @ centered_a @ centered_a).real)
-        if variance_a < -1e-10:
-            raise FloatingPointError("Negative generator variance.")
-        speed = float(np.sqrt(max(0.0, variance_a)))
+        a, A, speed, diagnostics = _local_generator(state, term, solver_rtol, solver_atol)
         max_coefficient = max(max_coefficient, float(np.max(np.abs(a))))
         max_fs_speed = max(max_fs_speed, speed)
         path_length += dt * speed
-        solves.append(solution.diagnostics)
+        solves.append(diagnostics)
         sizes.append(len(term.qubits))
         if np.any(a):
             gate = UnitaryGate(scipy.linalg.expm(-1j * dt * A), label="QITE")
@@ -316,19 +362,22 @@ def _endpoint_step(time: float, proposed: float, total: float) -> tuple[float, l
 
 
 def _next_proposal(
-    source: str, raw: float, dt: float, min_dt: float, max_dt: float,
-    growth_factor: float = 2.0, shrink_factor: float = 0.5,
+    source: str, raw: float, dt: float | None, min_dt: float, max_dt: float | None,
+    growth_factor: float | None = 2.0, shrink_factor: float | None = 0.5,
 ) -> StepProposal:
+    """Limit a raw proposal; ``None`` disables the corresponding limit."""
     constraints = []
     value = raw
+    relative = (None if dt is None or shrink_factor is None else dt * shrink_factor,
+                None if dt is None or growth_factor is None else dt * growth_factor)
     for lower, upper, low_name, high_name in (
-        (dt * shrink_factor, dt * growth_factor, "shrink_limit", "growth_limit"),
+        (*relative, "shrink_limit", "growth_limit"),
         (min_dt, max_dt, "min_dt", "max_dt"),
     ):
-        if value < lower:
+        if lower is not None and value < lower:
             value = lower
             constraints.append(low_name)
-        if value > upper:
+        if upper is not None and value > upper:
             value = upper
             constraints.append(high_name)
     return StepProposal(source, float(value), float(raw) if np.isfinite(raw) else None, constraints)
@@ -339,9 +388,9 @@ def run_adaptive_qite(
     initial_state: QuantumCircuit | Statevector,
     total_time: float,
     max_steps: int = 1000,
-    initial_dt: float = 0.1,
+    initial_dt: float | None = 0.1,
     target_rotation: float = 0.1,
-    max_dt: float = 0.5,
+    max_dt: float | None = 0.5,
     min_dt: float = 1e-6,
     domain_radius: int = 1,
     filename: str | Path | None = None,
@@ -353,9 +402,9 @@ def run_adaptive_qite(
     solver_atol: float = 1e-12,
     step_error_tolerance: float = 1e-4,
     max_evaluated_sweeps: int | None = None,
-    growth_factor: float = 2.0,
-    shrink_factor: float = 0.5,
-    rejection_factor: float = 0.5,
+    growth_factor: float | None = 2.0,
+    shrink_factor: float | None = 0.5,
+    rejection_factor: float | None = 0.5,
     energy_backtracking: bool = True,
     acceptance_policy: AcceptancePolicy = "legacy",
     fs_acceptance_bound: float | None = None,
@@ -370,17 +419,31 @@ def run_adaptive_qite(
     ``legacy`` preserves historical acceptance. Explicit policies separate
     coefficient/FS proposals from a shared, independent local FS arc bound.
     A small full-H residual means stationarity, not certified ground-state preparation.
+
+    ``None`` removes a step-size hyperparameter: ``max_dt``, ``growth_factor`` and
+    ``shrink_factor`` impose no limit; ``initial_dt`` (coefficient/FS only) is
+    ``target_rotation`` divided by the score of a zero-duration probe at the initial
+    state; ``rejection_factor`` rescales an FS-bound rejection to the trial's own
+    measured arc when that is below bisection, and otherwise bisects.
     """
-    positive = {"initial_dt": initial_dt, "min_dt": min_dt, "max_dt": max_dt,
-                "target_rotation": target_rotation, "step_error_tolerance": step_error_tolerance}
+    positive = {"min_dt": min_dt, "target_rotation": target_rotation,
+                "step_error_tolerance": step_error_tolerance}
+    if initial_dt is not None:
+        positive["initial_dt"] = initial_dt
+    if max_dt is not None:
+        positive["max_dt"] = max_dt
     for name, value in positive.items():
         if not np.isfinite(value) or value <= 0:
             raise ValueError(f"{name} must be positive and finite.")
-    if not np.isfinite(growth_factor) or growth_factor <= 1:
-        raise ValueError("growth_factor must be finite and greater than one.")
+    if initial_dt is None and controller not in ("coefficient", "fubini_study"):
+        raise ValueError("initial_dt=None requires a coefficient or fubini_study score.")
+    if growth_factor is not None and (not np.isfinite(growth_factor) or growth_factor <= 1):
+        raise ValueError("growth_factor must be None or finite and greater than one.")
+    if growth_factor is None and controller == "growth":
+        raise ValueError("The growth ablation requires a finite growth_factor.")
     for name, value in (("shrink_factor", shrink_factor), ("rejection_factor", rejection_factor)):
-        if not np.isfinite(value) or not 0 < value < 1:
-            raise ValueError(f"{name} must be finite and in (0, 1).")
+        if value is not None and (not np.isfinite(value) or not 0 < value < 1):
+            raise ValueError(f"{name} must be None or finite and in (0, 1).")
     if type(energy_backtracking) is not bool:
         raise ValueError("energy_backtracking must be a boolean.")
     if acceptance_policy not in ACCEPTANCE_POLICIES:
@@ -407,7 +470,8 @@ def run_adaptive_qite(
                         "energy_increase_tolerance": energy_increase_tolerance}.items():
         if not np.isfinite(value) or value < 0:
             raise ValueError(f"{name} must be finite and nonnegative.")
-    if not min_dt <= initial_dt <= max_dt:
+    if not min_dt <= (min_dt if initial_dt is None else initial_dt) <= (
+            math.inf if max_dt is None else max_dt):
         raise ValueError("Require min_dt <= initial_dt <= max_dt.")
     if not isinstance(max_steps, int) or max_steps < 1:
         raise ValueError("max_steps must be a positive integer.")
@@ -440,7 +504,9 @@ def run_adaptive_qite(
     trials = []
     time = 0.0
     accepted_dts = []
-    proposal = StepProposal("initial", initial_dt, initial_dt, [])
+    proposal = (None if initial_dt is None
+                else StepProposal("initial", initial_dt, initial_dt, []))
+    probe = None
     solves = evaluated_blocks = accepted_blocks = 0
     attempted_sweeps = accepted_sweeps = 0
     config = {
@@ -477,9 +543,18 @@ def run_adaptive_qite(
             break
         trial_sweeps = 3 if controller == "step_doubling" else 1
         if (max_evaluated_sweeps is not None
-                and attempted_sweeps + trial_sweeps > max_evaluated_sweeps):
+                and attempted_sweeps + trial_sweeps + (proposal is None) > max_evaluated_sweeps):
             status = "work_cap"
             break
+        if proposal is None:
+            probe = _probe(state, terms, solver_rtol, solver_atol)
+            solves += len(probe.solves)
+            attempted_sweeps += 1
+            score = (probe.max_coefficient if controller == "coefficient"
+                     else probe.max_fs_speed)
+            proposal = _next_proposal("initial_probe",
+                                      target_rotation / score if score > 0 else math.inf,
+                                      None, min_dt, max_dt)
         remaining = total_time - time
         dt, time_constraints = _endpoint_step(time, proposal.dt, total_time)
         floor = min(min_dt, remaining)
@@ -535,14 +610,21 @@ def run_adaptive_qite(
             if dt <= floor:
                 status = "step_underflow"
                 break
-            reduced = max(floor, dt * rejection_factor)
+            factor = 0.5 if rejection_factor is None else rejection_factor
+            raw_reduced = dt * factor
+            source = "rejection_halving" if factor == 0.5 else "rejection_reduction"
+            if rejection_factor is None and "fs_path_bound" in rejections:
+                # The trial's own arc predicts the admissible step; never retry above bisection.
+                rescaled = dt * effective_fs_bound / arc
+                if rescaled < raw_reduced:
+                    raw_reduced, source = rescaled, "rejection_rescale"
+            reduced = max(floor, raw_reduced)
             if reduced >= dt:
                 status = "time_resolution"
                 break
             proposal = StepProposal(
-                "rejection_halving" if rejection_factor == 0.5 else "rejection_reduction",
-                reduced, dt * rejection_factor,
-                ["min_dt"] if reduced > dt * rejection_factor else [],
+                source, reduced, raw_reduced,
+                ["min_dt"] if reduced > raw_reduced else [],
             )
             continue
         qc.compose(sweep.circuit, inplace=True)
@@ -572,7 +654,7 @@ def run_adaptive_qite(
         elif controller == "growth":
             proposal = _next_proposal("growth", dt * growth_factor, dt, min_dt, max_dt,
                                       growth_factor, shrink_factor)
-    result = QITEResult(qc, state, history, trials, status, config)
+    result = QITEResult(qc, state, history, trials, status, config, probe)
     if filename is not None:
         result.save(filename)
     return result

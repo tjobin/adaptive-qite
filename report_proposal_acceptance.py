@@ -15,7 +15,7 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
 import numpy as np
 
-from analyze_proposal_acceptance import CATEGORIES, ENDPOINTS, extract_row
+from analyze_proposal_acceptance import CATEGORIES, ENDPOINTS, extract_row, paired_outcome
 from molecular_problem import content_digest
 
 
@@ -176,7 +176,24 @@ def save_svg(fig, path: Path) -> None:
     plt.close(fig)
 
 
-def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
+def recategorize_pairs(paired_cases: list[dict], ratio: float) -> list[dict]:
+    """Re-score stored paired costs at a new allowed ratio; endpoints and costs are unchanged."""
+    source = paired_cases[0]["overhead_ratio"]
+    result = []
+    for pair in paired_cases:
+        if pair["overhead_ratio"] != source:
+            continue
+        adaptive = {"hit": pair["adaptive_cost"] is not None,
+                    "first_hit_linear_solves": pair["adaptive_cost"]}
+        fixed = {"hit": pair["fixed_cost"] is not None, "first_hit_linear_solves": pair["fixed_cost"]}
+        if paired_outcome(adaptive, fixed, source)["category"] != pair["category"]:
+            raise ValueError("Stored paired costs do not reproduce the stored categories.")
+        result.append({**pair, "overhead_ratio": ratio, **paired_outcome(adaptive, fixed, ratio)})
+    return result
+
+
+def render_maps(analysis: dict, protocol: dict, folder: Path,
+                thresholds: list[float] | None = None, post_hoc: bool = False) -> None:
     category_labels = [
         "Both hit: within overhead", "Both hit: overhead exceeded",
         "Adaptive only: ratio unknown", "Fixed only", "Neither: unresolved",
@@ -188,9 +205,11 @@ def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
     bounds = [None, *protocol["fs_acceptance_bounds"]]
     columns = protocol["initial_steps"]
     settings = [(bound, target) for bound in bounds for target in targets]
+    if thresholds is None:
+        thresholds = [protocol["analysis_policy"]["primary_overhead_ratio"],
+                      protocol["analysis_policy"]["secondary_overhead_ratio"]]
     for endpoint in ENDPOINTS:
-        for threshold in (protocol["analysis_policy"]["primary_overhead_ratio"],
-                          protocol["analysis_policy"]["secondary_overhead_ratio"]):
+        for threshold in thresholds:
             fig, axes = plt.subplots(2, len(protocol["problems"]), figsize=(16, 13))
             for i, policy in enumerate(("coefficient", "fubini_study")):
                 for j, spec in enumerate(protocol["problems"]):
@@ -214,7 +233,9 @@ def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
                     ax.set_title(f"{Path(spec['path']).stem}\n{policy}")
                     ax.set_xlabel("Initial physical step [1/Eh]")
                     ax.set_ylabel("Acceptance arc bound / proposal target")
-            fig.suptitle(f"{endpoint.capitalize()} endpoint: matched fixed-step comparisons at ratio {threshold:g}\n"
+            qualifier = " (post hoc, not preregistered)" if post_hoc else ""
+            fig.suptitle(f"{endpoint.capitalize()} endpoint: matched fixed-step comparisons at ratio "
+                         f"{threshold:g}{qualifier}\n"
                          "Blue is budget coverage only, not a measured speedup; gray is unresolved")
             fig.legend(handles=[Patch(color=c, label=l) for c, l in zip(colors, category_labels)],
                        loc="lower center", ncol=3)
@@ -303,9 +324,28 @@ def write_report(protocol_path: Path, output: Path) -> dict:
     return result
 
 
+def render_post_hoc_maps(protocol_path: Path, output: Path, ratios: list[float]) -> None:
+    """Draw extra-ratio maps from stored paired costs without rewriting the frozen analysis."""
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    analysis = json.loads((output / "analysis" / "paired_overheads.json").read_text(encoding="utf-8"))
+    if analysis["protocol_sha256"] != content_digest(protocol):
+        raise ValueError("Final analysis does not match the protocol.")
+    for ratio in ratios:
+        if not np.isfinite(ratio) or ratio < 1:
+            raise ValueError("Overhead ratios must be finite and at least one.")
+        pairs = recategorize_pairs(analysis["paired_cases"], ratio)
+        render_maps({"paired_cases": pairs}, protocol, output / "analysis", [ratio], post_hoc=True)
+        print(f"Rendered post hoc ratio {ratio:g} maps in {output / 'analysis'}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=Path("experiments") / "proposal_acceptance_h2.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--post-hoc-ratios", type=float, nargs="+",
+                        help="Only render extra category maps at these allowed cost ratios.")
     args = parser.parse_args()
-    write_report(args.protocol, args.output)
+    if args.post_hoc_ratios:
+        render_post_hoc_maps(args.protocol, args.output, args.post_hoc_ratios)
+    else:
+        write_report(args.protocol, args.output)

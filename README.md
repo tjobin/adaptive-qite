@@ -26,6 +26,13 @@ solver diagnostics, stopping rules, reference sectors, and limitations.
 - `growth` (opt-in ablation): geometrically increase the accepted step to its
   ceiling with the same energy safeguard, but no state-dependent proposal signal.
 
+Passing `None` removes a step-size hyperparameter (defaults are unchanged):
+`max_dt`, `growth_factor` and `shrink_factor` impose no limit; `initial_dt`
+(coefficient/FS only) is replaced by a charged zero-duration probe at the initial
+state; `rejection_factor` jumps an FS-bound rejection to the trial's measured arc
+when that is below bisection. See [the methodology](docs/METHODOLOGY.md#hyperparameter-free-step-limits)
+for why this is an ablation, not a validated improvement.
+
 All methods use the same corrected QITE linear system and spectral pseudoinverse.
 The benchmark does not use exact reference energies to choose time steps or stop.
 Small full-Hamiltonian residual means **stationarity**, not certified ground-state

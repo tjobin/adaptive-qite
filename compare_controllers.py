@@ -9,6 +9,7 @@ from hashlib import sha256
 from importlib.metadata import version
 from itertools import product
 import json
+import math
 import multiprocessing
 import os
 from pathlib import Path
@@ -120,7 +121,9 @@ def development_cases(protocol: dict) -> list[dict]:
                     if set(settings) - allowed:
                         raise ValueError("Invalid joint settings.")
                     merged = {**protocol["shared"], **block.get("shared", {}), **settings}
-                    if not merged["min_dt"] <= merged["initial_dt"] <= merged["max_dt"]:
+                    initial = merged["min_dt"] if merged["initial_dt"] is None else merged["initial_dt"]
+                    ceiling = math.inf if merged["max_dt"] is None else merged["max_dt"]
+                    if not merged["min_dt"] <= initial <= ceiling:
                         raise ValueError("The protocol contains an invalid initial-step/cap combination.")
                     cases.append({
                         "task": block["task"], "problem": problem, "controller": controller,

@@ -188,6 +188,38 @@ All settings are recorded and validated; see the
 [development protocol](DEVELOPMENT_ROBUSTNESS.md) for why their sensitivity is
 tested independently rather than assumed harmless.
 
+### Hyperparameter-free step limits
+
+`None` removes a step-size hyperparameter; numeric defaults are unchanged and
+reproduce the stored development records exactly.
+
+- `growth_factor=None`, `shrink_factor=None`: the coefficient/FS proposal
+  $\theta_{\mathrm{target}}/s_k$ is not limited relative to $h$.
+- `max_dt=None`: no ceiling; the final-time remainder still applies.
+- `initial_dt=None` (coefficient/FS only): the first step is
+  $\theta_{\mathrm{target}}/s_0$, where $s_0$ is the score of a zero-duration
+  probe solving every local generator at the initial state. The probe applies no
+  gates, is charged as one evaluated sweep, counts toward `max_evaluated_sweeps`,
+  and is stored as `initial_probe`.
+- `rejection_factor=None`: after an FS-bound rejection retry at
+  $\min\{h/2,\,h\,\theta_{\mathrm{bound}}/\ell_{\max}\}$, where $\ell_{\max}$ is the
+  trial's measured maximum local arc. Other rejections bisect. The trial's
+  sequential speeds depend on $h$, so the rescaled retry is a prediction, not a
+  guarantee.
+
+With all five set to `None`, coefficient/FS keep only $\theta_{\mathrm{target}}$,
+`min_dt`, and the acceptance tolerances. This is an ablation. A development pilot
+on the matched-initial models ($\theta\in\{0.003,\ldots,1\}$) showed that the
+legacy $2h$ limit is not merely smoothing. On normalized H2 at 2 Å with
+$\theta=0.03$, the coefficient score stays at $s\approx0.0078$ at a nonground
+sweep fixed point: each accepted $h\approx1.92$ sweep has local path length
+$0.46$ rad but net FS displacement $\sim10^{-16}$, so individual generators do not
+vanish while their sweep cancels. The unlimited proposal cycles between rejected
+$\approx3.84$ and accepted $\approx1.92$ steps and stalls at normalized energy error
+$7.07\times10^{-3}$. The legacy cascade reached $0.12$ and the $2h$ limit held it
+there, meeting the target. Neither score measures this $h$-dependent fixed-point
+bias; the logged net-displacement-to-path ratio does detect the stall.
+
 ### Step-doubling baseline: numerical error, not motion
 
 Let $\Phi_h$ denote one complete QITE sweep, recomputing each generator as usual.
