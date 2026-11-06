@@ -225,11 +225,13 @@ Fixed stepping still never backtracks.
 
 [PROPOSAL_ACCEPTANCE.md](docs/PROPOSAL_ACCEPTANCE.md) records the frozen grid,
 dual chemical-energy/state endpoints, matched fixed-step comparisons, and
-primary 25%/secondary 50% overhead criteria. These runs use **physical**
-inverse-Hartree steps from 1e-4 through 1, not the normalized development-time grid.
+the predeclared 25%/50% overhead criteria. The committed post hoc analysis uses
+a stricter 10% primary condition and retains 50% as secondary; the raw runs and
+frozen protocol are unchanged. These runs use **physical** inverse-Hartree steps
+from 1e-4 through 1, not the normalized development-time grid.
 
 ```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python run_proposal_acceptance.py --protocol experiments/proposal_acceptance_h2.json --output experiments/results/proposal_acceptance_h2_v1 --workers 2
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python run_proposal_acceptance.py --protocol experiments/proposal_acceptance_h2.json --output experiments/results/proposal_acceptance_h2_v1 --workers 2 --primary-overhead-ratio 1.1
 ```
 
 The launcher runs/resumes all 1,593 cases and generates complete-case audit and
@@ -249,7 +251,9 @@ common budget even when they would converge given more work.
 
 The frozen 1,593-case study is now complete and audited. See
 [the completed report](docs/PROPOSAL_ACCEPTANCE.md#completed-results) and the
-[state-endpoint 25% map](experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.25.svg).
+[state-endpoint 10% map](experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.1.svg).
+The same map is available as a
+[300 dpi slide figure](figs/results_sampled_region_r1.1.png).
 Both proposal policies have sampled all-nine near-competitive regions, but those
 primary qualifying regions reproduce growth-only behavior before success. Blue
 cells in the maps mean adaptive-only success under the budget, not measured

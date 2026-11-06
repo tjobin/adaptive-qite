@@ -2,10 +2,12 @@
 
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from datetime import datetime, timezone
 import gzip
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
 
 from compare_controllers import endpoint_score, score_result, study_cases
@@ -14,6 +16,22 @@ from molecular_problem import content_digest
 ENDPOINTS = ("energy", "state")
 CATEGORIES = ("paired_within_overhead", "paired_overhead_exceeded", "adaptive_only",
               "fixed_only", "neither")
+
+
+def effective_analysis_policy(protocol: dict, primary_overhead_ratio: float | None = None) -> dict:
+    policy = deepcopy(protocol["analysis_policy"])
+    if primary_overhead_ratio is not None:
+        if (isinstance(primary_overhead_ratio, bool)
+                or not isinstance(primary_overhead_ratio, (int, float))
+                or not math.isfinite(primary_overhead_ratio)
+                or primary_overhead_ratio <= 0):
+            raise ValueError("The primary overhead ratio must be positive and finite.")
+        policy["primary_overhead_ratio"] = float(primary_overhead_ratio)
+    primary = policy["primary_overhead_ratio"]
+    secondary = policy["secondary_overhead_ratio"]
+    if not 0 < primary < secondary:
+        raise ValueError("Require primary_overhead_ratio < secondary_overhead_ratio.")
+    return policy
 
 
 def paired_outcome(adaptive: dict, fixed: dict, overhead_ratio: float) -> dict:
@@ -92,7 +110,7 @@ def extract_row(record: dict) -> dict:
     return row
 
 
-def analyze_rows(rows: list[dict], protocol: dict) -> dict:
+def analyze_rows(rows: list[dict], protocol: dict, analysis_policy: dict | None = None) -> dict:
     baseline = {(r["case"]["problem"]["sha256"], r["case"]["parameters"]["initial_dt"]): r
                 for r in rows if r["case"]["controller"] == "fixed"}
     groups = defaultdict(list)
@@ -103,8 +121,8 @@ def analyze_rows(rows: list[dict], protocol: dict) -> dict:
                     p["acceptance_policy"], p["fs_acceptance_bound"])].append(row)
     result = []
     pair_rows = []
-    thresholds = [protocol["analysis_policy"]["primary_overhead_ratio"],
-                  protocol["analysis_policy"]["secondary_overhead_ratio"]]
+    policy = analysis_policy or effective_analysis_policy(protocol)
+    thresholds = [policy["primary_overhead_ratio"], policy["secondary_overhead_ratio"]]
     for (problem, policy, target, acceptance, bound), group in groups.items():
         group.sort(key=lambda r: r["case"]["parameters"]["initial_dt"])
         if len(group) != len(protocol["initial_steps"]):
@@ -171,10 +189,16 @@ def analyze_rows(rows: list[dict], protocol: dict) -> dict:
     }
 
 
-def analyze_study(protocol_path: Path, output: Path) -> dict:
+def analyze_study(
+    protocol_path: Path,
+    output: Path,
+    *,
+    primary_overhead_ratio: float | None = None,
+) -> dict:
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
     if protocol["study_version"] != 3:
         raise ValueError("Expected a physical-time proposal/acceptance factorial.")
+    analysis_policy = effective_analysis_policy(protocol, primary_overhead_ratio)
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest["protocol_sha256"] != content_digest(protocol) or manifest["protocol"] != protocol:
         raise ValueError("Protocol manifest mismatch.")
@@ -199,7 +223,14 @@ def analyze_study(protocol_path: Path, output: Path) -> dict:
         "protocol_sha256": manifest["protocol_sha256"], "audited_cases": len(rows),
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "analysis_source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
-        **analyze_rows(rows, protocol),
+        "analysis_policy": analysis_policy,
+        "analysis_overrides": (
+            {} if primary_overhead_ratio is None else {
+                "primary_overhead_ratio": analysis_policy["primary_overhead_ratio"],
+                "classification": "post_hoc_stricter_reanalysis",
+            }
+        ),
+        **analyze_rows(rows, protocol, analysis_policy),
     }
     folder = output / "analysis"
     folder.mkdir(exist_ok=True)
@@ -223,5 +254,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=Path("experiments") / "proposal_acceptance_h2.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--primary-overhead-ratio", type=float,
+        help="Post hoc primary ratio override; raw trajectories and frozen protocol remain unchanged.",
+    )
     args = parser.parse_args()
-    analyze_study(args.protocol, args.output)
+    analyze_study(
+        args.protocol, args.output,
+        primary_overhead_ratio=args.primary_overhead_ratio,
+    )

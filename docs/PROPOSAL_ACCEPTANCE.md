@@ -10,10 +10,12 @@ The original H2 and spin-development records remain unchanged.
 
 The protocol is [proposal_acceptance_h2.json](../experiments/proposal_acceptance_h2.json).
 Its manifest, written before the first main case, captures the exact protocol,
-input digests, code hashes, environment and worker count. The primary criterion
-is 25% allowed work overhead; 50% is a secondary reanalysis of the **same**
-observations. Neither accuracy thresholds nor work budgets change between those
-two analyses.
+input digests, code hashes, environment and worker count. The frozen protocol
+predeclared 25% allowed work overhead as primary and 50% as secondary. After
+execution, the committed analysis was deliberately tightened to 10% primary
+overhead while retaining 50% as secondary. This is labeled as a post hoc stricter
+reanalysis of the **same** observations; the raw trajectories, accuracy thresholds,
+work budgets and frozen protocol are unchanged.
 
 **Execution complete:** all 1,593 cases ran and passed the full-case audit.
 The run started at 2026-09-28 02:54:32 UTC and completed at 08:43:33 UTC
@@ -126,7 +128,7 @@ where $C$ is evaluated local solves through the first accepted hit.
 
 | Outcome | Reporting |
 |---|---|
-| Both hit and $R\leq1.25$ (primary) or $R\leq1.5$ (secondary) | Paired within overhead |
+| Both hit and $R\leq1.1$ (post hoc primary) or $R\leq1.5$ (secondary) | Paired within overhead |
 | Both hit above that threshold | Paired overhead exceeded |
 | Adaptive only hits | Coverage advantage within the budget; no finite ratio |
 | Fixed only hits | Adaptive failure |
@@ -138,7 +140,7 @@ Two counts are deliberately separate:
   threshold. Report the worst measured paired ratio beside it.
 - **Budget-relative supported coverage:** strict ratio cases plus adaptive-only
   successes. These latter cases support coverage under a budget, **not** a
-  numerical claim that their overhead is bounded by 25% or 50%.
+  numerical claim that their overhead is bounded by 10% or 50%.
 
 For every molecule, proposal, proposal target and independent acceptance setting,
 report all five categories across the nine initial steps. Flag configurations
@@ -193,14 +195,15 @@ near-competitive region is made before completion.
 Post-completion reporting and visualization:
 
 ```text
-python report_proposal_acceptance.py --output experiments/results/proposal_acceptance_h2_v1
+python analyze_proposal_acceptance.py --output experiments/results/proposal_acceptance_h2_v1 --primary-overhead-ratio 1.1
+python report_proposal_acceptance.py --output experiments/results/proposal_acceptance_h2_v1 --slide-figure figs/results_sampled_region_r1.1.png
 python -m unittest discover -s tests/experiments -p test_proposal_acceptance_records.py -v
 ```
 
 The additional report constructs paired proposal contrasts at fixed acceptance,
 paired acceptance contrasts at fixed proposal, cross-molecule parameter regions,
 and matched growth-baseline comparisons. It does not change any target, budget,
-ratio threshold or classification in the frozen primary analysis.
+ratio threshold or classification in the effective analysis file.
 
 ### Secondary safeguards are a later stage
 
@@ -224,7 +227,7 @@ termination statuses.
 
 The following proposal-target sets achieve **9/9 budget-relative supported
 comparisons at all three molecules**, for both declared accuracy endpoints and
-the primary 25% overhead threshold:
+the post hoc primary 10% overhead threshold:
 
 | Proposal | Sampled targets | Acceptance choices |
 |---|---|---|
@@ -240,10 +243,10 @@ Every one of these configurations reaches the relevant endpoint on all 27
 molecule/initial-step combinations. Of those pairs:
 
 - **13** have measured successful fixed baselines; the adaptive cost ratio is
-  at most 1, not merely 1.25, for these qualifying configurations.
+  at most 1, not merely 1.1, for these qualifying configurations.
 - **14** have no fixed-baseline hit within 240 sweeps. They demonstrate an
   adaptive coverage advantage at this budget, **not a measured finite speedup
-  or a verified 25% overhead ratio**.
+  or a verified 10% overhead ratio**.
 
 Consequently it would be incorrect to state that the ratio is measured over all
 nine initial steps at each geometry. The data support both measured
@@ -260,7 +263,7 @@ an upper fixed-step instability that adaptation uniquely repairs.
 
 Number of configurations qualifying at every molecule:
 
-| Proposal | Endpoint | All nine at 25% | All nine at 50% | At least eight at 25% | At least eight at 50% |
+| Proposal | Endpoint | All nine at 10% | All nine at 50% | At least eight at 10% | At least eight at 50% |
 |---|---|---:|---:|---:|---:|
 | Coefficient | Energy | 10/28 | 10/28 | 13/28 | 13/28 |
 | Coefficient | State | 10/28 | 10/28 | 13/28 | 13/28 |
@@ -280,9 +283,9 @@ and [per-pair CSV](../experiments/results/proposal_acceptance_h2_v1/analysis/pai
 retain every qualifying and nonqualifying combination. The category maps
 separate censored comparisons visually:
 
-- [Energy, 25%](../experiments/results/proposal_acceptance_h2_v1/analysis/energy_overhead_1.25.svg)
+- [Energy, 10%](../experiments/results/proposal_acceptance_h2_v1/analysis/energy_overhead_1.1.svg)
 - [Energy, 50%](../experiments/results/proposal_acceptance_h2_v1/analysis/energy_overhead_1.5.svg)
-- [State, 25%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.25.svg)
+- [State, 10%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.1.svg)
 - [State, 50%](../experiments/results/proposal_acceptance_h2_v1/analysis/state_overhead_1.5.svg)
 
 ### The broad successful region is growth-dominated
@@ -339,7 +342,7 @@ unchanged, increase it, or cause an additional state-endpoint miss.
 
 The energy-only target 0.03 FS policy is an example with active state-based
 proposals: it reaches both endpoints in all 27 cases, but fails the all-nine
-25% cost requirement because of overhead at the largest initial step on the
+10% cost requirement because of overhead at the largest initial step on the
 stretched geometries. Its energy endpoint enters the secondary 50% region;
 its state endpoint does not. This is a useful observed tradeoff, not a reason
 to replace the primary criterion after execution.
@@ -369,7 +372,7 @@ performed to improve these results.
 - All 1,593 final records have matching protocol/case/input identities, complete
   history/trial arrays, consistent work counts, valid accepted energy/arc checks,
   and reproducible dual-endpoint scores.
-- Reanalysis verifies that relaxing 1.25 to 1.5 cannot reduce coverage or alter
+- Reanalysis verifies that relaxing 1.1 to 1.5 cannot reduce coverage or alter
   successes/failures, and that state-target first hits never precede energy hits.
 - The reported broad primary regions are checked against growth-only schedules,
   not inferred solely from equal final costs.

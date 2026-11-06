@@ -29,13 +29,13 @@ Ratios are measured only where both policies reach the same endpoint. Adaptive-o
 
 | Proposal | Endpoint | Ratio | Configs meeting all 9 at every molecule | At least 8 |
 |---|---|---:|---:|---:|
-| coefficient | energy | 1.25 | 10/28 | 13/28 |
+| coefficient | energy | 1.1 | 10/28 | 13/28 |
 | coefficient | energy | 1.5 | 10/28 | 13/28 |
-| coefficient | state | 1.25 | 10/28 | 13/28 |
+| coefficient | state | 1.1 | 10/28 | 13/28 |
 | coefficient | state | 1.5 | 10/28 | 13/28 |
-| fubini_study | energy | 1.25 | 6/28 | 8/28 |
+| fubini_study | energy | 1.1 | 6/28 | 8/28 |
 | fubini_study | energy | 1.5 | 8/28 | 8/28 |
-| fubini_study | state | 1.25 | 6/28 | 8/28 |
+| fubini_study | state | 1.1 | 6/28 | 8/28 |
 | fubini_study | state | 1.5 | 6/28 | 8/28 |
 
 These counts use budget-relative coverage, which includes adaptive-only successes. Consult the strict measured-pair and unresolved counts in the JSON before making an overhead claim. All configurations are development data, not held-out validation.

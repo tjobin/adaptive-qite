@@ -15,7 +15,9 @@ from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
 import numpy as np
 
-from analyze_proposal_acceptance import CATEGORIES, ENDPOINTS, extract_row
+from analyze_proposal_acceptance import (
+    CATEGORIES, ENDPOINTS, effective_analysis_policy, extract_row,
+)
 from molecular_problem import content_digest
 
 
@@ -176,7 +178,14 @@ def save_svg(fig, path: Path) -> None:
     plt.close(fig)
 
 
-def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
+def render_maps(
+    analysis: dict,
+    protocol: dict,
+    folder: Path,
+    thresholds: tuple[float, float],
+    *,
+    slide_figure: Path | None = None,
+) -> None:
     category_labels = [
         "Both hit: within overhead", "Both hit: overhead exceeded",
         "Adaptive only: ratio unknown", "Fixed only", "Neither: unresolved",
@@ -188,9 +197,9 @@ def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
     bounds = [None, *protocol["fs_acceptance_bounds"]]
     columns = protocol["initial_steps"]
     settings = [(bound, target) for bound in bounds for target in targets]
+    expected_paths = set()
     for endpoint in ENDPOINTS:
-        for threshold in (protocol["analysis_policy"]["primary_overhead_ratio"],
-                          protocol["analysis_policy"]["secondary_overhead_ratio"]):
+        for threshold in thresholds:
             fig, axes = plt.subplots(2, len(protocol["problems"]), figsize=(16, 13))
             for i, policy in enumerate(("coefficient", "fubini_study")):
                 for j, spec in enumerate(protocol["problems"]):
@@ -219,15 +228,39 @@ def render_maps(analysis: dict, protocol: dict, folder: Path) -> None:
             fig.legend(handles=[Patch(color=c, label=l) for c, l in zip(colors, category_labels)],
                        loc="lower center", ncol=3)
             fig.tight_layout(rect=(0, 0.06, 1, 0.94))
-            save_svg(fig, folder / f"{endpoint}_overhead_{threshold:g}.svg")
+            if slide_figure is not None and endpoint == "state" and threshold == thresholds[0]:
+                slide_figure.parent.mkdir(parents=True, exist_ok=True)
+                fig.savefig(slide_figure, dpi=300, bbox_inches="tight")
+            path = folder / f"{endpoint}_overhead_{threshold:g}.svg"
+            expected_paths.add(path)
+            save_svg(fig, path)
+    for endpoint in ENDPOINTS:
+        for path in folder.glob(f"{endpoint}_overhead_*.svg"):
+            if path not in expected_paths:
+                path.unlink()
 
 
-def write_report(protocol_path: Path, output: Path) -> dict:
+def write_report(
+    protocol_path: Path,
+    output: Path,
+    *,
+    slide_figure: Path | None = None,
+) -> dict:
     protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
     analysis_path = output / "analysis" / "paired_overheads.json"
     analysis = json.loads(analysis_path.read_text(encoding="utf-8"))
     if analysis["protocol_sha256"] != content_digest(protocol):
         raise ValueError("Final analysis does not match the protocol.")
+    analysis_policy = analysis.get("analysis_policy", protocol["analysis_policy"])
+    expected_policy = effective_analysis_policy(
+        protocol, analysis_policy["primary_overhead_ratio"],
+    )
+    if analysis_policy != expected_policy:
+        raise ValueError("Analysis thresholds are inconsistent with the frozen protocol.")
+    thresholds = (
+        analysis_policy["primary_overhead_ratio"],
+        analysis_policy["secondary_overhead_ratio"],
+    )
     rows = []
     from compare_controllers import study_cases
     cases = study_cases(protocol)
@@ -247,6 +280,8 @@ def write_report(protocol_path: Path, output: Path) -> dict:
     result = {
         "protocol_sha256": content_digest(protocol),
         "postprocessing_source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
+        "analysis_policy": analysis_policy,
+        "analysis_overrides": analysis.get("analysis_overrides", {}),
         "cross_molecule_regions": cross_molecule_regions(analysis, protocol),
         "paired_effects": paired_effects(rows, protocol),
         "baselines": baseline_table(rows, protocol),
@@ -261,7 +296,7 @@ def write_report(protocol_path: Path, output: Path) -> dict:
         writer = csv.DictWriter(handle, fieldnames=list(analysis["paired_cases"][0]))
         writer.writeheader()
         writer.writerows(analysis["paired_cases"])
-    render_maps(analysis, protocol, folder)
+    render_maps(analysis, protocol, folder, thresholds, slide_figure=slide_figure)
     lines = ["# Independent proposal/acceptance: comparative results", "",
              "Ratios are measured only where both policies reach the same endpoint. "
              "Adaptive-only success is budget-relative coverage, not a finite ratio.", "",
@@ -277,7 +312,7 @@ def write_report(protocol_path: Path, output: Path) -> dict:
               "|---|---|---:|---:|---:|"]
     for policy in ("coefficient", "fubini_study"):
         for endpoint in ENDPOINTS:
-            for ratio in (1.25, 1.5):
+            for ratio in thresholds:
                 group = [r for r in result["cross_molecule_regions"] if r["policy"] == policy
                          and r["endpoint"] == endpoint and r["overhead_ratio"] == ratio]
                 lines.append(f"| {policy} | {endpoint} | {ratio} | "
@@ -307,5 +342,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--protocol", type=Path, default=Path("experiments") / "proposal_acceptance_h2.json")
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument(
+        "--slide-figure", type=Path,
+        help="Also save the primary state-endpoint map as a 300 dpi PNG.",
+    )
     args = parser.parse_args()
-    write_report(args.protocol, args.output)
+    write_report(args.protocol, args.output, slide_figure=args.slide_figure)

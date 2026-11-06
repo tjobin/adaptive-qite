@@ -41,7 +41,7 @@ class CompletedFactorialRecordTests(unittest.TestCase):
         self.assertEqual(launch["state"], "complete")
 
     def test_full_analysis_is_reproducible_from_records(self):
-        recomputed = analyze_rows(self.rows, self.protocol)
+        recomputed = analyze_rows(self.rows, self.protocol, self.analysis["analysis_policy"])
         for key, value in recomputed.items():
             self.assertEqual(self.analysis[key], value)
         self.assertEqual(len(self.analysis["paired_cases"]), 1512 * 2 * 2)
@@ -54,7 +54,7 @@ class CompletedFactorialRecordTests(unittest.TestCase):
                    row["fs_acceptance_bound"], row["endpoint"])
             group.setdefault(key, {})[row["overhead_ratio"]] = row
         for pair in group.values():
-            strict, relaxed = pair[1.25], pair[1.5]
+            strict, relaxed = pair[1.1], pair[1.5]
             self.assertLessEqual(strict["budget_relative_coverage"], relaxed["budget_relative_coverage"])
             self.assertLessEqual(strict["strict_ratio_coverage"], relaxed["strict_ratio_coverage"])
             self.assertEqual(strict["adaptive_successes"], relaxed["adaptive_successes"])

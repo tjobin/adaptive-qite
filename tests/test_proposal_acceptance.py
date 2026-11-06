@@ -9,7 +9,9 @@ import numpy as np
 from qiskit.quantum_info import SparsePauliOp, Statevector
 
 from adaptive_qite import run_adaptive_qite
-from analyze_proposal_acceptance import analyze_rows, analyze_study, paired_outcome
+from analyze_proposal_acceptance import (
+    analyze_rows, analyze_study, effective_analysis_policy, paired_outcome,
+)
 from compare_controllers import endpoint_score, run_study, study_cases
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +89,23 @@ class IndependentAcceptanceTests(unittest.TestCase):
 class EndpointAndOverheadTests(unittest.TestCase):
     def hit(self, cost):
         return {"hit": cost is not None, "first_hit_linear_solves": cost}
+
+    def test_primary_ratio_override_is_stricter_and_does_not_mutate_protocol(self):
+        protocol = json.loads(PROTOCOL.read_text())
+        policy = effective_analysis_policy(protocol, 1.1)
+        self.assertEqual(policy["primary_overhead_ratio"], 1.1)
+        self.assertEqual(policy["secondary_overhead_ratio"], 1.5)
+        self.assertEqual(protocol["analysis_policy"]["primary_overhead_ratio"], 1.25)
+        self.assertEqual(paired_outcome(self.hit(111), self.hit(100), 1.1)["category"],
+                         "paired_overhead_exceeded")
+        self.assertEqual(paired_outcome(self.hit(110), self.hit(100), 1.1)["category"],
+                         "paired_within_overhead")
+
+    def test_primary_ratio_override_is_validated(self):
+        protocol = json.loads(PROTOCOL.read_text())
+        for value in (0, -1, float("nan"), float("inf"), 1.5, 2):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                effective_analysis_policy(protocol, value)
 
     def test_25_and_50_percent_thresholds_reanalyze_the_same_costs(self):
         self.assertEqual(paired_outcome(self.hit(140), self.hit(100), 1.25),
